@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#555555</color>
+    <color name="colorPrimaryDark">#555555</color>
+    <color name="colorAccent">#dc9e26</color>
+    <color name="mainTheamColor">#dc9e26</color>
+    <color name="colorAccentLight">#1A858585</color>
+    <color name="tab_bg_color">#95f0ad41</color>
+    <color name="bordercolor">#595959</color>
+    <color name="colorBlack80">#1A000000</color>
+    <color name="colorBlack">#000000</color>
+    <color name="white">#ffffff</color>
+    <color name="gray_text">#B6B6B6</color>
+    <color name="label_color">#B6B6B6</color>
+    <color name="placeholder_grey">#AAADC4</color>
+    <color name="placeholder_grey_20">#33AAADC4</color>
+    <color name="light_grey">#AAADC4</color>
+    <color name="transparent_layer">#90ffffff</color>
+    <color name="transparent_black">#00555555</color>
+    <color name="image_border_color">#eeeeef</color>
+    <color name="yellow">#ffff00</color>
+    <color name="dialog_box_button_text_color">#FF1B5AAC</color>
+
+
+
+
+    <!-- Screens background color-->
+    <color name="bg_screen1">#f98da5</color>
+    <color name="bg_screen2">#20d2bb</color>
+    <color name="bg_screen3">#3395ff</color>
+    <color name="bg_screen4">#c873f4</color>
+
+    <!-- dots inactive colors -->
+    <color name="dot_dark_screen1">#d1395c</color>
+    <color name="dot_dark_screen2">#14a895</color>
+    <color name="dot_dark_screen3">#2278d4</color>
+    <color name="dot_dark_screen4">#a854d4</color>
+
+    <!-- dots active colors -->
+    <color name="dot_light_screen1">#f98da5</color>
+    <color name="dot_light_screen2">#8cf9eb</color>
+    <color name="dot_light_screen3">#93c6fd</color>
+    <color name="dot_light_screen4">#e4b5fc</color>
+
+    <array name="array_dot_active">
+        <item>@color/dot_light_screen1</item>
+        <item>@color/dot_light_screen2</item>
+        <item>@color/dot_light_screen3</item>
+        <item>@color/dot_light_screen4</item>
+    </array>
+
+    <array name="array_dot_inactive">
+        <item>@color/dot_dark_screen1</item>
+        <item>@color/dot_dark_screen2</item>
+        <item>@color/dot_dark_screen3</item>
+        <item>@color/dot_dark_screen4</item>
+    </array>
+
+    <!-- edittext background color -->
+    <color name="color_box_border">#c4c4c4</color>
+    <color name="color_white">#ffffff</color>
+
+
+    <color name="color_line">#d4d5d5</color>
+
+</resources>

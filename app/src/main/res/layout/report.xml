@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:clickable="true">
+
+    <RelativeLayout
+        android:id="@+id/rl_toolbarAddnewIssue"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/colorAccent"
+
+        >
+
+
+        <LinearLayout
+            android:id="@+id/ll_BackAddNewIssue"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:gravity="left"
+            android:layout_alignParentLeft="true"
+            android:visibility="gone"
+            android:padding="@dimen/pending_tiny_large">
+
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:visibility="gone"
+                android:padding="@dimen/pending_medium"
+                android:src="@drawable/back_arrow" />
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/textViewAddnewIssueTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Report"
+            android:layout_marginLeft="@dimen/margin_medium_large"
+            android:textColor="@color/white"
+            android:textStyle="normal"
+            android:textSize="@dimen/text_large"
+            android:layout_centerVertical="true"/>
+
+        <LinearLayout
+            android:id="@+id/ll_AddNewIssueDb"
+            android:layout_width="50dp"
+
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:visibility="gone"
+            android:padding="@dimen/pending_medium">
+
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:padding="@dimen/pending_medium"
+                android:src="@drawable/right" />
+        </LinearLayout>
+
+
+
+    </RelativeLayout>
+
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+
+        <ListView
+            android:id="@+id/listView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible"
+            />
+
+
+        <RelativeLayout
+            android:id="@+id/layout_empty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="0dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/image_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:src="@drawable/empty_report"
+                android:visibility="visible"/>
+
+            <TextView
+                android:id="@+id/text_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/image_empty"
+                android:layout_centerHorizontal="true"
+                android:gravity="center"
+                android:text="@string/there_no_report"
+                android:textColor="@color/light_grey"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="normal"
+                android:visibility="visible"/>
+
+            <TextView
+                android:id="@+id/text_empty_hints"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/text_empty"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/margin_tiny"
+                android:gravity="center"
+                android:text="@string/tap_add_new_report"
+                android:textColor="@color/light_grey"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="normal" />
+
+        </RelativeLayout>
+
+
+
+        <android.support.design.widget.FloatingActionButton
+            android:id="@+id/fab_GenerateReport"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/fab_margin"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentRight="true"
+            android:src="@drawable/fab_add" />
+
+    </FrameLayout>
+
+
+</LinearLayout>

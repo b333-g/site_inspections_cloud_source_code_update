@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.construction_site_inspection.custom.SoftInputListnerLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="#fff">
+
+    <android.support.v4.view.ViewPager
+        android:id="@+id/home_pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <android.support.design.widget.TabLayout
+        android:id="@+id/home_tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_bar_height"
+        app:tabTextColor="@android:color/black"
+        app:tabSelectedTextColor="@android:color/white"
+        app:tabTextAppearance="@style/TabTextSize"
+        app:tabBackground="@drawable/tab_click_effect"
+        app:tabMode="fixed"
+        app:tabGravity="fill"
+        app:tabMaxWidth="0dp"/>
+
+
+
+</com.construction_site_inspection.custom.SoftInputListnerLinearLayout>

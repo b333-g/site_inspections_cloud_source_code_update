@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/llMain"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_very_tiny"
+    android:orientation="vertical"
+    android:padding="@dimen/margin_left_right_10dp">
+
+
+    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/top_image_height"
+        android:layout_margin="@dimen/margin_very_tiny"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="@dimen/pending_small"
+            android:paddingLeft="@dimen/pending_small"
+
+            android:paddingRight="@dimen/pending_small"
+            android:paddingTop="@dimen/pending_small">
+
+
+            <LinearLayout
+                android:id="@+id/ll_projectImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+
+                <ImageView
+                    android:id="@+id/imageView_ProjectImage"
+                    android:layout_width="@dimen/poster_thumb_width"
+                    android:layout_height="@dimen/poster_thumb_width"
+                    android:scaleType="fitXY" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="@dimen/margin_small"
+                android:layout_toLeftOf="@+id/rl3"
+
+                android:layout_toRightOf="@+id/ll_projectImage">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:weightSum="3">
+
+
+                    <TextView
+                        android:id="@+id/textView_ProjectName"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="top"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:text="Project Namef dffjdfkfkkffdfkfkfadfkfaklfjlkafj"
+                        android:textColor="@color/colorPrimary"
+                        android:textSize="@dimen/text_small_medium"
+                        android:textStyle="bold">
+
+                    </TextView>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="top|left"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:capitalize="sentences"
+                                android:gravity="center_vertical"
+                                android:inputType="textCapWords"
+                                android:text="@string/project_site_id"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal"/>
+
+                            <TextView
+                                android:id="@+id/textView_ProjectId"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:capitalize="sentences"
+                                android:gravity="center_vertical"
+                                android:inputType="textCapWords"
+                                android:text="MR9959-20"
+                                android:textColor="@color/colorPrimary"
+                                android:textSize="@dimen/text_very_small"
+                                android:textStyle="normal"/>
+
+
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="top|left"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:capitalize="sentences"
+
+                                android:gravity="top|left"
+                                android:inputType="textCapWords"
+                                android:text="@string/crite_date"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal"></TextView>
+
+                            <TextView
+                                android:id="@+id/textView_ProjectDate"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:capitalize="sentences"
+                                android:gravity="bottom|left"
+                                android:inputType="textCapWords"
+                                android:text="20-03-1995"
+                                android:textColor="@color/colorPrimary"
+                                android:textSize="@dimen/text_very_small"
+                                android:textStyle="normal"></TextView>
+
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="top|left"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:capitalize="sentences"
+                                android:gravity="top|left"
+                                android:inputType="textCapWords"
+                                android:text="@string/total_issue"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal"></TextView>
+
+                            <TextView
+                                android:id="@+id/textView_TotalIssue"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:capitalize="sentences"
+                                android:gravity="top|left"
+                                android:inputType="textCapWords"
+                                android:text="15"
+                                android:textColor="@color/colorPrimary"
+                                android:textSize="@dimen/text_very_small"
+                                android:textStyle="normal"></TextView>
+
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl3"
+                android:layout_width="25dp"
+                android:layout_height="match_parent"
+                android:layout_alignParentRight="true"
+                android:gravity="center_horizontal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:weightSum="3">
+
+                    <LinearLayout
+                        android:id="@+id/ll_ContextMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true"
+                            android:layout_weight="1"
+                            android:gravity="top|center_horizontal"
+                            android:text="&#8942;"
+                            android:textAppearance="?android:textAppearanceLarge"
+                            android:textColor="@color/colorAccent"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical|left"
+                        android:orientation="vertical"
+                        android:padding="@dimen/pending_medium">
+
+
+                        <ImageView
+                            android:id="@+id/imageView_RightArrow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginRight="0dp"
+                            android:gravity="left"
+                            android:src="@drawable/rarrow"
+                            android:tint="@color/gray_text" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical">
+
+
+                        <TextView
+                            android:id="@+id/textViewOptions"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true"
+                            android:layout_weight="1"
+                            android:gravity="top|center_horizontal"
+                            android:text="&#8942;"
+                            android:textAppearance="?android:textAppearanceLarge"
+                            android:textColor="@color/colorAccent"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+
+                </LinearLayout>
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+
+        <FrameLayout
+            android:id="@+id/frameLayout_Adapter_Row"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/top_image_height"
+            android:layout_margin="@dimen/margin_very_tiny" />
+
+
+    </FrameLayout>
+
+</LinearLayout>

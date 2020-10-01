@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/pending_tiny"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/default_box_height"
+            android:layout_height="@dimen/default_box_height"
+            android:visibility="gone"
+            android:src="@drawable/delete" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/confirm"
+            android:textColor="@color/colorAccent"
+            android:textSize="@dimen/text_large_medium"
+            android:visibility="gone"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/enter_text"
+             android:gravity="left"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/text_large" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="left"
+        android:layout_marginTop="@dimen/margin_medium"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginLeft="@dimen/margin_medium"
+            android:orientation="vertical">
+
+
+            <android.support.design.widget.TextInputLayout
+                android:id="@+id/inputType_EnterText"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/margin_tiny"
+                android:layout_height="@dimen/default_height">
+
+                <EditText
+                    android:id="@+id/editText_EnterText"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/gray_text"
+                    android:singleLine="true"
+                    android:background="@null"
+                    android:hint="@string/enter_text"
+                    android:textColorHint="@color/gray_text"
+                    android:inputType="text"
+
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/text_small"
+                    />
+
+            </android.support.design.widget.TextInputLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray_text">
+
+            </View>
+
+            <TextView
+                android:id="@+id/errorIssueName"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:singleLine="true"
+                android:gravity="bottom"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/text_small"
+                />
+
+
+
+        </LinearLayout>
+
+
+
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_marginLeft="@dimen/margin_medium"
+        android:gravity="left"
+        android:orientation="vertical">
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/select_text_size"
+            android:textColor="@color/label_color"
+            android:textSize="@dimen/text_tiny"
+            android:textStyle="normal"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical|left"
+            android:orientation="vertical"
+               >
+
+
+            <Spinner
+                android:id="@+id/spinner_SelectTextSize"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:spinnerMode="dropdown"
+                android:textAlignment="center" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray_text"/>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="bottom"
+                android:singleLine="true"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/text_small" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginLeft="@dimen/margin_medium"
+        android:orientation="vertical">
+
+
+
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom"
+            android:text="@string/note_paint"
+            android:textColor="@color/gray_text"
+            android:textSize="@dimen/text_small"
+            />
+
+
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/ll_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/height_30"
+        android:orientation="horizontal"
+        android:layout_gravity="center_horizontal"
+        android:weightSum="2"
+        android:layout_marginTop="@dimen/margin_medium_large"
+        >
+
+
+        <Button
+            android:id="@+id/buttonNo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textStyle="normal"
+            android:background="@drawable/button_bg"
+            android:text="@string/cancel"
+            android:textAllCaps="false"
+            android:layout_weight="1"
+            android:layout_marginTop="0dp"
+
+            android:layout_marginRight="@dimen/margin_large"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/text_medium" />
+
+        <Button
+            android:id="@+id/buttonYes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="0dp"
+            android:textStyle="normal"
+            android:background="@drawable/button_bg"
+            android:text="@string/mdtp_ok"
+            android:textAllCaps="false"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/margin_large"
+
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/text_medium" />
+
+
+
+    </LinearLayout>
+
+
+</LinearLayout>

@@ -1,0 +1,648 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 303562752 bytes for committing reserved memory.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   In 32 bit mode, the process size limit was hit
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Use 64 bit Java on a 64 bit OS
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_linux.cpp:2640), pid=18471, tid=0x00007fe97cd60700
+#
+# JRE version: OpenJDK Runtime Environment (8.0_152-b01) (build 1.8.0_152-release-915-b01)
+# Java VM: OpenJDK 64-Bit Server VM (25.152-b01 mixed mode linux-amd64 compressed oops)
+# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fe990078800):  VMThread [stack: 0x00007fe97cc60000,0x00007fe97cd61000] [id=18481]
+
+Stack: [0x00007fe97cc60000,0x00007fe97cd61000],  sp=0x00007fe97cd5f4d0,  free space=1021k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x9eb15d]  VMError::report_and_die()+0x15d
+V  [libjvm.so+0x4b8eaa]  report_vm_out_of_memory(char const*, int, unsigned long, VMErrorType, char const*)+0x8a
+V  [libjvm.so+0x851370]  os::pd_commit_memory(char*, unsigned long, unsigned long, bool)+0xf0
+V  [libjvm.so+0x84be8f]  os::commit_memory(char*, unsigned long, unsigned long, bool)+0x1f
+V  [libjvm.so+0x8c261b]  PSVirtualSpace::expand_by(unsigned long)+0x5b
+V  [libjvm.so+0x8b33fb]  PSOldGen::expand_by(unsigned long) [clone .part.109]+0x1b
+V  [libjvm.so+0x8b35bb]  PSOldGen::expand(unsigned long) [clone .part.111]+0xdb
+V  [libjvm.so+0x8b3e98]  PSOldGen::resize(unsigned long)+0x188
+V  [libjvm.so+0x8b94ac]  PSParallelCompact::invoke_no_policy(bool)+0x97c
+V  [libjvm.so+0x8c05bd]  PSScavenge::invoke()+0x17d
+V  [libjvm.so+0x8748f3]  ParallelScavengeHeap::failed_mem_allocate(unsigned long)+0x63
+V  [libjvm.so+0x9ecc84]  VM_ParallelGCFailedAllocation::doit()+0x84
+V  [libjvm.so+0x9f1197]  VM_Operation::evaluate()+0x47
+V  [libjvm.so+0x9efb78]  VMThread::evaluate_operation(VM_Operation*)+0x2c8
+V  [libjvm.so+0x9efff9]  VMThread::loop()+0x219
+V  [libjvm.so+0x9f0442]  VMThread::run()+0x72
+V  [libjvm.so+0x84e792]  java_start(Thread*)+0xf2
+
+VM_Operation (0x00007fe93fffdd30): ParallelGCFailedAllocation, mode: safepoint, requested by thread 0x00007fe990226800
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00007fe990238000 JavaThread "pool-2-thread-4" [_thread_blocked, id=18494, stack(0x00007fe93fafb000,0x00007fe93fbfc000)]
+  0x00007fe990236000 JavaThread "pool-2-thread-3" [_thread_blocked, id=18493, stack(0x00007fe93fbfc000,0x00007fe93fcfd000)]
+  0x00007fe990234800 JavaThread "pool-2-thread-2" [_thread_blocked, id=18492, stack(0x00007fe93fcfd000,0x00007fe93fdfe000)]
+  0x00007fe990228800 JavaThread "pool-3-thread-1" [_thread_blocked, id=18491, stack(0x00007fe93fdfe000,0x00007fe93feff000)]
+  0x00007fe990226800 JavaThread "pool-2-thread-1" [_thread_blocked, id=18490, stack(0x00007fe93feff000,0x00007fe940000000)]
+  0x00007fe9900c0800 JavaThread "Service Thread" daemon [_thread_blocked, id=18488, stack(0x00007fe97c27e000,0x00007fe97c37f000)]
+  0x00007fe9900bd800 JavaThread "C1 CompilerThread2" daemon [_thread_blocked, id=18487, stack(0x00007fe97c37f000,0x00007fe97c480000)]
+  0x00007fe9900bb800 JavaThread "C2 CompilerThread1" daemon [_thread_blocked, id=18486, stack(0x00007fe97c480000,0x00007fe97c581000)]
+  0x00007fe9900b8800 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=18485, stack(0x00007fe97c581000,0x00007fe97c682000)]
+  0x00007fe9900b7800 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=18484, stack(0x00007fe97c682000,0x00007fe97c783000)]
+  0x00007fe990084800 JavaThread "Finalizer" daemon [_thread_blocked, id=18483, stack(0x00007fe97ca5e000,0x00007fe97cb5f000)]
+  0x00007fe990080000 JavaThread "Reference Handler" daemon [_thread_blocked, id=18482, stack(0x00007fe97cb5f000,0x00007fe97cc60000)]
+  0x00007fe99000b000 JavaThread "main" [_thread_blocked, id=18476, stack(0x00007fe996288000,0x00007fe996389000)]
+
+Other Threads:
+=>0x00007fe990078800 VMThread [stack: 0x00007fe97cc60000,0x00007fe97cd61000] [id=18481]
+  0x00007fe9900c3000 WatcherThread [stack: 0x00007fe97c17d000,0x00007fe97c27e000] [id=18489]
+
+VM state:at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007fe990006c90] ExpandHeap_lock - owner thread: 0x00007fe990078800
+[0x00007fe990007310] Threads_lock - owner thread: 0x00007fe990078800
+[0x00007fe990007810] Heap_lock - owner thread: 0x00007fe990226800
+
+Heap:
+ PSYoungGen      total 942592K, used 146497K [0x000000076ab00000, 0x00000007b6380000, 0x00000007c0000000)
+  eden space 697344K, 0% used [0x000000076ab00000,0x000000076ab00000,0x0000000795400000)
+  from space 245248K, 59% used [0x00000007a4d00000,0x00000007adc106e0,0x00000007b3c80000)
+  to   space 254976K, 0% used [0x0000000795400000,0x0000000795400000,0x00000007a4d00000)
+ ParOldGen       total 582656K, used 582518K [0x00000006c0000000, 0x00000006e3900000, 0x000000076ab00000)
+  object space 582656K, 99% used [0x00000006c0000000,0x00000006e38dda50,0x00000006e3900000)
+ Metaspace       used 6614K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 605K, capacity 616K, committed 640K, reserved 1048576K
+
+Card table byte_map: [0x00007fe97f7b4000,0x00007fe97ffb5000] byte_map_base: 0x00007fe97c1b4000
+
+Marking Bits: (ParMarkBitMap*) 0x00007fe9957593e0
+ Begin Bits: [0x00007fe960000000, 0x00007fe964000000)
+ End Bits:   [0x00007fe964000000, 0x00007fe968000000)
+
+Polling page: 0x00007fe9963a9000
+
+CodeCache: size=245760Kb used=12040Kb max_used=13108Kb free=233720Kb
+ bounds [0x00007fe980375000, 0x00007fe981065000, 0x00007fe98f375000]
+ total_blobs=2577 nmethods=2310 adapters=181
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 94.643 Thread 0x00007fe9900bb800 nmethod 3140 0x00007fe980c41e50 code [0x00007fe980c42140, 0x00007fe980c44210]
+Event: 94.644 Thread 0x00007fe9900bb800 3128       4       com.android.dx.ssa.SsaBasicBlock::replaceSuccessor (125 bytes)
+Event: 94.794 Thread 0x00007fe9900bb800 nmethod 3128 0x00007fe980a9f890 code [0x00007fe980a9fa80, 0x00007fe980aa07b8]
+Event: 94.794 Thread 0x00007fe9900bb800 3141       4       java.util.TimSort::binarySort (223 bytes)
+Event: 94.842 Thread 0x00007fe9900bb800 nmethod 3141 0x00007fe9807409d0 code [0x00007fe980740b80, 0x00007fe980741358]
+Event: 94.842 Thread 0x00007fe9900bb800 3123       4       com.android.dx.util.LabeledList::getMaxLabel (47 bytes)
+Event: 94.877 Thread 0x00007fe9900bb800 nmethod 3123 0x00007fe980fd8b50 code [0x00007fe980fd8cc0, 0x00007fe980fd8ed8]
+Event: 94.877 Thread 0x00007fe9900bb800 3132       4       com.android.dx.rop.type.StdTypeList::getWordCount (33 bytes)
+Event: 94.882 Thread 0x00007fe9900bb800 nmethod 3132 0x00007fe9808affd0 code [0x00007fe9808b0120, 0x00007fe9808b0258]
+Event: 94.882 Thread 0x00007fe9900bb800 3125 %     4       com.android.dx.ssa.back.FirstFitLocalCombiningAllocator::handleCheckCastResults @ 8 (413 bytes)
+
+GC Heap History (10 events):
+Event: 63.146 GC heap after
+Heap after GC invocations=17 (full 3):
+ PSYoungGen      total 683520K, used 89456K [0x000000076ab00000, 0x000000079f980000, 0x00000007c0000000)
+  eden space 528896K, 0% used [0x000000076ab00000,0x000000076ab00000,0x000000078af80000)
+  from space 154624K, 57% used [0x0000000794c80000,0x000000079a3dc100,0x000000079e380000)
+  to   space 160768K, 0% used [0x000000078af80000,0x000000078af80000,0x0000000794c80000)
+ ParOldGen       total 558592K, used 348430K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 62% used [0x00000006c0000000,0x00000006d5443a18,0x00000006e2180000)
+ Metaspace       used 6596K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 604K, capacity 616K, committed 640K, reserved 1048576K
+}
+Event: 68.783 GC heap before
+{Heap before GC invocations=18 (full 3):
+ PSYoungGen      total 683520K, used 618352K [0x000000076ab00000, 0x000000079f980000, 0x00000007c0000000)
+  eden space 528896K, 100% used [0x000000076ab00000,0x000000078af80000,0x000000078af80000)
+  from space 154624K, 57% used [0x0000000794c80000,0x000000079a3dc100,0x000000079e380000)
+  to   space 160768K, 0% used [0x000000078af80000,0x000000078af80000,0x0000000794c80000)
+ ParOldGen       total 558592K, used 348430K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 62% used [0x00000006c0000000,0x00000006d5443a18,0x00000006e2180000)
+ Metaspace       used 6597K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 604K, capacity 616K, committed 640K, reserved 1048576K
+Event: 69.737 GC heap after
+Heap after GC invocations=18 (full 3):
+ PSYoungGen      total 689664K, used 160751K [0x000000076ab00000, 0x00000007a8080000, 0x00000007c0000000)
+  eden space 528896K, 0% used [0x000000076ab00000,0x000000076ab00000,0x000000078af80000)
+  from space 160768K, 99% used [0x000000078af80000,0x0000000794c7bc48,0x0000000794c80000)
+  to   space 188928K, 0% used [0x000000079c800000,0x000000079c800000,0x00000007a8080000)
+ ParOldGen       total 558592K, used 350419K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 62% used [0x00000006c0000000,0x00000006d5634dc0,0x00000006e2180000)
+ Metaspace       used 6597K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 604K, capacity 616K, committed 640K, reserved 1048576K
+}
+Event: 74.925 GC heap before
+{Heap before GC invocations=19 (full 3):
+ PSYoungGen      total 689664K, used 689647K [0x000000076ab00000, 0x00000007a8080000, 0x00000007c0000000)
+  eden space 528896K, 100% used [0x000000076ab00000,0x000000078af80000,0x000000078af80000)
+  from space 160768K, 99% used [0x000000078af80000,0x0000000794c7bc48,0x0000000794c80000)
+  to   space 188928K, 0% used [0x000000079c800000,0x000000079c800000,0x00000007a8080000)
+ ParOldGen       total 558592K, used 350419K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 62% used [0x00000006c0000000,0x00000006d5634dc0,0x00000006e2180000)
+ Metaspace       used 6598K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 604K, capacity 616K, committed 640K, reserved 1048576K
+Event: 78.175 GC heap after
+Heap after GC invocations=19 (full 3):
+ PSYoungGen      total 800256K, used 145019K [0x000000076ab00000, 0x00000007ac180000, 0x00000007c0000000)
+  eden space 611328K, 0% used [0x000000076ab00000,0x000000076ab00000,0x0000000790000000)
+  from space 188928K, 76% used [0x000000079c800000,0x00000007a559ec00,0x00000007a8080000)
+  to   space 204800K, 0% used [0x0000000790000000,0x0000000790000000,0x000000079c800000)
+ ParOldGen       total 558592K, used 438230K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 78% used [0x00000006c0000000,0x00000006dabf5ad0,0x00000006e2180000)
+ Metaspace       used 6598K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 604K, capacity 616K, committed 640K, reserved 1048576K
+}
+Event: 85.957 GC heap before
+{Heap before GC invocations=20 (full 3):
+ PSYoungGen      total 800256K, used 756347K [0x000000076ab00000, 0x00000007ac180000, 0x00000007c0000000)
+  eden space 611328K, 100% used [0x000000076ab00000,0x0000000790000000,0x0000000790000000)
+  from space 188928K, 76% used [0x000000079c800000,0x00000007a559ec00,0x00000007a8080000)
+  to   space 204800K, 0% used [0x0000000790000000,0x0000000790000000,0x000000079c800000)
+ ParOldGen       total 558592K, used 438230K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 78% used [0x00000006c0000000,0x00000006dabf5ad0,0x00000006e2180000)
+ Metaspace       used 6612K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 605K, capacity 616K, committed 640K, reserved 1048576K
+Event: 86.905 GC heap after
+Heap after GC invocations=20 (full 3):
+ PSYoungGen      total 816128K, used 204773K [0x000000076ab00000, 0x00000007b3c80000, 0x00000007c0000000)
+  eden space 611328K, 0% used [0x000000076ab00000,0x000000076ab00000,0x0000000790000000)
+  from space 204800K, 99% used [0x0000000790000000,0x000000079c7f9758,0x000000079c800000)
+  to   space 245248K, 0% used [0x00000007a4d00000,0x00000007a4d00000,0x00000007b3c80000)
+ ParOldGen       total 558592K, used 454459K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 81% used [0x00000006c0000000,0x00000006dbbcee68,0x00000006e2180000)
+ Metaspace       used 6612K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 605K, capacity 616K, committed 640K, reserved 1048576K
+}
+Event: 94.925 GC heap before
+{Heap before GC invocations=21 (full 3):
+ PSYoungGen      total 816128K, used 816101K [0x000000076ab00000, 0x00000007b3c80000, 0x00000007c0000000)
+  eden space 611328K, 100% used [0x000000076ab00000,0x0000000790000000,0x0000000790000000)
+  from space 204800K, 99% used [0x0000000790000000,0x000000079c7f9758,0x000000079c800000)
+  to   space 245248K, 0% used [0x00000007a4d00000,0x00000007a4d00000,0x00000007b3c80000)
+ ParOldGen       total 558592K, used 454459K [0x00000006c0000000, 0x00000006e2180000, 0x000000076ab00000)
+  object space 558592K, 81% used [0x00000006c0000000,0x00000006dbbcee68,0x00000006e2180000)
+ Metaspace       used 6614K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 605K, capacity 616K, committed 640K, reserved 1048576K
+Event: 100.450 GC heap after
+Heap after GC invocations=21 (full 3):
+ PSYoungGen      total 942592K, used 159868K [0x000000076ab00000, 0x00000007b6380000, 0x00000007c0000000)
+  eden space 697344K, 0% used [0x000000076ab00000,0x000000076ab00000,0x0000000795400000)
+  from space 245248K, 65% used [0x00000007a4d00000,0x00000007ae91f2e0,0x00000007b3c80000)
+  to   space 254976K, 0% used [0x0000000795400000,0x0000000795400000,0x00000007a4d00000)
+ ParOldGen       total 582656K, used 582608K [0x00000006c0000000, 0x00000006e3900000, 0x000000076ab00000)
+  object space 582656K, 99% used [0x00000006c0000000,0x00000006e38f4198,0x00000006e3900000)
+ Metaspace       used 6614K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 605K, capacity 616K, committed 640K, reserved 1048576K
+}
+Event: 100.489 GC heap before
+{Heap before GC invocations=22 (full 4):
+ PSYoungGen      total 942592K, used 159868K [0x000000076ab00000, 0x00000007b6380000, 0x00000007c0000000)
+  eden space 697344K, 0% used [0x000000076ab00000,0x000000076ab00000,0x0000000795400000)
+  from space 245248K, 65% used [0x00000007a4d00000,0x00000007ae91f2e0,0x00000007b3c80000)
+  to   space 254976K, 0% used [0x0000000795400000,0x0000000795400000,0x00000007a4d00000)
+ ParOldGen       total 582656K, used 582608K [0x00000006c0000000, 0x00000006e3900000, 0x000000076ab00000)
+  object space 582656K, 99% used [0x00000006c0000000,0x00000006e38f4198,0x00000006e3900000)
+ Metaspace       used 6614K, capacity 7344K, committed 7552K, reserved 1056768K
+  class space    used 605K, capacity 616K, committed 640K, reserved 1048576K
+
+Deoptimization events (10 events):
+Event: 88.925 Thread 0x00007fe990234800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007fe980fbc598 method=com.android.dx.cf.code.BytecodeArray.parseInstruction(ILcom/android/dx/cf/code/BytecodeArray$Visitor;)I @ 1891
+Event: 88.925 Thread 0x00007fe990234800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007fe980fbc598 method=com.android.dx.cf.code.BytecodeArray.parseInstruction(ILcom/android/dx/cf/code/BytecodeArray$Visitor;)I @ 1891
+Event: 89.846 Thread 0x00007fe99000b000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980f7e2d0 method=com.android.dx.cf.attrib.AttConstantValue.<init>(Lcom/android/dx/rop/cst/TypedConstant;)V @ 28
+Event: 89.846 Thread 0x00007fe99000b000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980f7e2d0 method=com.android.dx.cf.attrib.AttConstantValue.<init>(Lcom/android/dx/rop/cst/TypedConstant;)V @ 28
+Event: 89.846 Thread 0x00007fe99000b000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980f7e2d0 method=com.android.dx.cf.attrib.AttConstantValue.<init>(Lcom/android/dx/rop/cst/TypedConstant;)V @ 28
+Event: 89.886 Thread 0x00007fe99000b000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980f7e2d0 method=com.android.dx.cf.attrib.AttConstantValue.<init>(Lcom/android/dx/rop/cst/TypedConstant;)V @ 28
+Event: 93.201 Thread 0x00007fe990238000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980be79d0 method=com.android.dx.rop.cst.CstType.equals(Ljava/lang/Object;)Z @ 1
+Event: 93.202 Thread 0x00007fe990238000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980be79d0 method=com.android.dx.rop.cst.CstType.equals(Ljava/lang/Object;)Z @ 1
+Event: 93.216 Thread 0x00007fe990238000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980be79d0 method=com.android.dx.rop.cst.CstType.equals(Ljava/lang/Object;)Z @ 1
+Event: 93.216 Thread 0x00007fe990238000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fe980be79d0 method=com.android.dx.rop.cst.CstType.equals(Ljava/lang/Object;)Z @ 1
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (8 events):
+Event: 0.094 Thread 0x00007fe99000b000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.defineClass(Ljava/lang/String;[BII)Ljava/lang/Class; name or signature does not match> (0x000000076ab07ca8) thrown at [/ssd/Android/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cp
+Event: 0.094 Thread 0x00007fe99000b000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.prefetchRead(Ljava/lang/Object;J)V name or signature does not match> (0x000000076ab07f90) thrown at [/ssd/Android/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 4011]
+Event: 1.563 Thread 0x00007fe99000b000 Implicit null exception at 0x00007fe9804e7b74 to 0x00007fe9804e81bd
+Event: 3.876 Thread 0x00007fe990234800 Implicit null exception at 0x00007fe9806c23f3 to 0x00007fe9806c4dad
+Event: 5.171 Thread 0x00007fe99000b000 Implicit null exception at 0x00007fe980707acf to 0x00007fe98070a2f9
+Event: 6.219 Thread 0x00007fe99000b000 Exception <a 'java/lang/ArrayIndexOutOfBoundsException': 18> (0x000000076d4f94d8) thrown at [/ssd/Android/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/interpreter/interpreterRuntime.cpp, line 366]
+Event: 6.221 Thread 0x00007fe99000b000 Exception <a 'java/lang/ArrayIndexOutOfBoundsException': 145> (0x000000076d4fb058) thrown at [/ssd/Android/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/interpreter/interpreterRuntime.cpp, line 366]
+Event: 6.223 Thread 0x00007fe99000b000 Exception <a 'java/lang/ArrayIndexOutOfBoundsException': 40> (0x000000076d4fc340) thrown at [/ssd/Android/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/interpreter/interpreterRuntime.cpp, line 366]
+
+Events (10 events):
+Event: 93.216 Thread 0x00007fe990238000 DEOPT PACKING pc=0x00007fe980be79d0 sp=0x00007fe93fbfa1a0
+Event: 93.216 Thread 0x00007fe990238000 DEOPT UNPACKING pc=0x00007fe980379f69 sp=0x00007fe93fbfa158 mode 2
+Event: 93.216 Thread 0x00007fe990238000 Uncommon trap: trap_request=0xffffffde fr.pc=0x00007fe980be79d0
+Event: 93.216 Thread 0x00007fe990238000 DEOPT PACKING pc=0x00007fe980be79d0 sp=0x00007fe93fbfa100
+Event: 93.216 Thread 0x00007fe990238000 DEOPT UNPACKING pc=0x00007fe980379f69 sp=0x00007fe93fbfa0b8 mode 2
+Event: 93.880 Thread 0x00007fe99000b000 DEOPT PACKING pc=0x00007fe980690b40 sp=0x00007fe9963867d0
+Event: 93.880 Thread 0x00007fe99000b000 DEOPT UNPACKING pc=0x00007fe9803bc373 sp=0x00007fe996386580 mode 0
+Event: 94.171 Thread 0x00007fe990236000 DEOPT PACKING pc=0x00007fe980b59a8f sp=0x00007fe93fcfb290
+Event: 94.171 Thread 0x00007fe990236000 DEOPT UNPACKING pc=0x00007fe9803bc373 sp=0x00007fe93fcfb050 mode 0
+Event: 94.922 Executing VM operation: ParallelGCFailedAllocation
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 08:01 28575793                           /home/yogesh/Software/android-studio/jre/bin/java
+00600000-00601000 r--p 00000000 08:01 28575793                           /home/yogesh/Software/android-studio/jre/bin/java
+00601000-00602000 rw-p 00001000 08:01 28575793                           /home/yogesh/Software/android-studio/jre/bin/java
+0136a000-0138b000 rw-p 00000000 00:00 0                                  [heap]
+6c0000000-6e3900000 rw-p 00000000 00:00 0 
+6f5a80000-76ab00000 ---p 00000000 00:00 0 
+76ab00000-7b6380000 rw-p 00000000 00:00 0 
+7b6380000-7c0000000 ---p 00000000 00:00 0 
+7c0000000-7c00a0000 rw-p 00000000 00:00 0 
+7c00a0000-800000000 ---p 00000000 00:00 0 
+7fe928000000-7fe928028000 rw-p 00000000 00:00 0 
+7fe928028000-7fe92c000000 ---p 00000000 00:00 0 
+7fe92c000000-7fe92c04d000 rw-p 00000000 00:00 0 
+7fe92c04d000-7fe930000000 ---p 00000000 00:00 0 
+7fe930000000-7fe930021000 rw-p 00000000 00:00 0 
+7fe930021000-7fe934000000 ---p 00000000 00:00 0 
+7fe934000000-7fe93403b000 rw-p 00000000 00:00 0 
+7fe93403b000-7fe938000000 ---p 00000000 00:00 0 
+7fe938000000-7fe938034000 rw-p 00000000 00:00 0 
+7fe938034000-7fe93c000000 ---p 00000000 00:00 0 
+7fe93fafb000-7fe93fafe000 ---p 00000000 00:00 0 
+7fe93fafe000-7fe93fbfc000 rw-p 00000000 00:00 0 
+7fe93fbfc000-7fe93fbff000 ---p 00000000 00:00 0 
+7fe93fbff000-7fe93fcfd000 rw-p 00000000 00:00 0 
+7fe93fcfd000-7fe93fd00000 ---p 00000000 00:00 0 
+7fe93fd00000-7fe93fdfe000 rw-p 00000000 00:00 0 
+7fe93fdfe000-7fe93fe01000 ---p 00000000 00:00 0 
+7fe93fe01000-7fe93feff000 rw-p 00000000 00:00 0 
+7fe93feff000-7fe93ff02000 ---p 00000000 00:00 0 
+7fe93ff02000-7fe940000000 rw-p 00000000 00:00 0 
+7fe940000000-7fe940021000 rw-p 00000000 00:00 0 
+7fe940021000-7fe944000000 ---p 00000000 00:00 0 
+7fe944000000-7fe944021000 rw-p 00000000 00:00 0 
+7fe944021000-7fe948000000 ---p 00000000 00:00 0 
+7fe948000000-7fe949886000 rw-p 00000000 00:00 0 
+7fe949886000-7fe94c000000 ---p 00000000 00:00 0 
+7fe94c000000-7fe94caa3000 rw-p 00000000 00:00 0 
+7fe94caa3000-7fe950000000 ---p 00000000 00:00 0 
+7fe950000000-7fe950021000 rw-p 00000000 00:00 0 
+7fe950021000-7fe954000000 ---p 00000000 00:00 0 
+7fe954000000-7fe955730000 rw-p 00000000 00:00 0 
+7fe955730000-7fe958000000 ---p 00000000 00:00 0 
+7fe958000000-7fe958021000 rw-p 00000000 00:00 0 
+7fe958021000-7fe95c000000 ---p 00000000 00:00 0 
+7fe95c000000-7fe95c021000 rw-p 00000000 00:00 0 
+7fe95c021000-7fe960000000 ---p 00000000 00:00 0 
+7fe960000000-7fe968000000 rw-p 00000000 00:00 0 
+7fe968000000-7fe968021000 rw-p 00000000 00:00 0 
+7fe968021000-7fe96c000000 ---p 00000000 00:00 0 
+7fe96c000000-7fe96c299000 rw-p 00000000 00:00 0 
+7fe96c299000-7fe970000000 ---p 00000000 00:00 0 
+7fe970000000-7fe970021000 rw-p 00000000 00:00 0 
+7fe970021000-7fe974000000 ---p 00000000 00:00 0 
+7fe974000000-7fe974021000 rw-p 00000000 00:00 0 
+7fe974021000-7fe978000000 ---p 00000000 00:00 0 
+7fe978000000-7fe978021000 rw-p 00000000 00:00 0 
+7fe978021000-7fe97c000000 ---p 00000000 00:00 0 
+7fe97c072000-7fe97c17d000 r--s 00fc4000 08:01 6825341                    /home/yogesh/project/site ins/site inspection/app/build/intermediates/transforms/jarMerging/release/0.jar
+7fe97c17d000-7fe97c17e000 ---p 00000000 00:00 0 
+7fe97c17e000-7fe97c27e000 rw-p 00000000 00:00 0 
+7fe97c27e000-7fe97c281000 ---p 00000000 00:00 0 
+7fe97c281000-7fe97c37f000 rw-p 00000000 00:00 0 
+7fe97c37f000-7fe97c382000 ---p 00000000 00:00 0 
+7fe97c382000-7fe97c480000 rw-p 00000000 00:00 0 
+7fe97c480000-7fe97c483000 ---p 00000000 00:00 0 
+7fe97c483000-7fe97c581000 rw-p 00000000 00:00 0 
+7fe97c581000-7fe97c584000 ---p 00000000 00:00 0 
+7fe97c584000-7fe97c682000 rw-p 00000000 00:00 0 
+7fe97c682000-7fe97c685000 ---p 00000000 00:00 0 
+7fe97c685000-7fe97c783000 rw-p 00000000 00:00 0 
+7fe97c783000-7fe97ca5e000 r--p 00000000 08:01 12845076                   /usr/lib/locale/locale-archive
+7fe97ca5e000-7fe97ca61000 ---p 00000000 00:00 0 
+7fe97ca61000-7fe97cb5f000 rw-p 00000000 00:00 0 
+7fe97cb5f000-7fe97cb62000 ---p 00000000 00:00 0 
+7fe97cb62000-7fe97cc60000 rw-p 00000000 00:00 0 
+7fe97cc60000-7fe97cc61000 ---p 00000000 00:00 0 
+7fe97cc61000-7fe97dd15000 rw-p 00000000 00:00 0 
+7fe97dd15000-7fe97dee5000 r--s 03c46000 08:01 28575850                   /home/yogesh/Software/android-studio/jre/jre/lib/rt.jar
+7fe97dee5000-7fe97e61b000 rw-p 00000000 00:00 0 
+7fe97e61b000-7fe97e75b000 ---p 00000000 00:00 0 
+7fe97e75b000-7fe97ef5b000 rw-p 00000000 00:00 0 
+7fe97ef5b000-7fe97ef5c000 ---p 00000000 00:00 0 
+7fe97ef5c000-7fe97f05c000 rw-p 00000000 00:00 0 
+7fe97f05c000-7fe97f05d000 ---p 00000000 00:00 0 
+7fe97f05d000-7fe97f15d000 rw-p 00000000 00:00 0 
+7fe97f15d000-7fe97f15e000 ---p 00000000 00:00 0 
+7fe97f15e000-7fe97f37b000 rw-p 00000000 00:00 0 
+7fe97f37b000-7fe97f7b4000 ---p 00000000 00:00 0 
+7fe97f7b4000-7fe97f8d1000 rw-p 00000000 00:00 0 
+7fe97f8d1000-7fe97fd09000 ---p 00000000 00:00 0 
+7fe97fd09000-7fe97ff66000 rw-p 00000000 00:00 0 
+7fe97ff66000-7fe97ffb4000 ---p 00000000 00:00 0 
+7fe97ffb4000-7fe97ffe9000 rw-p 00000000 00:00 0 
+7fe97ffe9000-7fe980375000 ---p 00000000 00:00 0 
+7fe980375000-7fe981065000 rwxp 00000000 00:00 0 
+7fe981065000-7fe98f375000 ---p 00000000 00:00 0 
+7fe98f375000-7fe98f38f000 r-xp 00000000 08:01 28575877                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libzip.so
+7fe98f38f000-7fe98f58f000 ---p 0001a000 08:01 28575877                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libzip.so
+7fe98f58f000-7fe98f590000 r--p 0001a000 08:01 28575877                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libzip.so
+7fe98f590000-7fe98f591000 rw-p 0001b000 08:01 28575877                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libzip.so
+7fe98f591000-7fe98f59c000 r-xp 00000000 08:01 5636188                    /lib/x86_64-linux-gnu/libnss_files-2.24.so
+7fe98f59c000-7fe98f79b000 ---p 0000b000 08:01 5636188                    /lib/x86_64-linux-gnu/libnss_files-2.24.so
+7fe98f79b000-7fe98f79c000 r--p 0000a000 08:01 5636188                    /lib/x86_64-linux-gnu/libnss_files-2.24.so
+7fe98f79c000-7fe98f79d000 rw-p 0000b000 08:01 5636188                    /lib/x86_64-linux-gnu/libnss_files-2.24.so
+7fe98f79d000-7fe98f7a3000 rw-p 00000000 00:00 0 
+7fe98f7a3000-7fe98f7ae000 r-xp 00000000 08:01 5636190                    /lib/x86_64-linux-gnu/libnss_nis-2.24.so
+7fe98f7ae000-7fe98f9ad000 ---p 0000b000 08:01 5636190                    /lib/x86_64-linux-gnu/libnss_nis-2.24.so
+7fe98f9ad000-7fe98f9ae000 r--p 0000a000 08:01 5636190                    /lib/x86_64-linux-gnu/libnss_nis-2.24.so
+7fe98f9ae000-7fe98f9af000 rw-p 0000b000 08:01 5636190                    /lib/x86_64-linux-gnu/libnss_nis-2.24.so
+7fe98f9af000-7fe98f9c5000 r-xp 00000000 08:01 5636185                    /lib/x86_64-linux-gnu/libnsl-2.24.so
+7fe98f9c5000-7fe98fbc4000 ---p 00016000 08:01 5636185                    /lib/x86_64-linux-gnu/libnsl-2.24.so
+7fe98fbc4000-7fe98fbc5000 r--p 00015000 08:01 5636185                    /lib/x86_64-linux-gnu/libnsl-2.24.so
+7fe98fbc5000-7fe98fbc6000 rw-p 00016000 08:01 5636185                    /lib/x86_64-linux-gnu/libnsl-2.24.so
+7fe98fbc6000-7fe98fbc8000 rw-p 00000000 00:00 0 
+7fe98fbc8000-7fe98fbd0000 r-xp 00000000 08:01 5636186                    /lib/x86_64-linux-gnu/libnss_compat-2.24.so
+7fe98fbd0000-7fe98fdcf000 ---p 00008000 08:01 5636186                    /lib/x86_64-linux-gnu/libnss_compat-2.24.so
+7fe98fdcf000-7fe98fdd0000 r--p 00007000 08:01 5636186                    /lib/x86_64-linux-gnu/libnss_compat-2.24.so
+7fe98fdd0000-7fe98fdd1000 rw-p 00008000 08:01 5636186                    /lib/x86_64-linux-gnu/libnss_compat-2.24.so
+7fe98fdd1000-7fe98fdfe000 r-xp 00000000 08:01 28575887                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libjava.so
+7fe98fdfe000-7fe98fffd000 ---p 0002d000 08:01 28575887                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libjava.so
+7fe98fffd000-7fe98fffe000 r--p 0002c000 08:01 28575887                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libjava.so
+7fe98fffe000-7fe990000000 rw-p 0002d000 08:01 28575887                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libjava.so
+7fe990000000-7fe9903e6000 rw-p 00000000 00:00 0 
+7fe9903e6000-7fe994000000 ---p 00000000 00:00 0 
+7fe994012000-7fe994060000 rw-p 00000000 00:00 0 
+7fe994060000-7fe994061000 ---p 00000000 00:00 0 
+7fe994061000-7fe994161000 rw-p 00000000 00:00 0 
+7fe994161000-7fe994171000 r-xp 00000000 08:01 28575903                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libverify.so
+7fe994171000-7fe994370000 ---p 00010000 08:01 28575903                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libverify.so
+7fe994370000-7fe994372000 r--p 0000f000 08:01 28575903                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libverify.so
+7fe994372000-7fe994373000 rw-p 00011000 08:01 28575903                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/libverify.so
+7fe994373000-7fe99437a000 r-xp 00000000 08:01 5640586                    /lib/x86_64-linux-gnu/librt-2.24.so
+7fe99437a000-7fe994579000 ---p 00007000 08:01 5640586                    /lib/x86_64-linux-gnu/librt-2.24.so
+7fe994579000-7fe99457a000 r--p 00006000 08:01 5640586                    /lib/x86_64-linux-gnu/librt-2.24.so
+7fe99457a000-7fe99457b000 rw-p 00007000 08:01 5640586                    /lib/x86_64-linux-gnu/librt-2.24.so
+7fe99457b000-7fe994683000 r-xp 00000000 08:01 5636182                    /lib/x86_64-linux-gnu/libm-2.24.so
+7fe994683000-7fe994882000 ---p 00108000 08:01 5636182                    /lib/x86_64-linux-gnu/libm-2.24.so
+7fe994882000-7fe994883000 r--p 00107000 08:01 5636182                    /lib/x86_64-linux-gnu/libm-2.24.so
+7fe994883000-7fe994884000 rw-p 00108000 08:01 5636182                    /lib/x86_64-linux-gnu/libm-2.24.so
+7fe994884000-7fe99547c000 r-xp 00000000 08:01 28575907                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fe99547c000-7fe99567c000 ---p 00bf8000 08:01 28575907                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fe99567c000-7fe99571b000 r--p 00bf8000 08:01 28575907                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fe99571b000-7fe995744000 rw-p 00c97000 08:01 28575907                   /home/yogesh/Software/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fe995744000-7fe995788000 rw-p 00000000 00:00 0 
+7fe995788000-7fe9957a0000 r-xp 00000000 08:01 5636193                    /lib/x86_64-linux-gnu/libpthread-2.24.so
+7fe9957a0000-7fe9959a0000 ---p 00018000 08:01 5636193                    /lib/x86_64-linux-gnu/libpthread-2.24.so
+7fe9959a0000-7fe9959a1000 r--p 00018000 08:01 5636193                    /lib/x86_64-linux-gnu/libpthread-2.24.so
+7fe9959a1000-7fe9959a2000 rw-p 00019000 08:01 5636193                    /lib/x86_64-linux-gnu/libpthread-2.24.so
+7fe9959a2000-7fe9959a6000 rw-p 00000000 00:00 0 
+7fe9959a6000-7fe9959a9000 r-xp 00000000 08:01 5636181                    /lib/x86_64-linux-gnu/libdl-2.24.so
+7fe9959a9000-7fe995ba8000 ---p 00003000 08:01 5636181                    /lib/x86_64-linux-gnu/libdl-2.24.so
+7fe995ba8000-7fe995ba9000 r--p 00002000 08:01 5636181                    /lib/x86_64-linux-gnu/libdl-2.24.so
+7fe995ba9000-7fe995baa000 rw-p 00003000 08:01 5636181                    /lib/x86_64-linux-gnu/libdl-2.24.so
+7fe995baa000-7fe995d68000 r-xp 00000000 08:01 5636178                    /lib/x86_64-linux-gnu/libc-2.24.so
+7fe995d68000-7fe995f67000 ---p 001be000 08:01 5636178                    /lib/x86_64-linux-gnu/libc-2.24.so
+7fe995f67000-7fe995f6b000 r--p 001bd000 08:01 5636178                    /lib/x86_64-linux-gnu/libc-2.24.so
+7fe995f6b000-7fe995f6d000 rw-p 001c1000 08:01 5636178                    /lib/x86_64-linux-gnu/libc-2.24.so
+7fe995f6d000-7fe995f71000 rw-p 00000000 00:00 0 
+7fe995f71000-7fe995f87000 r-xp 00000000 08:01 28575767                   /home/yogesh/Software/android-studio/jre/lib/amd64/jli/libjli.so
+7fe995f87000-7fe996186000 ---p 00016000 08:01 28575767                   /home/yogesh/Software/android-studio/jre/lib/amd64/jli/libjli.so
+7fe996186000-7fe996187000 r--p 00015000 08:01 28575767                   /home/yogesh/Software/android-studio/jre/lib/amd64/jli/libjli.so
+7fe996187000-7fe996188000 rw-p 00016000 08:01 28575767                   /home/yogesh/Software/android-studio/jre/lib/amd64/jli/libjli.so
+7fe996188000-7fe9961ae000 r-xp 00000000 08:01 5636101                    /lib/x86_64-linux-gnu/ld-2.24.so
+7fe9961b5000-7fe996288000 rw-p 00000000 00:00 0 
+7fe996288000-7fe99628b000 ---p 00000000 00:00 0 
+7fe99628b000-7fe99638b000 rw-p 00000000 00:00 0 
+7fe996391000-7fe9963a0000 r--s 000ed000 08:01 15738714                   /home/yogesh/Android/Sdk/build-tools/26.0.2/lib/dx.jar
+7fe9963a0000-7fe9963a8000 rw-s 00000000 08:01 10633954                   /tmp/hsperfdata_yogesh/18471
+7fe9963a8000-7fe9963a9000 rw-p 00000000 00:00 0 
+7fe9963a9000-7fe9963aa000 ---p 00000000 00:00 0 
+7fe9963aa000-7fe9963ad000 rw-p 00000000 00:00 0 
+7fe9963ad000-7fe9963ae000 r--p 00025000 08:01 5636101                    /lib/x86_64-linux-gnu/ld-2.24.so
+7fe9963ae000-7fe9963af000 rw-p 00026000 08:01 5636101                    /lib/x86_64-linux-gnu/ld-2.24.so
+7fe9963af000-7fe9963b0000 rw-p 00000000 00:00 0 
+7ffc47080000-7ffc470a1000 rw-p 00000000 00:00 0                          [stack]
+7ffc470f8000-7ffc470fa000 r--p 00000000 00:00 0                          [vvar]
+7ffc470fa000-7ffc470fc000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]
+
+VM Arguments:
+jvm_args: -Djava.awt.headless=true -Xmx4g -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant 
+java_command: com.android.dx.command.Main --dex --num-threads=4 --multi-dex --main-dex-list /home/yogesh/project/site ins/site inspection/app/build/intermediates/multi-dex/release/maindexlist.txt --output /home/yogesh/project/site ins/site inspection/app/build/intermediates/transforms/dex/release/0 --min-sdk-version 16 /home/yogesh/project/site ins/site inspection/app/build/intermediates/transforms/jarMerging/release/0.jar
+java_class_path (initial): /home/yogesh/Android/Sdk/build-tools/26.0.2/lib/dx.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+SHELL=/bin/bash
+DISPLAY=:0
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0x9ebc60], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0x9ebc60], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0x84cf60], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0x84cf60], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0x84cf60], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0x84cf60], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR1: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGUSR2: [libjvm.so+0x84ce30], sa_mask[0]=00100000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: [libjvm.so+0x84d020], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGINT: [libjvm.so+0x84d020], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0x84d020], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0x84d020], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=17.04
+DISTRIB_CODENAME=zesty
+DISTRIB_DESCRIPTION="Ubuntu 17.04"
+
+uname:Linux 4.10.0-42-generic #46-Ubuntu SMP Mon Dec 4 14:38:01 UTC 2017 x86_64
+libc:glibc 2.24 NPTL 2.24 
+rlimit: STACK 8192k, CORE 0k, NPROC 30456, NOFILE 4096, AS infinity
+load average:9.67 5.77 3.09
+
+/proc/meminfo:
+MemTotal:        7843720 kB
+MemFree:          113688 kB
+MemAvailable:      63872 kB
+Buffers:            4364 kB
+Cached:           290500 kB
+SwapCached:         4696 kB
+Active:          6454876 kB
+Inactive:         956300 kB
+Active(anon):    6395252 kB
+Inactive(anon):   913652 kB
+Active(file):      59624 kB
+Inactive(file):    42648 kB
+Unevictable:         288 kB
+Mlocked:             288 kB
+SwapTotal:       2097148 kB
+SwapFree:          15448 kB
+Dirty:               376 kB
+Writeback:          1024 kB
+AnonPages:       7113140 kB
+Mapped:           211420 kB
+Shmem:            192284 kB
+Slab:             129692 kB
+SReclaimable:      67836 kB
+SUnreclaim:        61856 kB
+KernelStack:       19920 kB
+PageTables:        98488 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     6019008 kB
+Committed_AS:   20151288 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:   1857536 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+DirectMap4k:      258232 kB
+DirectMap2M:     6748160 kB
+DirectMap1G:     2097152 kB
+
+
+CPU:total 4 (initial active 4) (4 cores per cpu, 1 threads per core) family 6 model 60 stepping 3, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, lzcnt, tsc, tscinvbit, bmi1, bmi2
+
+/proc/cpuinfo:
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 60
+model name	: Intel(R) Core(TM) i5-4440S CPU @ 2.80GHz
+stepping	: 3
+microcode	: 0x23
+cpu MHz		: 800.146
+cache size	: 6144 KB
+physical id	: 0
+siblings	: 4
+core id		: 0
+cpu cores	: 4
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid xsaveopt dtherm ida arat pln pts
+bugs		:
+bogomips	: 5598.48
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 1
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 60
+model name	: Intel(R) Core(TM) i5-4440S CPU @ 2.80GHz
+stepping	: 3
+microcode	: 0x23
+cpu MHz		: 800.146
+cache size	: 6144 KB
+physical id	: 0
+siblings	: 4
+core id		: 1
+cpu cores	: 4
+apicid		: 2
+initial apicid	: 2
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid xsaveopt dtherm ida arat pln pts
+bugs		:
+bogomips	: 5598.48
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 2
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 60
+model name	: Intel(R) Core(TM) i5-4440S CPU @ 2.80GHz
+stepping	: 3
+microcode	: 0x23
+cpu MHz		: 799.975
+cache size	: 6144 KB
+physical id	: 0
+siblings	: 4
+core id		: 2
+cpu cores	: 4
+apicid		: 4
+initial apicid	: 4
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid xsaveopt dtherm ida arat pln pts
+bugs		:
+bogomips	: 5598.48
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 3
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 60
+model name	: Intel(R) Core(TM) i5-4440S CPU @ 2.80GHz
+stepping	: 3
+microcode	: 0x23
+cpu MHz		: 799.975
+cache size	: 6144 KB
+physical id	: 0
+siblings	: 4
+core id		: 3
+cpu cores	: 4
+apicid		: 6
+initial apicid	: 6
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid xsaveopt dtherm ida arat pln pts
+bugs		:
+bogomips	: 5598.48
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+
+
+Memory: 4k page, physical 7843720k(113688k free), swap 2097148k(15448k free)
+
+vm_info: OpenJDK 64-Bit Server VM (25.152-b01) for linux-amd64 JRE (1.8.0_152-release-915-b01), built by "builder" with gcc 4.8.4
+
+time: Sat Apr 28 16:14:34 2018
+elapsed time: 120 seconds (0d 0h 2m 0s)
+

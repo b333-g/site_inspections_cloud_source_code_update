@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+<item
+        android:id="@+id/dropdown_menu1"
+        android:title="Edit"
+        android:visible="true"
+        android:icon="@mipmap/edit"
+       android:actionLayout="@layout/spinner_row_issue_type"
+
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/dropdown_menu2"
+        app:showAsAction="always"
+        android:title="Delete"
+        android:icon="@drawable/delete"
+        android:visible="true" />
+    <item
+        android:id="@+id/dropdown_menu3"
+        app:showAsAction="always"
+        android:title="Report"
+        android:icon="@drawable/report_new"
+        android:visible="true" />
+
+
+</menu>
