@@ -38,12 +38,12 @@
             android:id="@+id/textViewAddnewIssueTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Report"
+            android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/margin_medium_large"
+            android:text="@string/report"
             android:textColor="@color/white"
-            android:textStyle="normal"
             android:textSize="@dimen/text_large"
-            android:layout_centerVertical="true"/>
+            android:textStyle="normal" />
 
         <LinearLayout
             android:id="@+id/ll_AddNewIssueDb"

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<android.support.v7.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/margin_tiny"
@@ -16,276 +15,287 @@
         android:layout_gravity="center_vertical"
         android:layout_marginTop="@dimen/margin_tiny"
         android:layout_marginBottom="@dimen/margin_tiny"
-        android:src="@drawable/red"
-        />
+        android:src="@drawable/red" />
 
     <RelativeLayout
         android:id="@+id/frameLayout_IssueAdapterRow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/margin_very_tiny"
-        android:orientation="horizontal"
         android:clickable="true"
+        android:orientation="horizontal"
         android:paddingLeft="@dimen/margin_left_right_10dp"
         android:paddingBottom="@dimen/margin_left_right_10dp">
 
 
-
-   <LinearLayout
-       android:id="@+id/llImageView"
-       android:layout_width="@dimen/poster_thumb_width"
-       android:layout_height="@dimen/poster_thumb_width"
-       android:background="@color/image_border_color"
-       android:layout_marginLeft="@dimen/margin_medium"
-       android:layout_marginTop="@dimen/margin_left_right_10dp"
-       android:orientation="horizontal">
-
-
-
-       <ImageView
-           android:id="@+id/imageView_ProjectImage"
-           android:layout_width="match_parent"
-           android:layout_height="match_parent"
-           android:padding="@dimen/pending_tiny_small"
-           android:layout_toRightOf="@+id/imageView_LineStrip"
-           android:scaleType="centerCrop" />
-   </LinearLayout>
-
         <LinearLayout
-            android:id="@+id/ll2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="left"
-            android:layout_marginRight="@dimen/margin_small_mediam"
-            android:layout_marginLeft="@dimen/margin_small_mediam"
-            android:layout_toRightOf="@+id/llImageView"
-            android:layout_toLeftOf="@+id/llright"
-            android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/textView_IssueTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="top|left"
-                android:text="Project Name"
-                android:textColor="@color/colorPrimary"
-                android:textSize="@dimen/text_small_medium"
-                android:textStyle="bold">
-
-            </TextView>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="@dimen/margin_medium">
-
-                <TextView
-                    android:id="@+id/textViewLabelIssueListCreateDate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/crite_date"
-                    android:textColor="@color/label_color"
-                    android:textSize="@dimen/text_size_9"
-                    android:textStyle="normal" />
-
-                <TextView
-                    android:id="@+id/textViewLabelIssueListDueDate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingLeft="5dp"
-                    android:text="@string/due_date"
-                    android:textColor="@color/label_color"
-                    android:textSize="@dimen/text_size_9"
-                    android:textStyle="normal" />
-
-            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/textView_IssueCreatDate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingBottom="5dp"
-                    android:paddingRight="5dp"
-                    android:text="20-03-1995"
-                    android:textColor="@color/colorPrimary"
-                    android:textSize="@dimen/text_very_small"
-                    android:textStyle="normal" />
-
-                <TextView
-                    android:id="@+id/textView_IssueDueDate"
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingBottom="5dp"
-                    android:paddingLeft="5dp"
-                    android:paddingRight="5dp"
-                    android:text="20-03-1995"
-                    android:textColor="@color/colorPrimary"
-                    android:textSize="@dimen/text_very_small"
-                    android:textStyle="normal" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="@dimen/margin_medium">
-
-                <TextView
-                    android:id="@+id/textViewLabelIssueListAssignTo"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/issue_assign_to"
-                    android:textColor="@color/label_color"
-                    android:textSize="@dimen/text_size_9"
-                    android:textStyle="normal" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingLeft="5dp"
-                    android:text="@string/status"
-                    android:textColor="@color/label_color"
-                    android:textSize="@dimen/text_size_9"
-                    android:textStyle="normal" />
-
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView_IssueAssignToVal"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingBottom="5dp"
-                    android:paddingRight="5dp"
-                    android:text="Rajesh"
-                    android:textColor="@color/colorPrimary"
-                    android:textSize="@dimen/text_very_small"
-                    android:textStyle="normal" />
-
-                <TextView
-                    android:id="@+id/textView_IssueStatusVal"
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingBottom="5dp"
-                    android:paddingLeft="5dp"
-                    android:paddingRight="5dp"
-                    android:text="Open"
-                    android:textColor="@color/colorPrimary"
-                    android:textSize="@dimen/text_very_small"
-                    android:textStyle="normal" />
-
-            </LinearLayout>
-
-
-
-
-        </LinearLayout>
-
-
-
-
-        <LinearLayout
-            android:id="@+id/llright"
-            android:layout_width="48dp"
-            android:layout_height="wrap_content"
-            android:gravity="right"
-            android:layout_alignParentRight="true"
-            android:orientation="vertical">
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:weightSum="2">
-
                 <LinearLayout
-                    android:id="@+id/ll_ContextMenu"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal"
-                    android:paddingTop="@dimen/margin_left_right_10dp"
-                    android:orientation="vertical">
-
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentRight="true"
-                        android:layout_weight="1"
-                        android:gravity="top|center_horizontal"
-                        android:text="&#8942;"
-                        android:textAppearance="?android:textAppearanceLarge"
-                        android:textColor="@color/colorAccent"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical|left"
-                    android:orientation="vertical"
-                    android:padding="15dp">
+                    android:id="@+id/llImageView"
+                    android:layout_width="@dimen/poster_thumb_width"
+                    android:layout_height="@dimen/poster_thumb_width"
+                    android:layout_marginLeft="@dimen/margin_medium"
+                    android:layout_marginTop="@dimen/margin_left_right_10dp"
+                    android:layout_marginBottom="@dimen/margin_left_right_10dp"
+                    android:background="@color/image_border_color"
+                    android:orientation="horizontal">
 
                     <ImageView
-                        android:id="@+id/imageView_RightArrow"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/imageView_ProjectImage"
+                        android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_marginRight="0dp"
-                        android:gravity="left"
-                        android:src="@drawable/rarrow"
-                        android:tint="@color/gray_text" />
-
+                        android:padding="@dimen/pending_tiny_small"
+                        android:scaleType="centerCrop" />
                 </LinearLayout>
 
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_8dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/ll2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="left"
+                            android:layout_weight="3"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/textView_IssueTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="top|left"
+                                android:text="@string/project_name"
+                                android:textColor="@color/colorPrimary"
+                                android:textSize="@dimen/text_small_medium"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ll_ContextMenu"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.4"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="top|center_horizontal"
+                                android:text="&#8942;"
+                                android:textAppearance="?android:textAppearanceLarge"
+                                android:textColor="@color/colorAccent"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/textViewLabelIssueListCreateDate"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/crite_date"
+                                    android:textColor="@color/label_color"
+                                    android:textSize="@dimen/text_size_9"
+                                    android:textStyle="normal" />
+
+                                <TextView
+                                    android:id="@+id/textViewLabelIssueListDueDate"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:paddingLeft="5dp"
+                                    android:text="@string/due_date"
+                                    android:textColor="@color/label_color"
+                                    android:textSize="@dimen/text_size_9"
+                                    android:textStyle="normal" />
 
 
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/textView_IssueCreatDate"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:paddingRight="5dp"
+                                    android:paddingBottom="5dp"
+                                    android:text="20-03-1995"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textSize="@dimen/text_very_small"
+                                    android:textStyle="normal" />
+
+                                <TextView
+                                    android:id="@+id/textView_IssueDueDate"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:paddingLeft="5dp"
+                                    android:paddingRight="5dp"
+                                    android:paddingBottom="5dp"
+                                    android:text="20-03-1995"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textSize="@dimen/text_very_small"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="@dimen/_5dp"
+                            android:layout_weight="0.4"
+                            android:gravity="top|center_horizontal"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/imageView_RightArrow"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/rarrow"
+                                android:tint="@color/gray_text" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/textViewLabelIssueListAssignTo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/issue_assign_to"
+                            android:textColor="@color/label_color"
+                            android:textSize="@dimen/text_size_9"
+                            android:textStyle="normal" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.3"
+                            android:paddingLeft="5dp"
+                            android:text="@string/status"
+                            android:textColor="@color/label_color"
+                            android:textSize="@dimen/text_size_9"
+                            android:textStyle="normal" />
+
+                        <TextView
+                            android:id="@+id/textViewLabelIssueListReferenceNumber"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/reference_no"
+                            android:textColor="@color/label_color"
+                            android:textSize="@dimen/text_size_9"
+                            android:textStyle="normal" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/textView_IssueAssignToVal"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:paddingRight="5dp"
+                            android:paddingBottom="5dp"
+                            android:text="Rajesh"
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="@dimen/text_very_small"
+                            android:textStyle="normal" />
+
+                        <TextView
+                            android:id="@+id/textView_IssueStatusVal"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.3"
+                            android:paddingLeft="5dp"
+                            android:paddingRight="5dp"
+                            android:paddingBottom="5dp"
+                            android:text="Open"
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="@dimen/text_very_small"
+                            android:textStyle="normal" />
+
+                        <TextView
+                            android:id="@+id/textView_IssueReferenceNumberVal"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:paddingRight="5dp"
+                            android:paddingBottom="5dp"
+                            android:text=""
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="@dimen/text_very_small"
+                            android:textStyle="normal"
+                            tools:ignore="HardcodedText" />
+
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
-
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/ll_DragDrop"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:layout_alignParentBottom="true"
             android:layout_alignParentRight="true"
+            android:layout_alignParentBottom="true"
             android:layout_weight="0"
             android:gravity="bottom|right"
             android:orientation="vertical"
             android:padding="@dimen/pending_tiny_medium_new"
             android:visibility="gone">
+
             <ImageView
                 android:layout_width="28dp"
                 android:layout_height="28dp"
@@ -294,7 +304,6 @@
                 android:src="@drawable/drag_icon"
                 android:tint="@color/gray_text" />
         </LinearLayout>
-
 
     </RelativeLayout>
 

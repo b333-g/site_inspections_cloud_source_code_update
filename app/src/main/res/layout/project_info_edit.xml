@@ -57,7 +57,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:background="@null"
-                                android:hint="@string/project_name"
+                                android:hint="@string/Project_name"
                                 android:inputType="textCapSentences"
                                 android:textColor="@color/colorBlack"
                                 android:textColorHint="@color/gray_text"
@@ -81,12 +81,12 @@
 
                             <TextView
                                 android:id="@+id/errorProjectName"
+                                style="@style/errorTextColor"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layout_toLeftOf="@+id/llcountProjectName"
                                 android:gravity="bottom"
                                 android:singleLine="true"
-                                android:layout_toLeftOf="@+id/llcountProjectName"
-                                style="@style/errorTextColor"
 
                                 android:textSize="@dimen/text_small" />
 

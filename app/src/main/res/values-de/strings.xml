@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ortsbegehung</string>
+    <string name="start">Start</string>
+    <string name="skip">ÜBERSPRINGEN</string>
+    <string name="start_app">App starten ---></string>
+    <string name="addNewPro">Neues Projekt hinzufügen</string>
+    <string name="slide_1_title">Hallo Essen!</string>
+    <string name="slide_1_desc">Der einfachste Weg, Essen in deinem Lieblingsrestaurant zu bestellen!</string>
+    <string name="slide_2_title">Filmtickets</string>
+    <string name="slide_2_desc">Buche Kinokarten für deine Familie und Freunde!</string>
+    <string name="slide_3_title">Großartige Rabatte</string>
+    <string name="slide_3_desc">Beste Rabatte auf jeden einzelnen Service, den wir anbieten!</string>
+    <string name="slide_4_title">Weltreisen</string>
+    <string name="slide_4_desc">Buche Tickets für alle Verkehrsmittel und bereise die Welt!</string>
+    <string name="play_again_desc">Um den Willkommens-Slider wieder anzuzeigen, gehe zu Einstellungen -> Apps -> Willkommens-Slider -> Daten löschen</string>
+    <string name="play_again">Wieder spielen</string>
+    <string name="please_wait">Bitte warten...</string>
+    <string name="project_name">Projektname</string>
+    <string name="project_location">Standort</string>
+    <string name="project_des">Beschreibung</string>
+    <string name="project_id">Projekt-ID</string>
+    <string name="save">Speichern</string>
+    <string name="errorMsgProjectName">Geben Sie Ihren Projektnamen ein</string>
+    <string name="errorMsgProjectLocation">Geben Sie Ihren Projektstandort ein</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_about_us">Über uns</string>
+    <string name="delete_success_msg">Datensatz wurde erfolgreich gelöscht</string>
+    <string name="successfully_inserted">Informationen wurden erfolgreich gespeichert</string>
+    <string name="confirm_delete_msg">Möchten Sie wirklich löschen </string>
+    <string name="confirm_copy_msg">Möchten Sie wirklich kopieren </string>
+    <string name="add_new_project">Tippen Sie auf die Schaltfläche „+“, um ein neues Projekt hinzuzufügen</string>
+    <string name="tap_add_new_issue">Tippen Sie auf die Schaltfläche „+“, um eine neue Ausgabe hinzuzufügen</string>
+    <string name="tap_add_new_report">Tippen Sie auf die Schaltfläche "+", um einen neuen Bericht zu erstellen</string>
+
+
+    <!-- Symbolleistentitel bei Auswahl des Navigationsmenüelements -->
+    <string-array name="nav_item_activity_titles">
+        <item>Startseite</item>
+        <item>Fotos</item>
+        <item>Filme</item>
+        <item>Benachrichtigungen</item>
+        <item>Einstellungen</item>
+    </string-array>
+    <!-- Menübeschriftungen der Navigationsleiste -->
+    <string name="nav_home">Startseite</string>
+    <string name="activity_title_about_us">Über uns</string>
+    <string name="activity_title_privacy_policy">Datenschutzerklärung</string>
+    <string name="action_clear_all">Alles löschen</string>
+    <string name="action_logout">Abmelden</string>
+    <string name="action_mark_all_read">Alle als gelesen markieren</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="confirm">Sind Sie sicher?</string>
+    <string name="navigation_drawer_open">Navigationsschublade öffnen</string>
+    <string name="navigation_drawer_close">Navigationsschublade schließen</string>
+    <string name="openDrawer">open_drawer</string>
+    <string name="closeDrawer">close_drawer</string>
+    <string name="tab_project">Projekte</string>
+    <string name="tab_observation">Beobachtung</string>
+    <string name="tab_setting">Einstellung</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="btn_yes">Ja</string>
+    <string name="btn_no">Nein</string>
+    <string name="issue_title">Titel der Ausgabe</string>
+    <string name="issue_assign_to">Zuweisen an</string>
+    <string name="date_raised">Erhobenes Datum</string>
+    <string name="date_fix">Datumskorrektur</string>
+    <string name="issue_status">Problemstatus</string>
+    <string name="project_site_id">Projektcode</string>
+    <string name="crite_date">Erstellungsdatum</string>
+    <string name="issue_crite_date">Berichtsdatum</string>
+    <string name="due_date">Fälligkeitsdatum</string>
+    <string name="status">Status</string>
+    <string name="total_issue">Gesamtausgabe</string>
+    <string name="open">Offen</string>
+    <string name="close">Schließen</string>
+    <string name="in_progress">In Bearbeitung</string>
+    <string name="on_hold">In Wartestellung</string>
+    <string name="project_inserted">Informationen wurden erfolgreich gespeichert</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="issues">Probleme</string>
+    <string name="err_msg_select_project_name">Projektnamen auswählen</string>
+    <string name="err_msg_project_name">Projektnamen eingeben</string>
+    <string name="err_msg_project_location">Projektstandort eingeben</string>
+    <string name="err_msg_project_code">Projektcode eingeben</string>
+    <string name="err_msg_project_code_exist">Projektcode existiert bereits</string>
+    <string name="err_msg_project_des">Projektbeschreibung eingeben</string>
+    <string name="err_msg_issue_title">Titel eingeben</string>
+    <string name="err_msg_issue_assign_tp">Geben Sie Zuweisung zum Namen ein</string>
+    <string name="err_msg_issue_des">Beschreibung eingeben</string>
+    <string name="popup_edit">Bearbeiten</string>
+    <string name="popup_delete">Löschen</string>
+    <string name="popup_report">Bericht</string>
+    <string name="project_zip">Projektsicherung (zip)</string>
+    <string name="zip_msg">ZIP-Datei an E-Mail oder Dropbox, Google-Laufwerk weitergeben. </string>
+    <string name="move_text">Hinweis: Berühren und halten Sie den Finger, um den Text an die gewünschte Stelle zu verschieben</string>
+    <string name="issue_image_one">Foto 1</string>
+    <string name="issue_image_two">Foto 2</string>
+    <string name="issue_image_three">Foto 3</string>
+    <string name="issue_image_four">Foto 4</string>
+    <string name="issue_image_five"> Foto 5</string>
+    <string name="filterby">Filtern nach</string>
+    <string name="category">Kategorie</string>
+    <string name="search">Suche</string>
+    <string name="select_status">Bitte auswählen </string>
+    <string name="please_select">Bitte auswählen</string>
+    <string name="select_category">Nicht zutreffend</string>
+    <string name="select_project">Bitte Projekt auswählen</string>
+    <string name="select_issue">Bitte wählen</string>
+    <string name="issue_category">Kategorie</string>
+    <string name="cat_Electric">Elektrische Arbeiten</string>
+    <string name="cat_Plumbing">Sanitär</string>
+    <string name="cat_Flouring">Mehlerei</string>
+    <string name="cat_Wall_finishing">Wandverkleidung</string>
+    <string name="cat_Furniture">Möbel</string>
+    <string name="cat_AC_placement">AC-Platzierung</string>
+    <string name="cat_Decoration">Dekoration </string>
+    <string name="cat_Painting">Malerei</string>
+    <string name="cat_colouring">Ausmalen</string>
+    <string name="cat_other">Andere</string>
+    <string name="all">Alle</string>
+    <!--DefaultValue-Einstellungen-->
+    <string name="Default_Title">Standardtitel des Problems</string>
+    <string name="Default_Description">Standardbeschreibung</string>
+    <string name="Assign_to">Zuweisen an</string>
+    <!--Allgemeine Konfigurationseinstellungen-->
+    <string name="Issue"> Label/Name für Snagging/Issue/Punch-Liste</string>
+    <string name="IssuePlural"> Label/Name für Snagging/Issue/Punch-Liste</string>
+    <string name="Prepared_for">Vorbereitet für</string>
+    <string name="Assign_to_general">Zuweisen an</string>
+    <string name="Date_Raised">Erhobenes Datum</string>
+    <string name="Due_Date">Fälligkeitsdatum</string>
+    <string name="Date_Format"> Datumsformat</string>
+    <string name="select_report_type">Berichtstyp auswählen</string>
+    <string name="select_image_type">Bildtyp auswählen</string>
+    <!--Werte einstellen-->
+    <string name="General_Customization">Allgemeine Formulierungen ändern</string>
+    <string name="Company_Info">Firmeninfo</string>
+    <string name="Report_Config">Berichtskonfiguration</string>
+    <string name="Default_values">Standardwerte</string>
+    <string name="Manage_Tag">Tags verwalten</string>
+    <!--Bericht generieren Werte-->
+    <string name="Project_name">Projektname</string>
+    <string name="Report_type">Berichtstyp</string>
+    <string name="Issue_status">Problemstatus</string>
+    <string name="Image"> Bild auswählen</string>
+    <string name="Report_Assign_to">Zuweisen an</string>
+    <!--Tag-Werte verwalten-->
+    <string name="Electric_work">Elektrische Arbeiten</string>
+    <string name="Plumbing">Sanitär</string>
+    <string name="Flouring">Mehlerei</string>
+    <string name="Wall_finishing">Wandveredelung </string>
+    <string name="Furniture">Möbel</string>
+    <string name="AC_placement">AC-Platzierung</string>
+    <string name="Decoration">Dekoration</string>
+    <string name="Painting">Malerei</string>
+    <string name="Colouring">Färbung</string>
+    <string name="Tag">Schild</string>
+    <string name="enter_text">Geben Sie Ihren Text ein</string>
+    <string name="select_text_size">Wählen Sie die Textgröße</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="anotation">Fotos zum Hervorheben mit Anmerkungen versehen</string>
+    <string name="add_new_issue">Neu hinzufügen</string>
+    <string name="default_image_storage_setting">Bilder werden intern in der App gespeichert, wenn wir diese Option aktiviert lassen, andernfalls würden sie in die Fotobibliothek gehen.</string>
+    <string name="multiple_img_msg">Standardmäßig ist diese Einstellung deaktiviert. Aber wenn Sie dies aktivieren, ermöglicht die App die Aufnahme mehrerer Bilder.</string>
+    <string name="internal">Interner Speicher</string>
+    <string name="note">Hinweis:</string>
+    <string name="note_paint">Hinweis: Nach dem Platzieren von Text können Sie ihn per Drag-and-Drop in den Designbereich verschieben</string>
+    <string name="all_the_issue">Hinweis: Alle Ausgaben dieses Projekts werden gelöscht.</string>
+    <string name="successfully_deleted">Datensatz wurde erfolgreich gelöscht</string>
+    <string name="Other">Nicht zutreffend</string>
+    <string-array name="mobile_manufacturers">
+<item>Wählen Sie einen Artikel aus</item>
+        <item>Samsung</item>
+        <item>Foxconn</item>
+        <item>Apfel</item>
+        <item>Oppo</item>
+        <item>Nokia</item>
+        <item>LYF</item>
+        <item>Xiaomi</item>
+        <item>Huawei</item>
+        <item>Asus</item>
+        <item>Lenovo</item>
+    </string-array>
+    <!--Berichtsparameter-->
+    <string name="pdf">PDF</string>
+    <string name="excel">Excel</string>
+    <string name="with_image">Mit Bild</string>
+    <string name="without_image">Ohne Bild</string>
+    <string name="status_open">Öffnen</string>
+    <string name="status_inPro">In Bearbeitung</string>
+    <string name="status_OnHold">In der Warteschleife</string>
+    <string name="status_Close">Schließen</string>
+    <!--Berichtseinstellungen-->
+    <string name="Title">Diese Optionen werden auf dem Deckblatt des Berichts angezeigt</string>
+    <string name="prepare">Diese Optionen werden auf dem Deckblatt des Berichts angezeigt</string>
+    <string name="title_show_cover_page">Diese Option aktiviert/deaktiviert das Deckblatt des Berichts. Wenn Sie AN lassen, wird nur das
+Deckblatt des Berichts angezeigt.</string>
+    <string name="title_show_page_no_footer">Wenn Sie Seitenzahlen auf Berichtsseiten anzeigen möchten, lassen Sie diese Option
+aktiviert.</string>
+    <string name="title_show_on_copy_write_text">Bitte fügen Sie einen geeigneten Text hinzu, der in der Fußzeile der Berichtsvorlage
+angezeigt wird.</string>
+    <string name="title_show_on_prepare_for">Geben Sie den Namen des Unternehmens/der Person an, an die der Bericht gesendet wurde.</string>
+    <!--Bildgröße ändern-->
+    <string name="selectimagesize">Standard</string>
+    <string name="imagesize1">Niedrig</string>
+    <string name="imagesize2">Mittel</string>
+    <string name="imagesize3">Hoch</string>
+    <string name="cover_page">Deckblatt im Bericht anzeigen</string>
+    <string name="address">Adresse im Bericht anzeigen</string>
+    <string name="page_number">Seitennummer im Bericht anzeigen</string>
+    <string name="timestamp">Zeitstempel auf Berichtbildern anzeigen</string>
+    <string name="pdf_footer">Fußzeilentext der PDF-Berichtsseite</string>
+    <string name="write_pdf_footer">Schreiben Sie den Text für die Fußzeile der PDF-Berichtsseite</string>
+    <string name="Generate_Report">Generieren</string>
+    <string name="Text_Report">Bericht erstellen</string>
+    <string name="notApplicable">Nicht zutreffend</string>
+    <string name="successfully_updated">Informationen wurden erfolgreich gespeichert</string>
+    <string name="there_are_no_project">Es wurden noch keine Projekte hinzugefügt. Bitte</string>
+    <string name="there_are_no_issue">Diesem Projekt wurden noch keine Probleme hinzugefügt. Bitte</string>
+    <string name="dialog_title">Bestätigung</string>
+    <string name="there_no_issue">Es wurden noch keine Probleme hinzugefügt. Bitte</string>
+    <string name="there_no_report">Es wurde noch kein Bericht erstellt. Bitte</string>
+    <string name="All">Alle</string>
+    <string name="enter_text_note">Notiz eingeben</string>
+    <string name="share">Teilen</string>
+    <string name="copy">Kopieren</string>
+    <string name="zip">Zip generieren</string>
+    <string name="confirm_delete_msg_report">Möchten Sie diesen Bericht wirklich löschen</string>
+    <string name="report">Bericht</string>
+    <string name="imageresizeTo">Bildgröße</string>
+    <string name="report_setting_msg">Bitte geben Sie die Unternehmensinformationen ein, wenn Sie diese auf der Berichtsdeckseite anzeigen möchten. Das Deckblatt
+des Berichts ist so gestaltet, dass es eine autorisierte Person , eine Unterschrift, ein Logo usw. anzeigt. \nBitte gehen Sie zur Registerkarte "Einstellungen" und schließen
+Sie die Grundkonfiguration ab.</string>
+    <string name="go_to_report">Bericht wurde erfolgreich erstellt. Bitte gehen Sie zur Registerkarte Bericht, um dies zu überprüfen.</string>
+    <string name="singular">Singuler</string>
+    <string name="plural">Plural</string>
+    <string name="Ok">OK</string>
+    <string name="add_multiple_image">Möchten Sie mehrere Bilder hinzufügen für</string>
+    <string name="Manage_Status">Status verwalten</string>
+    <string name="first">Bitte füge zuerst Foto 1 hinzu</string>
+    <string name="second">Bitte zuerst Foto 2 hinzufügen</string>
+    <string name="third">Bitte zuerst Foto 3 hinzufügen</string>
+    <string name="fourth">Bitte zuerst Foto 4 hinzufügen</string>
+    <string name="start_date">Startdatum</string>
+    <string name="end_date">Enddatum</string>
+    <string name="generate">ZIP zum Teilen generieren</string>
+    <string name="link_to_google_map">www.google.com</string>
+    <string name="Modulename1">Projekte</string>
+    <string name="Modulename2">Probleme</string>
+    <string name="Modulename3">Bericht</string>
+    <string name="Modulename4">Einstellungen</string>
+    <string name="company_name">Firmenname</string>
+    <string name="auditor_name">Auditorname</string>
+    <string name="contact_number_with_country_code">Kontaktnummer mit Ländervorwahl</string>
+    <string name="logo">Logo</string>
+    <string name="signature">Unterschrift</string>
+    <string name="person_signature">Personensignatur</string>
+    <string name="edit_tag">Tag bearbeiten</string>
+    <string name="edit_project">Projekt bearbeiten</string>
+    <string name="project">Projekt</string>
+    <string name="undo">Rückgängig machen</string>
+    <string name="redo">Wiederholen</string>
+    <string name="camera">Kamera</string>
+    <string name="color">Farbe</string>
+    <string name="size">Größe</string>
+    <string name="text">Text</string>
+    <string name="arrow">Pfeil</string>
+    <string name="line">Linie</string>
+    <string name="pen">Stift </string>
+    <string name="circle">Kreis</string>
+    <string name="rect">Recht"</string>
+    <string name="crop">Ernte"</string>
+    <string name="write_status_name_here">Statusnamen hier schreiben</string>
+    <string name="write_tag_name_here">Tagnamen hier schreiben</string>
+    <string name="project_detail">Projektdetail</string>
+    <string name="app_settings">App-Einstellungen</string>
+    <string name="pdf_footer_text">PDF-Fußzeilentext (Copyright)</string>
+    <string name="support">Support</string>
+    <string name="draw_your_signature_here">Zeichne hier deine Unterschrift</string>
+    <string name="clear">clear</string>
+    <string name="there_is_no_project_backup">Es gibt keine Projektsicherung</string>
+    <string name="other">Sonstiges</string>
+    <string name="delete">Löschen</string>
+    <string name="open_camera">Kamera öffnen</string>
+    <string name="gallery">Galerie</string>
+    <string name="pick_color">Farbe auswählen</string>
+    <string name="add">Hinzufügen</string>
+    <string name="advance_search">Erweiterte Suche</string>
+    <string name="title">Titel</string>
+    <string name="site_location">Standortstandort</string>
+    <string name="project_code">Projektcode</string>
+    <string name="project_date">Projektdatum</string>
+    <string name="identified_issues"> Identifizierte Probleme</string>
+    <string name="description">Beschreibung</string>
+    <string name="snag">Hänge</string>
+    <string name="snags">Snags</string>
+    <string name="raised_date">Erhobenes Datum</string>
+    <string name="option"> Option</string>
+    <string name="options">Optionen</string>
+    <string name="please_select_atleast">Bitte wählen Sie mindestens </string>
+    <string name="you_can_only_select_upto">Sie können nur bis zu auswählen </string>
+    <string name="done">Fertig</string>
+    <string name="tag">Schild</string>
+    <string name="ok">Ok</string>
+    <string name="there_is_no">Es gibt keine</string>
+    <string name="recorded_for_this_project"> für dieses Projekt aufgezeichnet</string>
+    <string name="_issue_assign_to">Problem zuordnen an</string>
+    <string name="select_assign_to">Wählen Sie Zuordnen zu</string>
+    <string name="please_enter_few_words">Bitte geben Sie einige Wörter ein</string>
+    <string name="exit_application">Anwendung beenden?</string>
+    <string name="click_yes_to_exit">Klicken Sie zum Beenden auf Ja!</string>
+    <string name="choose_language">Sprache wählen</string>
+    <string name="english">Englisch</string>
+    <string name="german">Deutsch</string>
+    <string name="spanish">Spanisch</string>
+    <string name="french">Französisch</string>
+    <string name="italian">Italienisch</string>
+    <string name="change_language">Sprache ändern</string>
+    <string name="total">Gesamt</string>
+    <string name="reference_no">Ref-Nr.</string>
+    <string name="reference_number">Referenznummer</string>
+    <string name="title...">Titel...</string>
+    <string name="add_new">Neu hinzufügen</string>
+    <string name="no_image_available">Kein Bild verfügbar</string>
+    <string name="select_file">Datei auswählen</string>
+    <string name="select_image_from_gallery">Bild aus Galerie auswählen</string>
+    <string name="send_mail">Mail senden...</string>
+    <string name="there_are_no">Es gibt keine</string>
+    <string name="added_yet_please_tap_on_button_to_add_new">noch hinzugefügt. Bitte tippen Sie auf die Schaltfläche +, um einen neuen</string>
+    <string name="no_match_found">Keine Übereinstimmung gefunden</string>
+    <string name="detail">Detail</string>
+    <string name="title_dialog_fragment_tutorial">DialogFragment Tutorial</string>
+    <string name="please_enter_company_name">Bitte Firmennamen eingeben</string>
+    <string name="please_enter_issue_title">Bitte Ausgabetitel eingeben</string>
+    <string name="please_enter_description_of_issue">Bitte geben Sie den Namen der autorisierten Person ein</string>
+    <string name="observation">Beobachtung</string>
+    <string name="observations">Beobachtungen</string>
+    <string name="want_to_add_multiple_images_for">Möchten Sie mehrere Bilder hinzufügen für</string>
+    <string name="please_assign_someone">Bitte weisen Sie jemanden zu</string>
+    <string name="rate_us">Bewerte uns</string>
+    <string name="feedback_or_support">FeedBack/Support</string>
+    <string name="settings">Einstellungen</string>
+    <string name="zip_file_point1">1. Laden Sie die mit dieser E-Mail angehängte ZIP-Datei herunter.</string>
+    <string name="zip_file_point2">2. Tippen Sie dann nach dem Download auf die ZIP-Datei, entweder über das Benachrichtigungscenter oder die Download-App.</string>
+    <string name="zip_file_point3">3. Es zeigt Ihnen das Site Inspection-Symbol und klicken Sie darauf, dass die ZIP-Datei in die Site Inspection-App importiert wird.</string>
+    <string name="for_more_help">Für weitere Hilfe besuchen Sie bitte den folgenden Link.</string>
+    <string name="share_with">Teilen mit</string>
+    <string name="share_file_using">Datei teilen mit</string>
+    <string name="hello">Hallo</string>
+    <string name="permission_is_required_for_import_the_project">Berechtigung ist für den Import des Projekts erforderlich</string>
+    <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Gerät hat keine Anwendung zum Öffnen dieser Datei. Bitte im Playstore herunterladen.</string>
+
+</resources>

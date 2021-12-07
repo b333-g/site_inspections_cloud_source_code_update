@@ -1,6 +1,7 @@
 package com.construction_site_inspection.adapter;
 
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
@@ -83,7 +84,7 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
 
     // Replace the contents of a view (invoked by the layout manager)
     @Override
-    public void onBindViewHolder(RecyclerView.ViewHolder holder, final int position) {
+    public void onBindViewHolder(RecyclerView.ViewHolder holder,  final int position) {
 
         Log.e("pos",""+position);
         if (position >= getItemCount() - 1 && isMoreDataAvailable && !isLoading && loadMoreListener != null) {
@@ -103,19 +104,19 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
                     !issueStatus.equalsIgnoreCase("On Hold")){
                 viewHolder.strip.setImageResource(R.drawable.perpal);
             }else{
-                if(issueInfoList.get(position).getIssueStatus().equals(context.getString(R.string.open))){
+                if(issueInfoList.get(position).getIssueStatus().equals("Open")){
                     viewHolder.strip.setImageResource(R.drawable.red);
                 }
 
-                if(issueInfoList.get(position).getIssueStatus().equals(context.getString(R.string.close))){
+                if(issueInfoList.get(position).getIssueStatus().equals("Close")){
                     viewHolder.strip.setImageResource(R.drawable.green);
                 }
 
-                if(issueInfoList.get(position).getIssueStatus().equals(context.getString(R.string.in_progress))){
+                if(issueInfoList.get(position).getIssueStatus().equals("In Progress")){
                     viewHolder.strip.setImageResource(R.drawable.blue);
                 }
 
-                if(issueInfoList.get(position).getIssueStatus().equals(context.getString(R.string.on_hold))){
+                if(issueInfoList.get(position).getIssueStatus().equals("On Hold")){
                     viewHolder.strip.setImageResource(R.drawable.yellow);
                 }
             }
@@ -131,10 +132,15 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
             viewHolder.textViewLabelIssueListAssignTo.setEllipsize(TextUtils.TruncateAt.END);
             viewHolder.textViewLabelIssueListAssignTo.setSingleLine(true);
 
-            //change label
+          /*  //change label
             viewHolder.textViewLabelIssueListCreateDate.setText(obj.getLabelRasidDate());
             viewHolder.textViewLabelIssueListDueDate.setText(obj.getLabelDueDate());
             viewHolder.textViewLabelIssueListAssignTo.setText(obj.getLabelAssignTo());
+*/
+            //change label
+            viewHolder.textViewLabelIssueListCreateDate.setText(context.getString(R.string.raised_date));
+            viewHolder.textViewLabelIssueListDueDate.setText(context.getString(R.string.due_date));
+            viewHolder.textViewLabelIssueListAssignTo.setText(context.getString(R.string.Assign_to_general));
 
 
             //change date format
@@ -154,6 +160,9 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
             viewHolder.textViewIssueStatusVal.setText(issueInfoList.get(position).getIssueStatus());
 
 
+            if(issueInfoList.get(position).getIssueReference() != null && !issueInfoList.get(position).getIssueReference().equalsIgnoreCase("null")){
+                viewHolder.textViewIssueReferenceNumberVal.setText(issueInfoList.get(position).getIssueReference());
+            }
 
             //File file = new File(Environment.getExternalStorageDirectory()+"/Site Inspection/"+issueInfoList.get(position).getIssueImageOneName());
 
@@ -284,6 +293,10 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
 
         @BindView(R.id.ll_DragDrop)
         LinearLayout llDragDrop;
+
+        @BindView(R.id.textView_IssueReferenceNumberVal)
+        TextView textViewIssueReferenceNumberVal;
+
 
         public ViewHolder(View itemView) {
             super(itemView);

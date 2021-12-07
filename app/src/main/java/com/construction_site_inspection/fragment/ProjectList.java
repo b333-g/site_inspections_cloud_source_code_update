@@ -9,6 +9,8 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
@@ -36,6 +38,7 @@ import android.support.v7.widget.Toolbar;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.TextWatcher;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -59,6 +62,7 @@ import android.widget.Toast;
 
 import com.construction_site_inspection.adapter.IssueStatusTypeAdapter;
 import com.construction_site_inspection.model.ManageStatus;
+import com.construction_site_inspection.util.UserPreferences;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -173,6 +177,7 @@ public class ProjectList extends BaseFragment {
     private static final int PERMISSION_REQUEST_CODE = 111;
     private int value = 0;
 
+    private boolean is_language_choose;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -183,6 +188,10 @@ public class ProjectList extends BaseFragment {
         editor.putString(Constant.TAP_TARGET, "status");
         editor.commit();
         Util.hideKeyBoard(getActivity());
+        is_language_choose = UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE,false);
+        if(is_language_choose){
+            Util.setAppLocale(UserPreferences.getKeyLanguageCode(),getActivity());
+        }
         //showProgressDialog();
     }
 
@@ -1133,7 +1142,7 @@ public class ProjectList extends BaseFragment {
         final TextView textViewEndDate = (TextView) dialog.findViewById(R.id.textView_EndDate);
         TextView textViewLabelStatus = (TextView) dialog.findViewById(R.id.textViewLabelAdvanceSearchIssueStatus);
         //  textViewLabelIssue.setText(obj.getLabelIssueLabel());
-        textViewLabelStatus.setText(generalCustomization.getLabelIssueLabel() + " Status");
+        textViewLabelStatus.setText(generalCustomization.getLabelIssueLabel() + " "+getString(R.string.status));
         TextView textViewLabelAssignTo = (TextView) dialog.findViewById(R.id.textViewLabelAdvanceSearchAssignTo);
         textViewLabelAssignTo.setText(generalCustomization.getLabelAssignTo());
         Spinner spinnerIssueStatus = (Spinner) dialog.findViewById(R.id.spinner_ZipProjectStatus);
@@ -2634,7 +2643,7 @@ public class ProjectList extends BaseFragment {
                     addShareProject();
 
                 } else {
-                    Toast.makeText(activity, "Permission Is required for import the project", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, getString(R.string.permission_is_required_for_import_the_project), Toast.LENGTH_SHORT).show();
                 }
                 break;
         }

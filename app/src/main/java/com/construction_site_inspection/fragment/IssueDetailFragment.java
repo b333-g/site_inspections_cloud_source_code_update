@@ -105,6 +105,9 @@ public class IssueDetailFragment extends BaseFragment implements View.OnClickLis
     @BindView(R.id.ll_BackIssueDetail)
     LinearLayout llBackIssueDetail;
 
+    @BindView(R.id.textView_DtlIssueReference)   //add by megha
+    TextView textViewDtlIssueReference;
+
     public static float screen_width;
 
 
@@ -172,19 +175,23 @@ public class IssueDetailFragment extends BaseFragment implements View.OnClickLis
         // setting create date
         textViewLabelIssueDtlCreateDate.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelIssueDtlCreateDate.setSingleLine(true);
-        textViewLabelIssueDtlCreateDate.setText(obj.getLabelRasidDate());
+//        textViewLabelIssueDtlCreateDate.setText(obj.getLabelRasidDate());
+        textViewLabelIssueDtlCreateDate.setText(getString(R.string.raised_date));
 
         // setting due date
         textViewLabelIssueDtlDueDate.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelIssueDtlDueDate.setSingleLine(true);
-        textViewLabelIssueDtlDueDate.setText(obj.getLabelDueDate());
+//        textViewLabelIssueDtlDueDate.setText(obj.getLabelDueDate());
+        textViewLabelIssueDtlDueDate.setText(R.string.due_date);
 
         // setting assign to
         textViewLabelIssueDtlAssignTo.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelIssueDtlAssignTo.setSingleLine(true);
-        textViewLabelIssueDtlAssignTo.setText(obj.getLabelAssignTo());
+//        textViewLabelIssueDtlAssignTo.setText(obj.getLabelAssignTo());
+        textViewLabelIssueDtlAssignTo.setText(getString(R.string.Assign_to));
 
-        textViewIssueDetailTitle.setText(obj.getLabelIssueLabel()+" Detail ");
+//        textViewIssueDetailTitle.setText(obj.getLabelIssueLabel()+" Detail ");
+        textViewIssueDetailTitle.setText(getString(R.string.snag)+" "+getString(R.string.detail));
 
 
         Bundle bundle = getArguments();
@@ -206,6 +213,10 @@ public class IssueDetailFragment extends BaseFragment implements View.OnClickLis
         textViewDtlIssueCreatDate.setText(issueCreateDate);
         textViewDtlIssueDueDate.setText(issueDueDate);
         textViewDtlIssueStatus.setText(issueInfo.getIssueStatus());
+
+        if(issueInfo.getIssueReference() != null &&!issueInfo.getIssueReference().equalsIgnoreCase("null")){
+            textViewDtlIssueReference.setText(issueInfo.getIssueReference()); // add  by megha
+        }
 
         if(!issueInfo.getIssueImageOneName().equalsIgnoreCase("issueImageOne")) {
             llIssueDtlImage1.setVisibility(View.VISIBLE);
@@ -313,17 +324,22 @@ public class IssueDetailFragment extends BaseFragment implements View.OnClickLis
         obj= Util.getIssueLable(getActivity());
         textViewLabelIssueDtlCreateDate.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelIssueDtlCreateDate.setSingleLine(true);
-        textViewLabelIssueDtlCreateDate.setText(obj.getLabelRasidDate());
+//        textViewLabelIssueDtlCreateDate.setText(obj.getLabelRasidDate());
+        textViewLabelIssueDtlCreateDate.setText(getString(R.string.raised_date));
+
 
         // setting due date
         textViewLabelIssueDtlDueDate.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelIssueDtlDueDate.setSingleLine(true);
-        textViewLabelIssueDtlDueDate.setText(obj.getLabelDueDate());
+//        textViewLabelIssueDtlDueDate.setText(obj.getLabelDueDate());
+        textViewLabelIssueDtlDueDate.setText(getString(R.string.due_date));
+
 
         // setting assign to
         textViewLabelIssueDtlAssignTo.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelIssueDtlAssignTo.setSingleLine(true);
-        textViewLabelIssueDtlAssignTo.setText(obj.getLabelAssignTo());
+//        textViewLabelIssueDtlAssignTo.setText(obj.getLabelAssignTo());
+        textViewLabelIssueDtlAssignTo.setText(getString(R.string.Assign_to));
 
         String issueCreateDate= Util.changeDateWithFormat(obj.getLabelDateFormat(),issueInfo.getIssueDateRaised());
         String issueDueDate= Util.changeDateWithFormat(obj.getLabelDateFormat(),issueInfo.getIssueDateFix());

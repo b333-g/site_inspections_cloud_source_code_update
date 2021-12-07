@@ -3,6 +3,7 @@ package com.construction_site_inspection.fragment;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.annotation.Nullable;
@@ -18,12 +19,15 @@ import com.construction_site_inspection.R;
 import com.construction_site_inspection.activity.MainActivity;
 import com.construction_site_inspection.adapter.ExpandableListAdapter;
 import com.construction_site_inspection.app.Constant;
+import com.construction_site_inspection.custom.ChooseLanguageDialog;
 import com.construction_site_inspection.model.Setting;
+import com.construction_site_inspection.util.UserPreferences;
 import com.construction_site_inspection.util.Util;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -56,7 +60,9 @@ public class SettingsFragment extends BaseFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
        // Util.hideSoftKeyBoard(getActivity());
-
+        if(UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE,false)){
+            Util.setAppLocale(UserPreferences.getKeyLanguageCode(),getActivity());
+        }
 
     }
 
@@ -133,6 +139,9 @@ public class SettingsFragment extends BaseFragment {
                             Util.addFragmentScreenWithBackState(getActivity().getSupportFragmentManager(), R.id.root_fragment_setting,
                                     zipFileFragment, Constant.TAG_PROJECT_ZIP);
                             break;
+                        case 7:
+                            getAllLanguages();
+                            break;
                     }
                 }else{
 
@@ -206,7 +215,7 @@ public class SettingsFragment extends BaseFragment {
         super.onPrepareOptionsMenu(menu);
         Util.hideSoftKeyBoard(getActivity());
         menu.clear();
-        ((MainActivity) getActivity()).setActionBarTitle("Settings");
+        ((MainActivity) getActivity()).setActionBarTitle(getString(R.string.settings));
         ((AppCompatActivity) getActivity()).getSupportActionBar().setDisplayHomeAsUpEnabled(false);
         ((AppCompatActivity) getActivity()).getSupportActionBar().setDisplayShowHomeEnabled(true);
 
@@ -218,8 +227,9 @@ public class SettingsFragment extends BaseFragment {
         listDataChild = new HashMap<String, List<Setting>>();
 
         // Adding child data
-        listDataHeader.add("App Settings");
-        listDataHeader.add("Support");
+//        listDataHeader.add(getString(R.string.feedback_or_support));
+        listDataHeader.add(getString(R.string.app_settings));
+        listDataHeader.add(getString(R.string.support));
 
         // Adding child data
         List<Setting> settingList = new ArrayList<>();
@@ -230,12 +240,54 @@ public class SettingsFragment extends BaseFragment {
         settingList.add(new Setting(R.drawable.tag, getString(R.string.Manage_Tag)));
         settingList.add(new Setting(R.drawable.status, getString(R.string.Manage_Status)));
         settingList.add(new Setting(R.drawable.zip_icon_light_gray, getString(R.string.project_zip)));
+        settingList.add(new Setting(R.drawable.choose_language, getString(R.string.change_language)));
 
         List<Setting> supportSettingList = new ArrayList<>();
-        supportSettingList.add(new Setting(R.drawable.rate, "Rate Us"));
-        supportSettingList.add(new Setting(R.drawable.tell_us, "Feed Back/Support"));
+        supportSettingList.add(new Setting(R.drawable.rate, getString(R.string.rate_us)));
+        supportSettingList.add(new Setting(R.drawable.tell_us, getString(R.string.feedback_or_support)));
 
         listDataChild.put(listDataHeader.get(0), settingList); // Header, Child data
         listDataChild.put(listDataHeader.get(1), supportSettingList);
+    }
+
+    private void getAllLanguages() {
+        ArrayList<String> languageList = new ArrayList<>();
+        languageList.add(getString(R.string.english));
+        languageList.add(getString(R.string.german));
+        languageList.add(getString(R.string.spanish));
+        languageList.add(getString(R.string.french));
+        languageList.add(getString(R.string.italian));
+
+        try {
+            ChooseLanguageDialog chooseLanguageDialog = new ChooseLanguageDialog(getContext(), languageList, new ChooseLanguageDialog.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(int position ,boolean isFinal) {
+                    switch (position) {
+                        case 0:
+                            UserPreferences.setKeyLanguageCode("en");
+                            break;
+                        case 1:
+                            UserPreferences.setKeyLanguageCode("de");
+                            break;
+                        case 2:
+                            UserPreferences.setKeyLanguageCode("es");
+                            break;
+                        case 3:
+                            UserPreferences.setKeyLanguageCode("fr");
+                            break;
+                        case 4:
+                            UserPreferences.setKeyLanguageCode("it");
+                            break;
+                    }
+                    if(isFinal){
+                        UserPreferences.setBooleanValue(Constant.IS_LANGUAGE_CHOOSE, true);
+                        getActivity().recreate();
+                    }
+                }
+            });
+            chooseLanguageDialog.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

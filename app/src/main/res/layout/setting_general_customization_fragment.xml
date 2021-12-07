@@ -48,16 +48,16 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/General_Customization"
-                android:textColor="@android:color/white"
-                android:paddingLeft="@dimen/pending_medium"
-                android:textStyle="normal"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:layout_alignParentLeft="true"
                 android:layout_centerVertical="true"
                 android:layout_toLeftOf="@+id/ll_AddGenSetting"
-                android:textSize="@dimen/text_large_medium"/>
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingLeft="@dimen/pending_medium"
+                android:text="@string/General_Customization"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/text_large_medium"
+                android:textStyle="normal" />
 
             <LinearLayout
                 android:id="@+id/ll_AddGenSetting"

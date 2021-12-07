@@ -60,7 +60,7 @@
                         android:id="@+id/textViewIssueListTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Issues"
+                        android:text="@string/issues"
                         android:textColor="@color/white"
                         android:textStyle="normal"
                         android:textSize="@dimen/text_large"

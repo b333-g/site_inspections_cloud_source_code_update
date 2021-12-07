@@ -62,7 +62,7 @@
                                 android:background="@null"
                                 android:backgroundTint="@color/gray_text"
                                 android:gravity="bottom|left"
-                                android:hint="@string/project_name"
+                                android:hint="@string/Project_name"
                                 android:inputType="textCapSentences"
                                 android:paddingTop="@dimen/pending_small"
                                 android:scrollbars="vertical"

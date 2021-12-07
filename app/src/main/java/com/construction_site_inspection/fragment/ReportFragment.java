@@ -3,6 +3,7 @@ package com.construction_site_inspection.fragment;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -28,10 +29,12 @@ import com.construction_site_inspection.app.Constant;
 import com.construction_site_inspection.app.Root;
 import com.construction_site_inspection.db.LocalDatabase;
 import com.construction_site_inspection.model.PdfReportInfo;
+import com.construction_site_inspection.util.UserPreferences;
 import com.construction_site_inspection.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -59,7 +62,6 @@ public class ReportFragment extends BaseFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
        // Util.hideSoftKeyBoard(getActivity());
-
 
     }
 
@@ -337,7 +339,6 @@ public class ReportFragment extends BaseFragment {
 
         }
         }
-
 
 }
 

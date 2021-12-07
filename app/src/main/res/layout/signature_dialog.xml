@@ -19,7 +19,7 @@
         android:textColor="@color/colorAccent"
         android:layout_centerInParent="true"
         android:gravity="center"
-        android:text="Draw Your Signature Here"/>
+        android:text="@string/draw_your_signature_here"/>
 
 
     <ImageView
@@ -68,7 +68,7 @@
             android:id="@+id/clear"
             android:background="@color/colorAccent"
             android:textColor="@color/white"
-            android:text="clear"/>
+            android:text="@string/clear"/>
 
         <android.support.v4.widget.Space
             android:layout_width="5dp"
@@ -80,7 +80,7 @@
             android:id="@+id/save"
             android:background="@color/colorAccent"
             android:textColor="@color/white"
-            android:text="save"/>
+            android:text="@string/save"/>
 
 
 

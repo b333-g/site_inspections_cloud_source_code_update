@@ -151,7 +151,7 @@ public class ManageStatusAdapter extends ArrayAdapter<ManageStatus> {
                 final String strStatusName = manageStatus.getName();
                 final Dialog dialog = new Dialog(getContext());
                 dialog.setContentView(R.layout.manage_status_dialog);
-                dialog.setTitle("Title...");
+                dialog.setTitle(context.getString(R.string.title___));
 
                 // set the custom dialog components - text, image and button
                 Button btnSave = (Button) dialog.findViewById(R.id.save);
@@ -205,7 +205,7 @@ public class ManageStatusAdapter extends ArrayAdapter<ManageStatus> {
                 popup.dismiss();
                 AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.MyDialogTheme);
                 builder.setTitle(context.getString(R.string.dialog_title));
-                builder.setMessage(context.getString(R.string.confirm_delete_msg)+" tag "+manageStatus.getName()+"?");
+                builder.setMessage(context.getString(R.string.confirm_delete_msg)+" "+R.string.tag+" "+manageStatus.getName()+"?");
                 String positiveText = context.getString(R.string.yes);
                 builder.setPositiveButton(positiveText,
                         new DialogInterface.OnClickListener() {

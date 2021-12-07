@@ -6,12 +6,12 @@
         android:icon="@android:drawable/ic_menu_search"
         app:showAsAction="always"
         app:actionViewClass="android.support.v7.widget.SearchView"
-        android:title="Search"/>
+        android:title="@string/search"/>
 
 
     <item
         android:id="@+id/menu_add_project_db"
         android:icon="@drawable/right"
         app:showAsAction="always"
-        android:title="Search"/>
+        android:title="@string/search"/>
 </menu>

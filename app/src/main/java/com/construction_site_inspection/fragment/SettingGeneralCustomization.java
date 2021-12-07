@@ -23,6 +23,7 @@ import com.construction_site_inspection.R;
 import com.construction_site_inspection.activity.MainActivity;
 import com.construction_site_inspection.app.Constant;
 import com.construction_site_inspection.app.Root;
+import com.construction_site_inspection.util.UserPreferences;
 import com.construction_site_inspection.util.Util;
 
 import java.util.List;
@@ -149,7 +150,7 @@ public class SettingGeneralCustomization extends BaseFragment implements
         //Setting the ArrayAdapter data on the Spinner
         spin.setAdapter(aa);
 
-        strLabel = Root.getDefaultAppSharedPreferences(getActivity())
+        /*strLabel = Root.getDefaultAppSharedPreferences(getActivity())
                 .getString(Constant.GENEARL_LABEL, "Snag");
 
         strLabelPlural = Root.getDefaultAppSharedPreferences(getActivity())
@@ -232,7 +233,97 @@ public class SettingGeneralCustomization extends BaseFragment implements
             textDueDate.setText("Due Date");
         } else {
             textDueDate.setText(strDueDate);
+        }*/
+        if(UserPreferences.getBooleanValue(Constant.IS_UPDATED,false)){
+            strLabel = Root.getDefaultAppSharedPreferences(getActivity())
+                    .getString(Constant.GENEARL_LABEL, getString(R.string.snag));
+
+            strLabelPlural = Root.getDefaultAppSharedPreferences(getActivity())
+                    .getString(Constant.GENEARL_LABEL_PLURAL, getString(R.string.snags));
+
+            strPreparedFor = Root.getDefaultAppSharedPreferences(getActivity())
+                    .getString(Constant.GENERAL_PREPAREDFOR, getString(R.string.Prepared_for));
+
+            strAssignTo = Root.getDefaultAppSharedPreferences(getActivity())
+                    .getString(Constant.GENERAL_ASSIGNTO, getString(R.string.Assign_to));
+
+            strDateRaised = Root.getDefaultAppSharedPreferences(getActivity())
+                    .getString(Constant.GENERAL_DATERAISED, getString(R.string.raised_date));
+
+            strDueDate = Root.getDefaultAppSharedPreferences(getActivity())
+                    .getString(Constant.GENERAL_DUEDATE, getString(R.string.due_date));
+
+
+            if (strLabel.equals("")) {
+                textPunch.setText(getString(R.string.observation));
+            } else {
+                textPunch.setText(strLabel);
+            }
+
+            if (strLabelPlural.equals("")) {
+                textPunchPlural.setText(getString(R.string.observations));
+            } else {
+                textPunchPlural.setText(strLabelPlural);
+            }
+
+            if (strPreparedFor.equals("")) {
+                textPreparedFor.setText(getString(R.string.Prepared_for));
+            } else {
+                textPreparedFor.setText(strPreparedFor);
+            }
+
+            if (strAssignTo.equals("")) {
+                textAssignTo.setText(getString(R.string.Assign_to));
+            } else {
+                textAssignTo.setText(strAssignTo);
+            }
+
+            if (strDateRaised.equals("")) {
+                textDateRaised.setText(getString(R.string.raised_date));
+            } else {
+                textDateRaised.setText(strDateRaised);
+            }
+
+            if (strDueDate.equals("")) {
+                textDueDate.setText(getString(R.string.due_date));
+            } else {
+                textDueDate.setText(strDueDate);
+            }
+
+        }else{
+            textPunch.setText(getString(R.string.snag));
+            textPunchPlural.setText(getString(R.string.snags));
+            textPreparedFor.setText(R.string.Prepared_for);
+            textAssignTo.setText(R.string.Assign_to);
+            textDateRaised.setText(R.string.raised_date);
+            textDueDate.setText(R.string.due_date);
         }
+
+        String strSavedDate = Root.getDefaultAppSharedPreferences(getActivity())
+                .getString(Constant.GENERAL_DATEFORMAT, "dd-MM-yyyy");
+
+        if (strSavedDate != null) {
+            if (strSavedDate.equalsIgnoreCase("dd-MM-yyyy")) {
+                int selectionPosition = aa.getPosition("dd-mm-yyyy  eg.(15-04-2018)");
+                spin.setSelection(selectionPosition);
+            } else if (strSavedDate.equalsIgnoreCase("MM-dd-yyyy")) {
+                int selectionPosition = aa.getPosition("mm-dd-yyyy  eg.(04-15-2018)");
+                spin.setSelection(selectionPosition);
+            } else if (strSavedDate.equalsIgnoreCase("yyyy-MM-dd")) {
+                int selectionPosition = aa.getPosition("yyyy-mm-dd  eg.(2018-04-15)");
+                spin.setSelection(selectionPosition);
+            } else if (strSavedDate.equalsIgnoreCase("dd-MMM-yyyy")) {
+                int selectionPosition = aa.getPosition("dd-mmm-yyyy  eg.(15-Apr-2018)");
+                spin.setSelection(selectionPosition);
+            } else if (strSavedDate.equalsIgnoreCase("MMM-dd-yyyy")) {
+                int selectionPosition = aa.getPosition("mmm-dd-yyyy  eg.(Apr-15-2018)");
+                spin.setSelection(selectionPosition);
+            } else if (strSavedDate.equalsIgnoreCase("yyyy-MMM-dd")) {
+                int selectionPosition = aa.getPosition("yyyy-mmm-dd  eg.(2018-Apr-15)");
+                spin.setSelection(selectionPosition);
+            }
+        }
+
     }
 
 
@@ -397,7 +488,7 @@ public class SettingGeneralCustomization extends BaseFragment implements
                     Log.d("data", "raisd");
 
                     // if (!isValidate()) {
-                    SharedPreferences.Editor edit = Root.getDefaultAppSharedPreferences(getActivity()).edit();
+                   /* SharedPreferences.Editor edit = Root.getDefaultAppSharedPreferences(getActivity()).edit();
                     edit.putString(Constant.GENEARL_LABEL, textPunch.getText().toString());
                     edit.putString(Constant.GENEARL_LABEL_PLURAL, textPunchPlural.getText().toString());
                     edit.putString(Constant.GENERAL_PREPAREDFOR, textPreparedFor.getText().toString());
@@ -407,10 +498,17 @@ public class SettingGeneralCustomization extends BaseFragment implements
                     edit.putString(Constant.GENERAL_DATEFORMAT, selectDate);
 
                     edit.apply();
-                    edit.commit();
+                    edit.commit();*/
                     //((MainActivity) getActivity()).getAllSetting();
                     //((MainActivity) getActivity()).setupTabIcons();
-                    ((MainActivity) getActivity()).tabTwo.setText(textPunchPlural.getText().toString());
+//                    ((MainActivity) getActivity()).tabTwo.setText(textPunchPlural.getText().toString());
+                    setDataInSharedPref();
+                    if(textPunchPlural.getText().toString().isEmpty()){
+                        ((MainActivity) getActivity()).tabTwo.setText(getString(R.string.snags));
+                    }else{
+                        ((MainActivity) getActivity()).tabTwo.setText(textPunchPlural.getEditableText().toString());
+                    }
+
 
                     FragmentManager fm = getActivity().getSupportFragmentManager();
                     if (fm != null) {
@@ -422,7 +520,12 @@ public class SettingGeneralCustomization extends BaseFragment implements
                                 // if you want to check for specific fragment class
                                 if(fragment instanceof FragmentIssue) {
                                     // do something
-                                    ((FragmentIssue) fragment).textViewIssueListTitle.setText(textPunchPlural.getText().toString());
+//                                    ((FragmentIssue) fragment).textViewIssueListTitle.setText(textPunchPlural.getText().toString());
+                                    if(textPunchPlural.getText().toString().isEmpty()){
+                                        ((FragmentIssue) fragment).textViewIssueListTitle.setText(getString(R.string.snags));
+                                    }else{
+                                        ((FragmentIssue) fragment).textViewIssueListTitle.setText(textPunchPlural.getText().toString());
+                                    }
                                     break;
                                 }
 
@@ -468,5 +571,44 @@ public class SettingGeneralCustomization extends BaseFragment implements
 
         }
     }
+    private void setDataInSharedPref(){
+        UserPreferences.setBooleanValue(Constant.IS_UPDATED,true);
+        SharedPreferences.Editor edit = Root.getDefaultAppSharedPreferences(getActivity()).edit();
+        if(textPunch.getText().toString().isEmpty()){
+            edit.putString(Constant.GENEARL_LABEL, getString(R.string.snag));
+        }else{
+            edit.putString(Constant.GENEARL_LABEL, textPunch.getEditableText().toString());
+        }
+        if(textPunchPlural.getText().toString().isEmpty()){
+            edit.putString(Constant.GENEARL_LABEL_PLURAL, getString(R.string.snags));
+        }else{
+            edit.putString(Constant.GENEARL_LABEL_PLURAL, textPunchPlural.getEditableText().toString());
+        }
+        if(textPreparedFor.getText().toString().isEmpty()){
+            edit.putString(Constant.GENERAL_PREPAREDFOR, getString(R.string.Prepared_for));
+        }else{
+            edit.putString(Constant.GENERAL_PREPAREDFOR, textPreparedFor.getEditableText().toString());
+        }
+        if(textAssignTo.getText().toString().isEmpty()){
+            edit.putString(Constant.GENERAL_ASSIGNTO, getString(R.string.Assign_to));
+        }else{
+            edit.putString(Constant.GENERAL_ASSIGNTO, textAssignTo.getEditableText().toString());
+        }
 
+        if(textDateRaised.getText().toString().isEmpty()){
+            edit.putString(Constant.GENERAL_DATERAISED, getString(R.string.Date_Raised));
+        }else{
+            edit.putString(Constant.GENERAL_DATERAISED, textDateRaised.getEditableText().toString());
+        }
+
+        if(textDueDate.getText().toString().isEmpty()){
+            edit.putString(Constant.GENERAL_DUEDATE, getString(R.string.Due_Date));
+        }else{
+            edit.putString(Constant.GENERAL_DUEDATE, textDueDate.getEditableText().toString());
+        }
+
+        edit.putString(Constant.GENERAL_DATEFORMAT, selectDate);
+        edit.apply();
+        edit.commit();
+    }
 }

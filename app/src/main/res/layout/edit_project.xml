@@ -43,7 +43,7 @@
             android:id="@+id/textViewIssueDetailTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Edit project"
+            android:text="@string/edit_project"
             android:layout_toRightOf="@+id/ll_BackEditProject"
             android:textColor="@color/white"
             android:textStyle="normal"

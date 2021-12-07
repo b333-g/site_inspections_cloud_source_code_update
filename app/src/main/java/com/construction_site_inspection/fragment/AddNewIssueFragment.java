@@ -216,6 +216,9 @@ public class AddNewIssueFragment extends BaseFragment {
     @BindView(R.id.onemorelayout)
     LinearLayout onemorelayout;
 
+    @BindView(R.id.editText_IssueReference)
+    EditText editTextIssueReference;
+
 //    @BindView(R.id.llImageLabel)
 //    LinearLayout llImageLabel;
 
@@ -688,16 +691,22 @@ public class AddNewIssueFragment extends BaseFragment {
             textViewLableAddnewIssueDueDate.setEllipsize(TextUtils.TruncateAt.END);
             textViewLableAddnewIssueDueDate.setSingleLine(true);
 
-            textViewLableAddnewIssueCreateDate.setText(settingGenCus.getLabelRasidDate());
-            textViewLableAddnewIssueDueDate.setText(settingGenCus.getLabelDueDate());
+//            textViewLableAddnewIssueCreateDate.setText(settingGenCus.getLabelRasidDate());
+            textViewLableAddnewIssueCreateDate.setText(R.string.raised_date);
+//            textViewLableAddnewIssueDueDate.setText(settingGenCus.getLabelDueDate());
+            textViewLableAddnewIssueDueDate.setText(R.string.due_date);
 
-            inputTypeIssueTitleHint.setHint(settingGenCus.getLabelIssueLabel() + " title");
-            inputTypeIssueAssignHint.setHint(settingGenCus.getLabelAssignTo());
-            textViewLableAddnewIssueStatus.setText(settingGenCus.getLabelIssueLabel() + " Status");
+//            inputTypeIssueTitleHint.setHint(settingGenCus.getLabelIssueLabel() + " title");
+            inputTypeIssueTitleHint.setHint(getString(R.string.snag) + " "+getString(R.string.title));
+//            inputTypeIssueAssignHint.setHint(settingGenCus.getLabelAssignTo());
+            inputTypeIssueAssignHint.setHint(getString(R.string.Assign_to_general));
+//            textViewLableAddnewIssueStatus.setText(settingGenCus.getLabelIssueLabel() + " Status");
+            textViewLableAddnewIssueStatus.setText(getString(R.string.snag) + " "+getString(R.string.status));
 
             editTextIssueTitleDefault.setText(settingGenCus.getDefaultIssueTitle());
             editTextIssueDesDefault.setText(settingGenCus.getDefaultDescription());
-            textViewAddnewIssueTitle.setText("Add new " + settingGenCus.getLabelIssueLabel());
+//            textViewAddnewIssueTitle.setText("Add new " + settingGenCus.getLabelIssueLabel());
+            textViewAddnewIssueTitle.setText(getString(R.string.add_new)+" " + getString(R.string.snag));
 
             autocompleteTextViewAssignTo.setText(settingGenCus.getDefaultAssignTo());
 
@@ -771,17 +780,18 @@ public class AddNewIssueFragment extends BaseFragment {
 
 
         //Toast.makeText(getActivity(), "Thank You!", Toast.LENGTH_SHORT).show();
-        String title = editTextIssueTitle.getText().toString();
+        String title = editTextIssueTitle.getText().toString().trim();
         String issueTitle = title.replaceAll("/", "");
-        String issueAssignTo = autocompleteTextViewAssignTo.getText().toString();
+        String issueAssignTo = autocompleteTextViewAssignTo.getText().toString().trim();
         String issueStatus = issueType;
         String issueCategory = categoryType;
-        String issueDateRaised = textViewIssueDateRaised.getText().toString();
+        String issueDateRaised = textViewIssueDateRaised.getText().toString().trim();
         String issueDateRaisedDMYFormat = Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(), issueDateRaised);
         String issueDateFix = textViewIssueDateFix.getText().toString();
         String issueDateFixDMYFormat = Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(), issueDateFix);
-        String issueDis = editTextIssueDescription.getText().toString();
-        new InsertIssueInfoTask().execute("add_issue", issueTitle, issueAssignTo, issueStatus, issueCategory, issueDateRaisedDMYFormat, issueDateFixDMYFormat, issueDis);
+        String issueDis = editTextIssueDescription.getText().toString().trim();
+        String issueReferenceNumber = editTextIssueReference.getText().toString().trim();
+        new InsertIssueInfoTask().execute("add_issue", issueTitle, issueAssignTo, issueStatus, issueCategory, issueDateRaisedDMYFormat, issueDateFixDMYFormat, issueDis,issueReferenceNumber);
 
 
     }
@@ -1028,7 +1038,7 @@ public class AddNewIssueFragment extends BaseFragment {
                         DFragment frag1 = new DFragment();
                         frag1.show(ft1, "txn_tag");
                     } else {
-                        Toast.makeText(getActivity(), "No Image Available", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), R.string.no_image_available, Toast.LENGTH_SHORT).show();
                     }
                     break;
 
@@ -1041,7 +1051,7 @@ public class AddNewIssueFragment extends BaseFragment {
                         DFragment frag1 = new DFragment();
                         frag1.show(ft1, "txn_tag");
                     } else {
-                        Toast.makeText(getActivity(), "No Image Available", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), R.string.no_image_available, Toast.LENGTH_SHORT).show();
                     }
                     break;
 
@@ -1054,7 +1064,7 @@ public class AddNewIssueFragment extends BaseFragment {
                         DFragment frag1 = new DFragment();
                         frag1.show(ft1, "txn_tag");
                     } else {
-                        Toast.makeText(getActivity(), "No Image Available", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), R.string.no_image_available, Toast.LENGTH_SHORT).show();
                     }
                     break;
 
@@ -1067,7 +1077,7 @@ public class AddNewIssueFragment extends BaseFragment {
                         DFragment frag1 = new DFragment();
                         frag1.show(ft1, "txn_tag");
                     } else {
-                        Toast.makeText(getActivity(), "No Image Available", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), R.string.no_image_available, Toast.LENGTH_SHORT).show();
                     }
                     break;
 
@@ -1080,7 +1090,7 @@ public class AddNewIssueFragment extends BaseFragment {
                         DFragment frag1 = new DFragment();
                         frag1.show(ft1, "txn_tag");
                     } else {
-                        Toast.makeText(getActivity(), "No Image Available", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), R.string.no_image_available, Toast.LENGTH_SHORT).show();
                     }
                     break;
 
@@ -1194,7 +1204,7 @@ public class AddNewIssueFragment extends BaseFragment {
         Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
-        startActivityForResult(Intent.createChooser(intent, "Select File"), SELECT_FILE);
+        startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
@@ -1360,6 +1370,7 @@ public class AddNewIssueFragment extends BaseFragment {
                 obj.setIssueDateRaised(params[5]);
                 obj.setIssueDateFix(params[6]);
                 obj.setIssueDes(params[7]);
+                obj.setIssueReference(params[8]); // change by megha
                 obj.setProjectId(projectInfo.getProjectId());
                 obj.setProjectName(projectInfo.getProjectName());
                 obj.setIssueImageOneName(issueImageOneName);

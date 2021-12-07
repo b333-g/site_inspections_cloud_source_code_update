@@ -46,6 +46,7 @@ import android.widget.Toast;
 
 import com.construction_site_inspection.adapter.IssueListAdapterForAllIssue;
 import com.construction_site_inspection.model.ManageStatus;
+import com.construction_site_inspection.util.UserPreferences;
 import com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView;
 import com.construction_site_inspection.R;
 import com.construction_site_inspection.adapter.IssueAssignToAdapter;
@@ -176,6 +177,13 @@ public class FragmentIssue extends BaseFragment {
         obj = new GeneralCustomization();
         obj = Util.getIssueLable(getActivity());
         textViewIssueListTitle.setText(obj.getLabelIssueLabelPlural());
+
+        if(UserPreferences.getBooleanValue(Constant.IS_UPDATED,false)){
+            textViewIssueListTitle.setText(obj.getLabelIssueLabelPlural());
+        }else{
+            textViewIssueListTitle.setText(getString(R.string.snags));
+        }
+
         Log.e("calling3","okkkkkk");
         initAdapter();
 
@@ -229,7 +237,7 @@ public class FragmentIssue extends BaseFragment {
         // handle item selection
         int id = item.getItemId();
         if (id == R.id.action_menu_addvance_search_issue) {
-            Toast.makeText(getActivity(), "advance search", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), getString(R.string.advance_search), Toast.LENGTH_SHORT).show();
         }
         return super.onOptionsItemSelected(item);
     }
@@ -253,7 +261,7 @@ public class FragmentIssue extends BaseFragment {
         TextView textViewLabelAssignTo = (TextView) dialog.findViewById(R.id.textViewLabelAdvanceSearchAssignTo);
 
         //  textViewLabelIssue.setText(obj.getLabelIssueLabel());
-        textViewLabelStatus.setText(obj.getLabelIssueLabel() + " Status");
+        textViewLabelStatus.setText(obj.getLabelIssueLabel() + " "+getString(R.string.status));
         textViewLabelAssignTo.setText(obj.getLabelAssignTo());
         // Spinner spinnerIssue=(Spinner)dialog.findViewById(R.id.spinner_SearchIssueVise);
         Spinner spinnerIssueStatus = (Spinner) dialog.findViewById(R.id.spinner_SearchIssueStatus);
@@ -659,7 +667,7 @@ public class FragmentIssue extends BaseFragment {
                         }
                     }
                     emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                    startActivityForResult(Intent.createChooser(emailIntent, "Send mail..."), 007);
+                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
 
                 }
@@ -827,7 +835,7 @@ public class FragmentIssue extends BaseFragment {
                     }
                 }
                 emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                startActivityForResult(Intent.createChooser(emailIntent, "Send mail..."), 007);
+                startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
 
             }
@@ -867,7 +875,7 @@ public class FragmentIssue extends BaseFragment {
             String val = params[0];
             if (val.equals("copy_issue")) {
                 Issue issueObj=new Issue();
-                issueObj.setIssueTitle(copyIssueInfo.getIssueTitle()+" Copy");
+                issueObj.setIssueTitle(copyIssueInfo.getIssueTitle() + " "+getString(R.string.copy));
                 issueObj.setIssueAssignTo(copyIssueInfo.getIssueAssignTo());
                 issueObj.setIssueStatus(copyIssueInfo.getIssueStatus());
                 issueObj.setIssueCategory(copyIssueInfo.getIssueCategory());
@@ -1341,7 +1349,11 @@ public class FragmentIssue extends BaseFragment {
             } else {
                 rlEmpty.setVisibility(View.VISIBLE);
                 issueListRecyclerIssue.setVisibility(View.GONE);
-                text_empty.setText("There are no " + obj.getLabelIssueLabelPlural() + " added yet. Please Tap on “+” button to add new " + obj.getLabelIssueLabel() + ".");
+//                text_empty.setText("There are no " + obj.getLabelIssueLabelPlural() + " added yet. Please Tap on “+” button to add new " + obj.getLabelIssueLabel() + ".");
+                String emptyStr = getString(R.string.there_are_no)+ obj.getLabelIssueLabelPlural() +
+                        getString(R.string.added_yet_please_tap_on_button_to_add_new) +
+                        obj.getLabelIssueLabel() + ".";
+                text_empty.setText(emptyStr);
 
             }
 
@@ -1390,7 +1402,7 @@ public class FragmentIssue extends BaseFragment {
 
 
             } else {
-                Toast.makeText(getActivity(), "No match found", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.no_match_found), Toast.LENGTH_SHORT).show();
 
             }
             dismissProgressDialog();

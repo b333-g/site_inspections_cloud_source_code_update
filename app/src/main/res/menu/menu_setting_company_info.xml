@@ -5,5 +5,5 @@
         android:id="@+id/menu_add_company_info"
         android:icon="@drawable/right"
         app:showAsAction="always"
-        android:title="Add"/>
+        android:title="@string/add"/>
 </menu>

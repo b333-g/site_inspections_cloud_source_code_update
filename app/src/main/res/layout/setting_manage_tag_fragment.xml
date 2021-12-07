@@ -39,12 +39,12 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/Manage_Tag"
+            android:layout_centerVertical="true"
             android:layout_toRightOf="@+id/ll_BackSettingManageTag"
+            android:text="@string/Manage_Tag"
             android:textColor="@color/white"
-            android:textStyle="normal"
             android:textSize="@dimen/text_large"
-            android:layout_centerVertical="true"/>
+            android:textStyle="normal" />
 
         <LinearLayout
             android:id="@+id/ll_AddGenSetting"

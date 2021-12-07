@@ -89,7 +89,7 @@ public class ProjectListAdapter extends RecyclerView.Adapter<ProjectListAdapter.
        // viewHolder.createDateLabel.setText(obj.getLabelRasidDate());
 
        // Log.d("data","projct dta "+obj.getLabelDateFormat()+" date-- "+projectInfoList.get(position).getDate());
-        viewHolder.textViewLabelProjectListTotalIssue.setText("Total "+obj.getLabelIssueLabelPlural());
+        viewHolder.textViewLabelProjectListTotalIssue.setText(context.getString(R.string.total)+" " +obj.getLabelIssueLabelPlural());
         int count= LocalDatabase.getInstance().getIssueCount(projectInfoList.get(position).getProjectId());
 
         if(!(count ==0)){

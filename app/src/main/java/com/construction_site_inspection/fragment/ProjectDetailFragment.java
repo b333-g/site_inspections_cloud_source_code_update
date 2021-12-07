@@ -260,7 +260,7 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
         obj= Util.getIssueLable(getActivity());
         textViewLabelTotalIssue.setEllipsize(TextUtils.TruncateAt.END);
         textViewLabelTotalIssue.setSingleLine(true);
-        textViewLabelTotalIssue.setText("Total "+obj.getLabelIssueLabelPlural());
+        textViewLabelTotalIssue.setText(getString(R.string.total)+" "+obj.getLabelIssueLabelPlural());
     }
     private void initAdapter() {
         getIssueInfoListFromDB();
@@ -382,7 +382,7 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                     }
                 }
                 emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                startActivityForResult(Intent.createChooser(emailIntent, "Send mail..."), 007);
+                startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
 
 
@@ -432,6 +432,7 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                 issueObj.setIssueDes(copyIssueInfo.getIssueDes());
                 issueObj.setProjectId(copyIssueInfo.getProjectId());
                 issueObj.setProjectName(copyIssueInfo.getProjectName());
+                issueObj.setIssueReference(copyIssueInfo.getIssueReference()); //add by megha
 
 
                 if(copyIssueInfo.getIssueImageOneName() != null){
@@ -901,7 +902,7 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                                  Bundle savedInstanceState) {
             View rootView = inflater.inflate(R.layout.zoom_image, container,
                     false);
-            getDialog().setTitle("DialogFragment Tutorial");
+            getDialog().setTitle(getString(R.string.title_dialog_fragment_tutorial));
 
 
             // Do something else
@@ -1146,7 +1147,7 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                         }
                     }
                     emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                    startActivityForResult(Intent.createChooser(emailIntent, "Send mail..."), 007);
+                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
 
                 }

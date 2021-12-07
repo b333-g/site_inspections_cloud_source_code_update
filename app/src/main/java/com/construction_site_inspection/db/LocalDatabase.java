@@ -22,7 +22,7 @@ import java.util.List;
 
 public class LocalDatabase implements DatabaseField {
 
-    private static final int DATABASE_VERSION = 7;
+    private static final int DATABASE_VERSION = 8; // previous version is 7
     private static final String DATABASE_NAME = "Site_Inspection-db";
 
     // Database fields
@@ -49,13 +49,13 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public int getLastId() {
-        int id=0;
+        int id = 0;
 
         String sql = "SELECT _ID from PROJECT_INFO_TABLE order by ROWID DESC limit 1";
 
         Cursor cursor = database.rawQuery(sql, null);
         if (cursor != null) {
-            if(cursor.moveToLast()){
+            if (cursor.moveToLast()) {
                 //name = cursor.getString(column_index);//to get other values
                 id = cursor.getInt(0);//to get id, 0 is the column index
             }
@@ -65,9 +65,6 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
-
-
-
     private class OpenHelper extends SQLiteOpenHelper {
         public OpenHelper(Context context) {
             super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -75,7 +72,7 @@ public class LocalDatabase implements DatabaseField {
 
         @Override
         public void onCreate(SQLiteDatabase sqLiteDatabase) {
-            Log.e("data","on DB create");
+            Log.e("data", "on DB create");
             sqLiteDatabase.execSQL(PROJECT_TABLE);
             sqLiteDatabase.execSQL(ISSUE_TABLE);
             sqLiteDatabase.execSQL(TAG_TABLE);
@@ -86,31 +83,32 @@ public class LocalDatabase implements DatabaseField {
 
         @Override
         public void onUpgrade(SQLiteDatabase sqLiteDatabase, int oldVersion, int newVersion) {
-            Log.e("datawillbechanged","on DB upgrade"+oldVersion +" "+newVersion);
-            if(oldVersion == 1 && newVersion == 7){
+            Log.e("datawillbechanged", "on DB upgrade" + oldVersion + " " + newVersion);
+            if (oldVersion == 1 && newVersion == 8) {
                 sqLiteDatabase.execSQL(ZIP_TABLE);
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_ORDER_ID INTEGER DEFAULT 0");
-            }
-            else if(oldVersion == 2 && newVersion == 7){
+            } else if (oldVersion == 2 && newVersion == 8) {
                 sqLiteDatabase.execSQL(ZIP_TABLE);
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_ORDER_ID INTEGER DEFAULT 0");
-            }
-           else if(oldVersion == 3 && newVersion == 7){
+            } else if (oldVersion == 3 && newVersion == 8) {
                 sqLiteDatabase.execSQL(ZIP_TABLE);
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_ORDER_ID INTEGER DEFAULT 0");
-            }
-            else if(oldVersion == 4 && newVersion == 7){
+            } else if (oldVersion == 4 && newVersion == 8) {
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_ORDER_ID INTEGER DEFAULT 0");
             }
 
-           // if(oldVersion < 7)
-            if(newVersion > oldVersion) {
-                sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_THREE_NAME VARCHAR");
+            // if(oldVersion < 8)  previous version is 7
+            if (newVersion > oldVersion) {
+                // Commention for getting duplicacy error
+              /*  sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_THREE_NAME VARCHAR");
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_FOUR_NAME VARCHAR");
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_FIVE_NAME VARCHAR");
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_PATH_THREE VARCHAR");
                 sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_PATH_FOUR VARCHAR");
-                sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_PATH_FIVE VARCHAR");
+                sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_IMAGE_PATH_FIVE VARCHAR");*/
+
+                sqLiteDatabase.execSQL("ALTER TABLE ISSUE_INFO_TABLE ADD COLUMN ISSUE_REFRENCE_NUMBER VARCHAR");
+
             }
 
 
@@ -119,62 +117,64 @@ public class LocalDatabase implements DatabaseField {
 
     //Insert Project info into database
     public void addProjectInfo(Project obj) {
-      //  Log.d("data",""+obj.getProjectName()+" "+obj.getProjectImageName()+" "+obj.getDate()+" "+obj.getProjectDis()+" "+obj.getProjectImagePath()+" "+obj.getProjectLocation());
+        //  Log.d("data",""+obj.getProjectName()+" "+obj.getProjectImageName()+" "+obj.getDate()+" "+obj.getProjectDis()+" "+obj.getProjectImagePath()+" "+obj.getProjectLocation());
         try {
             ContentValues values = new ContentValues();
             values.put(PROJECT_NAME, obj.getProjectName());
             values.put(PROJECT_LOCATION, obj.getProjectLocation());
-            values.put(PROJECT_IMAGE_NAME,obj.getProjectImageName());
-            values.put(PROJECT_CREATION_DATE,obj.getDate());
-            values.put(PROJECT_SITE_ID,obj.getProjectSiteId());
-            values.put(PROJECT_DISCRIPTION,obj.getProjectDis());
-            values.put(PROJECT_IMAGE_PATH,obj.getProjectImagePath());
+            values.put(PROJECT_IMAGE_NAME, obj.getProjectImageName());
+            values.put(PROJECT_CREATION_DATE, obj.getDate());
+            values.put(PROJECT_SITE_ID, obj.getProjectSiteId());
+            values.put(PROJECT_DISCRIPTION, obj.getProjectDis());
+            values.put(PROJECT_IMAGE_PATH, obj.getProjectImagePath());
             database.insert(PROJECT_INFO_TABLE, null, values);
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
     }
 
     public void addProjectIssue(Issue obj) {
-        Log.d("data","-------------------------------");
+        Log.d("data", "-------------------------------");
 
-        Log.d("data1234444",""+obj.getProjectName()+" "+obj.getProjectId());
-        Log.d("data",""+obj.getIssueTitle()+" "+obj.getIssueAssignTo());
-        Log.d("data",""+obj.getIssueStatus()+" "+obj.getIssueCategory());
-        Log.d("data",""+obj.getIssueDateRaised()+" "+obj.getIssueDateFix());
-        Log.d("data",""+obj.getIssueImageOneName()+" "+obj.getIssueImageTwoName());
-        Log.d("data",""+obj.getIssueImagePathOne()+" "+obj.getIssueImagePathTwo());
-        Log.d("data",""+obj.getIssueDes());
-        Log.d("data","-------------------------------");
+        Log.d("data1234444", "" + obj.getProjectName() + " " + obj.getProjectId());
+        Log.d("data", "" + obj.getIssueTitle() + " " + obj.getIssueAssignTo());
+        Log.d("data", "" + obj.getIssueStatus() + " " + obj.getIssueCategory());
+        Log.d("data", "" + obj.getIssueDateRaised() + " " + obj.getIssueDateFix());
+        Log.d("data", "" + obj.getIssueImageOneName() + " " + obj.getIssueImageTwoName());
+        Log.d("data", "" + obj.getIssueImagePathOne() + " " + obj.getIssueImagePathTwo());
+        Log.d("data", "" + obj.getIssueDes());
+        Log.d("data", "-------------------------------");
 
 
         ContentValues values = new ContentValues();
-            values.put(PROJECT_ID, obj.getProjectId());
-            values.put(PROJECT_NAME, obj.getProjectName());
-            values.put(ISSUE_TITLE, obj.getIssueTitle());
-            values.put(ISSUE_ASSIGN_TO, obj.getIssueAssignTo());
-            values.put(ISSUE_STATUS, obj.getIssueStatus());
-            values.put(ISSUE_CATEGORY, obj.getIssueCategory());
-            values.put(ISSUE_RAISED_DATE, obj.getIssueDateRaised());
-            values.put(ISSUE_FIX_DATE, obj.getIssueDateFix());
-            values.put(ISSUE_IMAGE_ONE_NAME, obj.getIssueImageOneName());
-
-            // Changes done by vikash
-            values.put(ISSUE_IMAGE_TWO_NAME, obj.getIssueImageTwoName());
-            values.put(ISSUE_IMAGE_THREE_NAME, obj.getIssueImageThreeName());
-            values.put(ISSUE_IMAGE_FOUR_NAME, obj.getIssueImageFourName());
-            values.put(ISSUE_IMAGE_FIVE_NAME, obj.getIssueImageFiveName());
-
-            values.put(ISSUE_DISCRIPTION, obj.getIssueDes());
-            values.put(ISSUE_IMAGE_PATH_ONE, obj.getIssueImagePathOne());
+        values.put(PROJECT_ID, obj.getProjectId());
+        values.put(PROJECT_NAME, obj.getProjectName());
+        values.put(ISSUE_TITLE, obj.getIssueTitle());
+        values.put(ISSUE_ASSIGN_TO, obj.getIssueAssignTo());
+        values.put(ISSUE_STATUS, obj.getIssueStatus());
+        values.put(ISSUE_CATEGORY, obj.getIssueCategory());
+        values.put(ISSUE_RAISED_DATE, obj.getIssueDateRaised());
+        values.put(ISSUE_FIX_DATE, obj.getIssueDateFix());
+        values.put(ISSUE_IMAGE_ONE_NAME, obj.getIssueImageOneName());
 
         // Changes done by vikash
-            values.put(ISSUE_IMAGE_PATH_TWO, obj.getIssueImagePathTwo());
-            values.put(ISSUE_IMAGE_PATH_THREE, obj.getIssueImagePathThree());
-            values.put(ISSUE_IMAGE_PATH_FOUR, obj.getIssueImagePathFour());
-            values.put(ISSUE_IMAGE_PATH_FIVE, obj.getIssueImagePathFive());
+        values.put(ISSUE_IMAGE_TWO_NAME, obj.getIssueImageTwoName());
+        values.put(ISSUE_IMAGE_THREE_NAME, obj.getIssueImageThreeName());
+        values.put(ISSUE_IMAGE_FOUR_NAME, obj.getIssueImageFourName());
+        values.put(ISSUE_IMAGE_FIVE_NAME, obj.getIssueImageFiveName());
 
-            values.put(ISSUE_ORDER_ID, obj.getIssueOrderId());
+        values.put(ISSUE_DISCRIPTION, obj.getIssueDes());
+        values.put(ISSUE_IMAGE_PATH_ONE, obj.getIssueImagePathOne());
+
+        // Changes done by vikash
+        values.put(ISSUE_IMAGE_PATH_TWO, obj.getIssueImagePathTwo());
+        values.put(ISSUE_IMAGE_PATH_THREE, obj.getIssueImagePathThree());
+        values.put(ISSUE_IMAGE_PATH_FOUR, obj.getIssueImagePathFour());
+        values.put(ISSUE_IMAGE_PATH_FIVE, obj.getIssueImagePathFive());
+
+        values.put(ISSUE_ORDER_ID, obj.getIssueOrderId());
+        //changes done by megha
+        values.put(ISSUE_REFRENCE_NUMBER, obj.getIssueReference());
 
 
         database.insert(ISSUE_INFO_TABLE, null, values);
@@ -215,31 +215,31 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public boolean checkProjectCode(String siteId) {
-            String query = "SELECT * FROM PROJECT_INFO_TABLE WHERE PROJECT_SITE_ID  = '"+siteId+"'";
-            Log.d("data",""+query);
-            Cursor cursor = database.rawQuery(query, null);
-            if (cursor.getCount() > 0) {
-                return true;
-            } else
-                return false;
+        String query = "SELECT * FROM PROJECT_INFO_TABLE WHERE PROJECT_SITE_ID  = '" + siteId + "'";
+        Log.d("data", "" + query);
+        Cursor cursor = database.rawQuery(query, null);
+        if (cursor.getCount() > 0) {
+            return true;
+        } else
+            return false;
     }
 
 
     public int checkProjectCodeAndReturnId(String siteId) {
-        int projectId=0;
-        String query = "SELECT _ID FROM PROJECT_INFO_TABLE WHERE PROJECT_SITE_ID  = '"+siteId+"'";
-        Log.d("data",""+query);
+        int projectId = 0;
+        String query = "SELECT _ID FROM PROJECT_INFO_TABLE WHERE PROJECT_SITE_ID  = '" + siteId + "'";
+        Log.d("data", "" + query);
         Cursor cursor = database.rawQuery(query, null);
         if (cursor != null) {
             if (cursor.moveToFirst())
                 while (!cursor.isAfterLast()) {
                     Project obj = new Project();
-                    projectId=cursor.getInt(cursor.getColumnIndex(_ID));
-                    Log.e("CheckValue"," "+projectId +"siteiD" +siteId);
+                    projectId = cursor.getInt(cursor.getColumnIndex(_ID));
+                    Log.e("CheckValue", " " + projectId + "siteiD" + siteId);
                     cursor.moveToNext();
                 }
         }
-            return projectId;
+        return projectId;
     }
 
 
@@ -248,7 +248,7 @@ public class LocalDatabase implements DatabaseField {
 
 
         List<Project> projectList = new ArrayList<>();
-        String sql = "SELECT * FROM PROJECT_INFO_TABLE WHERE _ID ="+projectId;
+        String sql = "SELECT * FROM PROJECT_INFO_TABLE WHERE _ID =" + projectId;
         Cursor cursor = database.rawQuery(sql, null);
         // Cursor cursor = database.rawQuery("Select * from " + PROJECT_INFO_TABLE, null);
         if (cursor != null) {
@@ -276,11 +276,10 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
-
     public List<Issue> getIssue(int projectId) {
         List<Issue> issueList = new ArrayList<>();
-       // Cursor cursor = database.rawQuery("Select * from " + ISSUE_INFO_TABLE, null);
-        String sql = "SELECT * FROM ISSUE_INFO_TABLE  where PROJECT_ID ='"+projectId+"' ORDER BY ISSUE_ORDER_ID ASC";
+        // Cursor cursor = database.rawQuery("Select * from " + ISSUE_INFO_TABLE, null);
+        String sql = "SELECT * FROM ISSUE_INFO_TABLE  where PROJECT_ID ='" + projectId + "' ORDER BY ISSUE_ORDER_ID ASC";
         Cursor cursor = database.rawQuery(sql, null);
         if (cursor != null) {
             if (cursor.moveToFirst())
@@ -314,6 +313,8 @@ public class LocalDatabase implements DatabaseField {
 
                     obj.setIssueOrderId(cursor.getInt(cursor.getColumnIndex(ISSUE_ORDER_ID)));
 
+                    obj.setIssueReference(cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));  //add by megha
+
                     /*for(int i=0;i<50;i++){
                         issueList.add(obj);
                     }*/
@@ -327,10 +328,10 @@ public class LocalDatabase implements DatabaseField {
 
     public Issue getIssueByIssueId(int issueId) {
         Issue obj = null;
-        try{
+        try {
 
             // Cursor cursor = database.rawQuery("Select * from " + ISSUE_INFO_TABLE, null);
-            String sql = "SELECT * FROM ISSUE_INFO_TABLE  where ISSUE_ID ='"+issueId+"'";
+            String sql = "SELECT * FROM ISSUE_INFO_TABLE  where ISSUE_ID ='" + issueId + "'";
             Cursor cursor = database.rawQuery(sql, null);
             if (cursor != null) {
                 if (cursor.moveToFirst())
@@ -365,6 +366,9 @@ public class LocalDatabase implements DatabaseField {
 
                         obj.setIssueOrderId(cursor.getInt(cursor.getColumnIndex(ISSUE_ORDER_ID)));
 
+                        obj.setIssueReference(cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));  //add by megha
+
+
                     /*for(int i=0;i<50;i++){
                         issueList.add(obj);
                     }*/
@@ -372,7 +376,7 @@ public class LocalDatabase implements DatabaseField {
                         cursor.moveToNext();
                     }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
 
@@ -416,13 +420,18 @@ public class LocalDatabase implements DatabaseField {
                     obj.setIssueImagePathThree(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_THREE)));
                     obj.setIssueImagePathFour(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_FOUR)));
                     obj.setIssueImagePathFive(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_FIVE)));
+
+//                    Log.d("Local db",cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));
+                    obj.setIssueReference(cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));  //add by megha
+
                     /*for(int i=0;i<50;i++){
                         issueList.add(obj);
                     }*/
                     issueList.add(obj);
                     cursor.moveToNext();
                 }
-        }return issueList;
+        }
+        return issueList;
     }
 
     public List<Issue> getIssueTitle() {
@@ -440,31 +449,32 @@ public class LocalDatabase implements DatabaseField {
                     issueList.add(obj);
                     cursor.moveToNext();
                 }
-        }return issueList;
+        }
+        return issueList;
     }
 
 
     public List<Issue> getAllFilteredIssue(FragmentActivity activity, String statusType, String assignTo, int projectId, String categoryType) {
-        Log.d("data","database"+"type = "+statusType+" project name = "+assignTo+" category = "+categoryType);
+        Log.d("data", "database" + "type = " + statusType + " project name = " + assignTo + " category = " + categoryType);
         List<Issue> issueList = new ArrayList<>();
-        String query="select * from ISSUE_INFO_TABLE where 1=1";
+        String query = "select * from ISSUE_INFO_TABLE where 1=1";
 
-        if(!statusType.equals(activity.getString(R.string.select_status)) && !statusType.equalsIgnoreCase("All") ){
-              query=query+" and ISSUE_STATUS='"+statusType +"'";
+        if (!statusType.equals(activity.getString(R.string.select_status)) && !statusType.equalsIgnoreCase("All")) {
+            query = query + " and ISSUE_STATUS='" + statusType + "'";
         }
-        if(!assignTo.equals("")){
-            query=query+" and ISSUE_ASSIGN_TO ='" + assignTo + "'";
-        }
-
-        if(!(projectId ==0)){
-            query=query+" and PROJECT_ID = '" + projectId + "'" ;
+        if (!assignTo.equals("")) {
+            query = query + " and ISSUE_ASSIGN_TO ='" + assignTo + "'";
         }
 
-        if(!categoryType.equals(activity.getString(R.string.select_category))){
-            query=query+" and ISSUE_CATEGORY= '" + categoryType + "'" ;
+        if (!(projectId == 0)) {
+            query = query + " and PROJECT_ID = '" + projectId + "'";
         }
 
-        Log.d("data",""+query);
+        if (!categoryType.equals(activity.getString(R.string.select_category))) {
+            query = query + " and ISSUE_CATEGORY= '" + categoryType + "'";
+        }
+
+        Log.d("data", "" + query);
 
         Cursor cursor = database.rawQuery(query, null);
         if (cursor != null) {
@@ -485,6 +495,7 @@ public class LocalDatabase implements DatabaseField {
                     obj.setIssueDes(cursor.getString(cursor.getColumnIndex(ISSUE_DISCRIPTION)));
                     obj.setIssueImagePathOne(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_ONE)));
                     obj.setIssueImagePathTwo(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_TWO)));
+                    obj.setIssueReference(cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));  //add by megha
 
                     issueList.add(obj);
                     cursor.moveToNext();
@@ -498,37 +509,37 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
-    public List<Issue> getIssueListForGenZipFile(int projectId, String assignToStr, String startDate, String endDate,String statusType) {
+    public List<Issue> getIssueListForGenZipFile(int projectId, String assignToStr, String startDate, String endDate, String statusType) {
 
-        Log.d("data","filter issue zip "+"projectId = "+projectId+" assignTo = "+assignToStr+" start = "+startDate+ " end = "+endDate+ " status "+statusType);
+        Log.d("data", "filter issue zip " + "projectId = " + projectId + " assignTo = " + assignToStr + " start = " + startDate + " end = " + endDate + " status " + statusType);
         List<Issue> issueList = new ArrayList<>();
 
-        String query="select * from ISSUE_INFO_TABLE where 1=1";
+        String query = "select * from ISSUE_INFO_TABLE where 1=1";
 
-        if(!(projectId ==0)){
-            query=query+" and PROJECT_ID = '" + projectId + "'" ;
+        if (!(projectId == 0)) {
+            query = query + " and PROJECT_ID = '" + projectId + "'";
         }
 
-        if(!statusType.equals("Please select") && !statusType.equalsIgnoreCase("All") ){
-            query=query+" and ISSUE_STATUS ='" + statusType +"'";
+        if (!statusType.equals("Please select") && !statusType.equalsIgnoreCase("All")) {
+            query = query + " and ISSUE_STATUS ='" + statusType + "'";
         }
 
-        if(!assignToStr.equals("")){
-            query=query+" and ISSUE_ASSIGN_TO ='" + assignToStr + "'";
+        if (!assignToStr.equals("")) {
+            query = query + " and ISSUE_ASSIGN_TO ='" + assignToStr + "'";
         }
 
-        if(!startDate.equals("")){
-            query=query+" and ISSUE_RAISED_DATE BETWEEN '" + startDate + "'";
+        if (!startDate.equals("")) {
+            query = query + " and ISSUE_RAISED_DATE BETWEEN '" + startDate + "'";
         }
 
-        if(!endDate.equals("")){
-            query=query+" and '" + endDate + "'";
+        if (!endDate.equals("")) {
+            query = query + " and '" + endDate + "'";
         }
 
-        query=query+" ORDER BY ISSUE_ORDER_ID ASC";
+        query = query + " ORDER BY ISSUE_ORDER_ID ASC";
 
 
-        Log.d("data",""+query);
+        Log.d("data", "" + query);
 
         Cursor cursor = database.rawQuery(query, null);
         if (cursor != null) {
@@ -557,6 +568,7 @@ public class LocalDatabase implements DatabaseField {
                     obj.setIssueImagePathThree(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_THREE)));
                     obj.setIssueImagePathFour(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_FOUR)));
                     obj.setIssueImagePathFive(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_FIVE)));
+                    obj.setIssueReference(cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));  //add by megha
 
                     issueList.add(obj);
                     cursor.moveToNext();
@@ -568,34 +580,32 @@ public class LocalDatabase implements DatabaseField {
 
 
     }
-
-
 
 
     public List<Issue> getIssueListForReport(FragmentActivity activity, GenerateReportParameters grp) {
 
-        Log.d("data","reprot "+grp.getProjectName()+" "+grp.getIssueStatus()+" "+grp.getAssignTo());
+        Log.d("data", "reprot " + grp.getProjectName() + " " + grp.getIssueStatus() + " " + grp.getAssignTo());
 
         List<Issue> issueList = new ArrayList<>();
 
-        String query="select * from ISSUE_INFO_TABLE where 1=1";
+        String query = "select * from ISSUE_INFO_TABLE where 1=1";
 
-        if(!grp.getProjectName().equals(activity.getString(R.string.select_project))){
-            query=query+" and PROJECT_ID = '" + grp.getProjectId() + "'" ;
+        if (!grp.getProjectName().equals(activity.getString(R.string.select_project))) {
+            query = query + " and PROJECT_ID = '" + grp.getProjectId() + "'";
         }
 
-        if(!grp.getIssueStatus().equalsIgnoreCase("All")){
-            query=query+" and ISSUE_STATUS = '" + grp.getIssueStatus() + "'" ;
+        if (!grp.getIssueStatus().equalsIgnoreCase("All")) {
+            query = query + " and ISSUE_STATUS = '" + grp.getIssueStatus() + "'";
         }
 
-        if(!grp.getAssignTo().equalsIgnoreCase("Select one")){
-            query=query+" and ISSUE_ASSIGN_TO ='" + grp.getAssignTo() + "'";
+        if (!grp.getAssignTo().equalsIgnoreCase("Select one")) {
+            query = query + " and ISSUE_ASSIGN_TO ='" + grp.getAssignTo() + "'";
         }
 
-        query=query+" ORDER BY ISSUE_ORDER_ID ASC";
+        query = query + " ORDER BY ISSUE_ORDER_ID ASC";
 
 
-        Log.d("data",""+query);
+        Log.d("data", "" + query);
 
         Cursor cursor = database.rawQuery(query, null);
         if (cursor != null) {
@@ -628,6 +638,7 @@ public class LocalDatabase implements DatabaseField {
                     obj.setIssueImagePathFour(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_FOUR)));
                     obj.setIssueImagePathFive(cursor.getString(cursor.getColumnIndex(ISSUE_IMAGE_PATH_FIVE)));
 
+                    obj.setIssueReference(cursor.getString(cursor.getColumnIndex(ISSUE_REFRENCE_NUMBER)));  //add by megha
 
                    /* for(int i=0;i<50;i++){
                         issueList.add(obj);
@@ -639,7 +650,6 @@ public class LocalDatabase implements DatabaseField {
 
 
         return issueList;
-
 
 
     }
@@ -721,35 +731,35 @@ public class LocalDatabase implements DatabaseField {
                     assignToList.add(obj);
                     cursor.moveToNext();
                 }
-        }return assignToList;
- }
+        }
+        return assignToList;
+    }
 
     public void deleteProjectInfo(int projectId) {
-        database.execSQL("Delete from PROJECT_INFO_TABLE where _ID ="+projectId);
+        database.execSQL("Delete from PROJECT_INFO_TABLE where _ID =" + projectId);
 
     }
+
     public void deleteIssueInfo(int issueId) {
-        database.execSQL("Delete from ISSUE_INFO_TABLE where ISSUE_ID ="+issueId);
+        database.execSQL("Delete from ISSUE_INFO_TABLE where ISSUE_ID =" + issueId);
     }
 
     public void deleteAllIssue(int projectId) {
-        database.execSQL("Delete from ISSUE_INFO_TABLE where PROJECT_ID ="+projectId);
+        database.execSQL("Delete from ISSUE_INFO_TABLE where PROJECT_ID =" + projectId);
     }
-
-
 
 
     public void editProjectInfo(Project obj) {
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
-            values.put(PROJECT_NAME,obj.getProjectName());
+            values.put(PROJECT_NAME, obj.getProjectName());
             values.put(PROJECT_LOCATION, obj.getProjectLocation());
-            values.put(PROJECT_IMAGE_NAME,obj.getProjectImageName());
-            values.put(PROJECT_CREATION_DATE,obj.getDate());
-            values.put(PROJECT_SITE_ID,obj.getProjectSiteId());
-            values.put(PROJECT_DISCRIPTION,obj.getProjectDis());
-            values.put(PROJECT_IMAGE_PATH,obj.getProjectImagePath());
+            values.put(PROJECT_IMAGE_NAME, obj.getProjectImageName());
+            values.put(PROJECT_CREATION_DATE, obj.getDate());
+            values.put(PROJECT_SITE_ID, obj.getProjectSiteId());
+            values.put(PROJECT_DISCRIPTION, obj.getProjectDis());
+            values.put(PROJECT_IMAGE_PATH, obj.getProjectImagePath());
             database.update(PROJECT_INFO_TABLE, values, _ID + " = ? ", new String[]{String.valueOf(obj.getProjectId())});
             database.setTransactionSuccessful();
         } catch (Exception e) {
@@ -760,8 +770,8 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public void editProjectIssueInfo(Issue obj) {
-    Log.d("data","database image one  "+obj.getIssueImageOneName());
-    Log.d("data","database image two  "+obj.getIssueImageTwoName());
+        Log.d("data", "database image one  " + obj.getIssueImageOneName());
+        Log.d("data", "database image two  " + obj.getIssueImageTwoName());
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
@@ -775,6 +785,8 @@ public class LocalDatabase implements DatabaseField {
             values.put(ISSUE_RAISED_DATE, obj.getIssueDateRaised());
             values.put(ISSUE_FIX_DATE, obj.getIssueDateFix());
             values.put(ISSUE_IMAGE_ONE_NAME, obj.getIssueImageOneName());
+
+            values.put(ISSUE_REFRENCE_NUMBER, obj.getIssueReference());
 
             // Changes done by vikash
             values.put(ISSUE_IMAGE_TWO_NAME, obj.getIssueImageTwoName());
@@ -791,6 +803,8 @@ public class LocalDatabase implements DatabaseField {
             values.put(ISSUE_IMAGE_PATH_FOUR, obj.getIssueImagePathFour());
             values.put(ISSUE_IMAGE_PATH_FIVE, obj.getIssueImagePathFive());
 
+
+
             database.update(ISSUE_INFO_TABLE, values, ISSUE_ID + " = ? ", new String[]{String.valueOf(obj.getIssueId())});
             database.setTransactionSuccessful();
         } catch (Exception e) {
@@ -803,7 +817,7 @@ public class LocalDatabase implements DatabaseField {
 
 
     public void deleteIssueOneImage(Issue obj) {
-        Log.d("data","database image one  "+obj.getIssueImageOneName()+" "+obj.getIssueId());
+        Log.d("data", "database image one  " + obj.getIssueImageOneName() + " " + obj.getIssueId());
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
@@ -819,9 +833,8 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
-
     public void deleteIssueTwoImage(Issue obj) {
-        Log.d("data","database image two  "+obj.getIssueImageTwoName());
+        Log.d("data", "database image two  " + obj.getIssueImageTwoName());
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
@@ -837,7 +850,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public void deleteIssueThreeImage(Issue obj) {
-        Log.d("data","database image two  "+obj.getIssueImageThreeName());
+        Log.d("data", "database image two  " + obj.getIssueImageThreeName());
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
@@ -853,7 +866,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public void deleteIssueFourImage(Issue obj) {
-        Log.d("data","database image two  "+obj.getIssueImageFourName());
+        Log.d("data", "database image two  " + obj.getIssueImageFourName());
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
@@ -869,7 +882,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public void deleteIssueFiveImage(Issue obj) {
-        Log.d("data","database image two  "+obj.getIssueImageFiveName());
+        Log.d("data", "database image two  " + obj.getIssueImageFiveName());
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
@@ -893,7 +906,7 @@ public class LocalDatabase implements DatabaseField {
                 values.put(TAG_NAME, obj.get(i).getName());
                 database.insert(MANAGE_TAG_TABLE, null, values);
             }
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
     }
@@ -902,7 +915,7 @@ public class LocalDatabase implements DatabaseField {
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
-            values.put(TAG_NAME,obj.getName());
+            values.put(TAG_NAME, obj.getName());
             database.update(MANAGE_TAG_TABLE, values, TAG_ID + " = ? ", new String[]{String.valueOf(obj.getId())});
             database.setTransactionSuccessful();
         } catch (Exception e) {
@@ -915,24 +928,22 @@ public class LocalDatabase implements DatabaseField {
 
     public void updateManageTagOfAllIssue(String strNewTagName, String strOldTagName) {
         try {
-            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_CATEGORY = '"+strNewTagName+"' WHERE ISSUE_CATEGORY = '"+strOldTagName+"'";
+            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_CATEGORY = '" + strNewTagName + "' WHERE ISSUE_CATEGORY = '" + strOldTagName + "'";
             database.execSQL(query);
-            Log.d("data","query "+query);
+            Log.d("data", "query " + query);
         } catch (Exception e) {
-           // e.printStackTrace();
+            // e.printStackTrace();
         } finally {
         }
     }
 
 
-
-
     public void deleteManageTag(int tagId) {
-        database.execSQL("Delete from MANAGE_TAG_TABLE where TAG_ID ="+tagId);
+        database.execSQL("Delete from MANAGE_TAG_TABLE where TAG_ID =" + tagId);
     }
 
     public void deleteManageStatus(int statusId) {
-        database.execSQL("Delete from MANAGE_STATUS_TABLE where STATUS_ID ="+statusId);
+        database.execSQL("Delete from MANAGE_STATUS_TABLE where STATUS_ID =" + statusId);
     }
 
 
@@ -972,8 +983,6 @@ public class LocalDatabase implements DatabaseField {
     }*/
 
 
-
-
     public void addStatusInfo(ArrayList<ManageStatus> obj) {
         try {
             ContentValues values = new ContentValues();
@@ -981,7 +990,7 @@ public class LocalDatabase implements DatabaseField {
                 values.put(STATUS_NAME, obj.get(i).getName());
                 database.insert(MANAGE_STATUS_TABLE, null, values);
             }
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
 
@@ -992,7 +1001,7 @@ public class LocalDatabase implements DatabaseField {
         database.beginTransaction();
         try {
             ContentValues values = new ContentValues();
-            values.put(STATUS_NAME,obj.getName());
+            values.put(STATUS_NAME, obj.getName());
             database.update(MANAGE_STATUS_TABLE, values, STATUS_ID + " = ? ", new String[]{String.valueOf(obj.getId())});
             database.setTransactionSuccessful();
         } catch (Exception e) {
@@ -1005,9 +1014,9 @@ public class LocalDatabase implements DatabaseField {
     public void updateManageStatusOfAllIssue(String strStatusName, String strOldStatusName) {
 
         try {
-            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_STATUS = '"+strStatusName+"' WHERE ISSUE_STATUS = '"+strOldStatusName+"'";
+            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_STATUS = '" + strStatusName + "' WHERE ISSUE_STATUS = '" + strOldStatusName + "'";
             database.execSQL(query);
-            Log.d("data","query "+query);
+            Log.d("data", "query " + query);
         } catch (Exception e) {
             // e.printStackTrace();
         } finally {
@@ -1048,8 +1057,8 @@ public class LocalDatabase implements DatabaseField {
 
 
     public int getIssueCount(int projectId) {
-        String query="Select PROJECT_ID from ISSUE_INFO_TABLE where PROJECT_ID = "+projectId;
-        Cursor cursor = database.rawQuery(query,null);
+        String query = "Select PROJECT_ID from ISSUE_INFO_TABLE where PROJECT_ID = " + projectId;
+        Cursor cursor = database.rawQuery(query, null);
         int count = cursor.getCount();
         return count;
     }
@@ -1065,7 +1074,7 @@ public class LocalDatabase implements DatabaseField {
             values.put(PDF_REPORT_PATH, obj.getFilePath());
 
             database.insert(PDFREPORT_TABLE, null, values);
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -1080,7 +1089,7 @@ public class LocalDatabase implements DatabaseField {
             values.put(ZIP_FILE_PATH, zipFilePath);
 
             database.insert(ZIP_FILE_TABLE, null, values);
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -1088,14 +1097,12 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
-
-
     // Get Pdf Report Info info from database
     public List<PdfReportInfo> getPdfReportInfo() {
         List<PdfReportInfo> pdfReportInfoList = new ArrayList<>();
         String sql = "SELECT * FROM PDF_REPORT_TABLE ORDER BY REPORT_ID DESC";
         Cursor cursor = database.rawQuery(sql, null);
-      //  Cursor cursor = database.rawQuery("Select * from " + PDFREPORT_TABLE, null);
+        //  Cursor cursor = database.rawQuery("Select * from " + PDFREPORT_TABLE, null);
         if (cursor != null) {
             if (cursor.moveToFirst())
                 while (cursor.isAfterLast() == false) {
@@ -1137,36 +1144,36 @@ public class LocalDatabase implements DatabaseField {
 
     public int getPdfReportCount() {
         String sql = "SELECT * FROM PDF_REPORT_TABLE ORDER BY REPORT_ID DESC";
-        Cursor cursor = database.rawQuery(sql,null);
+        Cursor cursor = database.rawQuery(sql, null);
         int count = cursor.getCount();
         return count;
     }
 
 
     public void deleteReportList(int tagId) {
-        database.execSQL("Delete from PDF_REPORT_TABLE where REPORT_ID ="+tagId);
+        database.execSQL("Delete from PDF_REPORT_TABLE where REPORT_ID =" + tagId);
     }
 
     public void deleteZipInfo(int zipId) {
 
-        database.execSQL("Delete from ZIP_TABLE where ZIP_ID ="+zipId);
+        database.execSQL("Delete from ZIP_TABLE where ZIP_ID =" + zipId);
     }
 
 
     public void updateIssueOrderId(int oldPosition, Issue issueId, int newPosition, Issue issueId1) {
         try {
-            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_ORDER_ID = '"+oldPosition+"' WHERE ISSUE_ID = '"+issueId.getIssueId()+"'";
+            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_ORDER_ID = '" + oldPosition + "' WHERE ISSUE_ID = '" + issueId.getIssueId() + "'";
             database.execSQL(query);
-            Log.d("data","query "+query);
+            Log.d("data", "query " + query);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
         }
 
         try {
-            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_ORDER_ID = '"+newPosition+"' WHERE ISSUE_ID = '"+issueId1.getIssueId()+"'";
+            String query = "UPDATE ISSUE_INFO_TABLE SET ISSUE_ORDER_ID = '" + newPosition + "' WHERE ISSUE_ID = '" + issueId1.getIssueId() + "'";
             database.execSQL(query);
-            Log.d("data","query "+query);
+            Log.d("data", "query " + query);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -1176,9 +1183,9 @@ public class LocalDatabase implements DatabaseField {
 
 
     public int getMaxIssueOrderId(int projectId) {
-        int issueOrderId=0;
-        try{
-            String sql = "SELECT  MAX(ISSUE_ORDER_ID) as ISSUE_ORDER_ID from ISSUE_INFO_TABLE Where PROJECT_ID='"+projectId+"'";
+        int issueOrderId = 0;
+        try {
+            String sql = "SELECT  MAX(ISSUE_ORDER_ID) as ISSUE_ORDER_ID from ISSUE_INFO_TABLE Where PROJECT_ID='" + projectId + "'";
             Cursor cursor = database.rawQuery(sql, null);
             if (cursor != null) {
                 if (cursor.moveToFirst())
@@ -1189,19 +1196,19 @@ public class LocalDatabase implements DatabaseField {
                         //Log.d("data","mx "+orderId);
                     }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
         }
         return issueOrderId;
     }
 
 
-
     @Override
     protected void finalize() throws Throwable {
-        if(database != null){
-            try{
+        if (database != null) {
+            try {
                 database.close();
-            }catch(Exception e){}
+            } catch (Exception e) {
+            }
         }
         super.finalize();
     }

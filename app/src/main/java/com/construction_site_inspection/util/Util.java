@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.DialogInterface;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -442,7 +443,7 @@ public class Util extends AppCompatActivity {
         String timeStamp = new SimpleDateFormat("yyyMMdd_HHmmss", Locale.US).format(new Date());
 
         File directory = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), activity.getString(R.string.app_name));
+                Environment.DIRECTORY_PICTURES), "Site Inspection");
         if (!directory.exists()) {
             if (!directory.mkdirs()) {
                 Log.e("getOutputPhotoFile", "Failed to create storage directory.");
@@ -472,7 +473,7 @@ public class Util extends AppCompatActivity {
 
     public static String getTempUri(FragmentActivity activity) {
         File directory = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), activity.getString(R.string.app_name));
+                Environment.DIRECTORY_PICTURES), "Site Inspection");
       String  tempUri=directory.getPath();
         return tempUri;
     }
@@ -482,29 +483,29 @@ public class Util extends AppCompatActivity {
         GeneralCustomization generalCustomization=new GeneralCustomization();
 
         String  strLabel= Root.getDefaultAppSharedPreferences(context)
-                .getString(Constant.GENEARL_LABEL, "Snag");
+                .getString(Constant.GENEARL_LABEL, context.getString(R.string.snag));
         generalCustomization.setLabelIssueLabel(strLabel);
 
         String  strLabelPlural= Root.getDefaultAppSharedPreferences(context)
-                .getString(Constant.GENEARL_LABEL_PLURAL, "Snags");
+                .getString(Constant.GENEARL_LABEL_PLURAL,  context.getString(R.string.snags));
         generalCustomization.setLabelIssueLabelPlural(strLabelPlural);
 
 
         String   strPreparedFor= Root.getDefaultAppSharedPreferences(context)
-                .getString(Constant.GENERAL_PREPAREDFOR, "Prepared For");
+                .getString(Constant.GENERAL_PREPAREDFOR, context.getString(R.string.Prepared_for));
         generalCustomization.setLabelPreparedFor(strPreparedFor);
 
         String  strAssignTo= Root.getDefaultAppSharedPreferences(context)
-                .getString(Constant.GENERAL_ASSIGNTO, "Assign To");
+                .getString(Constant.GENERAL_ASSIGNTO, context.getString(R.string.Assign_to_general));
         generalCustomization.setLabelAssignTo(strAssignTo);
 
         String  strDateRaised= Root.getDefaultAppSharedPreferences(context)
-                .getString(Constant.GENERAL_DATERAISED, "Raised Date");
+                .getString(Constant.GENERAL_DATERAISED, context.getString(R.string.raised_date));
 
         generalCustomization.setLabelRasidDate(strDateRaised);
 
         String strDueDate= Root.getDefaultAppSharedPreferences(context)
-                .getString(Constant.GENERAL_DUEDATE, "Due Date");
+                .getString(Constant.GENERAL_DUEDATE, context.getString(R.string.due_date));
         generalCustomization.setLabelDueDate(strDueDate);
 
         String strSavedDate= Root.getDefaultAppSharedPreferences(context)
@@ -699,5 +700,34 @@ public class Util extends AppCompatActivity {
             inputManager.hideSoftInputFromWindow(view.getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
         }
 
+    }
+
+    public static void showToastMessage(Activity activity, String message) {
+        showMsgDialog(activity, message);
+    }
+    public static void showMsgDialog(Context activity, String msg) {
+        AlertDialog.Builder alertDialog = new AlertDialog.Builder(activity);
+        alertDialog.setMessage(msg);
+        alertDialog.setCancelable(false);
+        alertDialog.setPositiveButton(activity.getString(R.string.ok), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+
+        AlertDialog alertDialog1 = alertDialog.create();
+        alertDialog1.setCanceledOnTouchOutside(false);
+        if (!((Activity) activity).isFinishing()) {
+            alertDialog1.show();
+        }
+    }
+
+    public static void setAppLocale(String localeCode ,Activity activity){
+        Locale locale = new Locale(localeCode);
+        Locale.setDefault(locale);
+        Configuration config = new Configuration();
+        config.locale = locale;
+        activity.getResources().updateConfiguration(config, activity.getResources().getDisplayMetrics());
     }
 }

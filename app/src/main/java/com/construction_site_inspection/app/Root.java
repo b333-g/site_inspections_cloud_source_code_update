@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.support.multidex.MultiDex;
 
 import com.construction_site_inspection.db.LocalDatabase;
+import com.construction_site_inspection.util.UserPreferences;
 
 
 public class Root extends Application {
@@ -29,6 +30,7 @@ public class Root extends Application {
     public void onCreate() {
         super.onCreate();
         LocalDatabase.init(this);
+        UserPreferences.init(getAppContext());
         initDefaultSharedPreference(this);
 
 /*

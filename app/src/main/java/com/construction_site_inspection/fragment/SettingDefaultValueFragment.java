@@ -139,7 +139,7 @@ public class SettingDefaultValueFragment extends BaseFragment implements View.On
                 .getString(Constant.ADD_SINGLE_IMAGE, "false");
 
         strLabelPlural = Root.getDefaultAppSharedPreferences(getActivity())
-                .getString(Constant.GENEARL_LABEL_PLURAL, "Observations");
+                .getString(Constant.GENEARL_LABEL_PLURAL, getString(R.string.observations));
 
         // textAssignTo.setThreshold(1);
 
@@ -158,7 +158,8 @@ public class SettingDefaultValueFragment extends BaseFragment implements View.On
             addSingleImageSwitch.setChecked(true);
         }
 
-        textViewAddMultipleImg.setText("Want to add multiple images for "+strLabelPlural);
+        textViewAddMultipleImg.setText(getString(R.string.want_to_add_multiple_images_for)+" "+strLabelPlural);
+//        textViewAddMultipleImg.setText(R.string.snags+" "+getString(R.string.snags));
 
         // setItemInAutoCompleteTextView(textAssignTo);
 
@@ -217,21 +218,21 @@ public class SettingDefaultValueFragment extends BaseFragment implements View.On
             textDefaultTitle.setError(null);
         } else {
             hasError = true;
-            textDefaultTitle.setError("Please enter Issue Title");
+            textDefaultTitle.setError(getString(R.string.please_enter_company_name));
         }
 
         if (!TextUtils.isEmpty(textDefaultDescription.getText().toString().trim())) {
             textDefaultDescription.setError(null);
         } else {
             hasError = true;
-            textDefaultDescription.setError("Please enter description of Issue");
+            textDefaultDescription.setError(getString(R.string.please_enter_description_of_issue));
         }
 
         if (!TextUtils.isEmpty(textAssignTo.getText().toString().trim())) {
             textAssignTo.setError(null);
         } else {
             hasError = true;
-            textAssignTo.setError("Please Assign Someone");
+            textAssignTo.setError(getString(R.string.please_assign_someone));
         }
         return hasError;
     }

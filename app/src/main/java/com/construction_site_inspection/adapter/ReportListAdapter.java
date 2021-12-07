@@ -123,7 +123,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
             }
             textViewdate.setText(dateStr);
         } else {
-            textViewdate.setText("hello..");
+            textViewdate.setText(getContext().getString(R.string.hello)+"..");
         }
 
 
@@ -168,7 +168,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
         } catch (ActivityNotFoundException e) {
             e.printStackTrace();
             if (e.getMessage().contains("No Activity found to handle Intent")){
-                Toast.makeText(context, "Device have no application to open this file. Please download from playstore.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, getContext().getString(R.string.device_have_no_application_to_open_this_file__please_download_from_playstore_), Toast.LENGTH_SHORT).show();
             }
         }
         /*}*/
@@ -400,7 +400,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
         Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".provider", file);
         sharingIntent.setType("*/*");
         sharingIntent.putExtra(Intent.EXTRA_STREAM, uri);
-        context.startActivity(Intent.createChooser(sharingIntent, "Share file using"));
+        context.startActivity(Intent.createChooser(sharingIntent, getContext().getString(R.string.share_file_using)));
     }
 }
 

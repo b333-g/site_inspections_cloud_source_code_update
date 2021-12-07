@@ -76,7 +76,8 @@ interface DatabaseField {
   String ZIP_FILE_DATE = "ZIP_DATE";
   String ZIP_FILE_PATH = "ZIP_PATH";
 
-
+  //changes done by megha
+  String ISSUE_REFRENCE_NUMBER = "ISSUE_REFRENCE_NUMBER";
 
   String PROJECT_TABLE = "create table " + PROJECT_INFO_TABLE +
           "(" + _ID + "  integer primary key autoincrement,  " +
@@ -111,7 +112,8 @@ interface DatabaseField {
           ISSUE_IMAGE_PATH_FOUR + " varchar," +
           ISSUE_IMAGE_PATH_FIVE + " varchar," +
           ISSUE_DISCRIPTION + " varchar," +
-          ISSUE_ORDER_ID + " integer)";
+          ISSUE_ORDER_ID + " integer," +
+          ISSUE_REFRENCE_NUMBER + " varchar)";
 
 
   // CREATE MANAGE_TAG_TABLE

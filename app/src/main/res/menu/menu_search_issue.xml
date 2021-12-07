@@ -9,7 +9,7 @@
         android:icon="@drawable/search_menu"
         android:iconTint="@color/white"
         android:gravity="end"
-        android:title="Addvance Search"/>
+        android:title="@string/advance_search"/>
 
 
 

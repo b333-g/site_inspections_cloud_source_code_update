@@ -70,6 +70,9 @@ public class Issue implements Serializable {
     @SerializedName("issueOrderId")
     private int issueOrderId;
 
+    @SerializedName("issueReference")
+    private String issueReference;
+
 
 
     public String getIssueImageThreeName() {
@@ -78,6 +81,14 @@ public class Issue implements Serializable {
 
     public void setIssueImageThreeName(String issueImageThreeName) {
         this.issueImageThreeName = issueImageThreeName;
+    }
+
+    public String getIssueReference() {
+        return issueReference;
+    }
+
+    public void setIssueReference(String issueReference) {
+        this.issueReference = issueReference;
     }
 
     public String getIssueImageFourName() {

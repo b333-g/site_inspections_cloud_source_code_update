@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toRightOf="@+id/ll_BackAddNewIssue"
-                android:text="Add new"
+                android:text="@string/add_new_issue"
                 android:textColor="@color/white"
                 android:textSize="@dimen/text_large"
                 android:textStyle="normal" />

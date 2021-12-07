@@ -5,5 +5,5 @@
         android:id="@+id/menu_add_issue_db"
         android:icon="@drawable/right"
         app:showAsAction="always"
-        android:title="Add"/>
+        android:title="@string/add"/>
 </menu>

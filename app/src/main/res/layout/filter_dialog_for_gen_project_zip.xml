@@ -105,7 +105,7 @@
 
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Project"
+                                android:text="@string/project"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -124,7 +124,7 @@
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
                                     android:singleLine="true"
-                                    android:text="Project Name"
+                                    android:text="@string/Project_name"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
 

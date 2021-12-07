@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="top|left"
-            android:text="Project Name"
+            android:text="@string/Project_name"
             android:textColor="@color/colorPrimary"
             android:textSize="@dimen/text_small_medium"
             android:textStyle="bold">

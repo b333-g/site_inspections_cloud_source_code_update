@@ -79,4 +79,8 @@ public interface Constant {
     String INTERNAL_PATH = "INTERNAL_PATH" ;
     String ADD_SINGLE_IMAGE = "ADD_SINGLE_IMAGE";
     String OLD_DATE_FORMAT = "OLD_DATE_FORMAT";
+
+    String IS_LANGUAGE_CHOOSE = "is_language_choose";
+    String IS_UPDATED = "is_updated";
+
 }

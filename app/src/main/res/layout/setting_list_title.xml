@@ -21,6 +21,6 @@
         android:layout_margin="@dimen/margin_left_right_15dp"
         android:textSize="@dimen/text_medium"
         android:textColor="@color/colorAccent"
-        android:text="App Settings"/>
+        android:text="@string/app_settings"/>
 
 </LinearLayout>

@@ -372,7 +372,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                     // custom dialog
                     final Dialog dialog = new Dialog(getActivity());
                     dialog.setContentView(R.layout.signature_dialog);
-                    dialog.setTitle("Title...");
+                    dialog.setTitle(getString(R.string.title___));
 
                     // set the custom dialog components - text, image and button
                     signatureView =  (SignatureView)dialog.findViewById(R.id.signature_view);
@@ -735,7 +735,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
         Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
-        startActivityForResult(Intent.createChooser(intent, "Select File"), SELECT_FILE);
+        startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
@@ -753,7 +753,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
     private Uri getOutputPhotoFile() {
         String timeStamp = new SimpleDateFormat("yyyMMdd_HHmmss", Locale.US).format(new Date());
         File directory = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getString(R.string.app_name));
+                Environment.DIRECTORY_PICTURES), "Site Inspection");
         if (!directory.exists()) {
             if (!directory.mkdirs()) {
                 Log.e("getOutputPhotoFile", "Failed to create storage directory.");

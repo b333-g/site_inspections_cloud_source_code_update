@@ -387,19 +387,19 @@ public class ZipFileFragment extends BaseFragment implements View.OnClickListene
 
         StringBuilder sb = new StringBuilder();
 
-        sb.append("1. Download the zip file attached with this email.");
+        sb.append(getString(R.string.zip_file_point1));
         sb.append('\n');
-        sb.append("2. And then tap on the zip file after download, either from notification centre or download app. ");
+        sb.append(getString(R.string.zip_file_point2));
         sb.append('\n');
-        sb.append("3. It will show you “Site Inspection Icon” and clicking on that the zip would import to the Site Inspection app. ");
+        sb.append(getString(R.string.zip_file_point3));
         sb.append('\n');
-        sb.append("For more help please visit to the following link. ");
+        sb.append(getString(R.string.for_more_help));
         sb.append('\n');
         sb.append('\n');
         sb.append("https://sites.google.com/view/siteinspection/help/share-data");
 
         sharingIntent.putExtra(Intent.EXTRA_TEXT, (CharSequence) sb);
-        startActivity(Intent.createChooser(sharingIntent, "Share with"));
+        startActivity(Intent.createChooser(sharingIntent, getString(R.string.share_with)));
 
 
     }

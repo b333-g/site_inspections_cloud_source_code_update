@@ -133,7 +133,6 @@
                                 android:layout_height="match_parent"
                                 android:layout_weight="1"
                                 android:capitalize="sentences"
-
                                 android:gravity="top|left"
                                 android:inputType="textCapWords"
                                 android:text="@string/crite_date"

@@ -4,6 +4,7 @@ import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Environment;
@@ -23,7 +24,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.construction_site_inspection.adapter.GeneralAdapter;
+import com.construction_site_inspection.custom.multiselectiondialog.MultiSelectDialog;
+import com.construction_site_inspection.custom.multiselectiondialog.MultiSelectModel;
 import com.construction_site_inspection.model.ManageStatus;
+import com.construction_site_inspection.util.UserPreferences;
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Chunk;
 import com.itextpdf.text.Document;
@@ -84,6 +88,8 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -96,6 +102,7 @@ import static org.apache.poi.hssf.record.cf.PatternFormatting.SOLID_FOREGROUND;
 
 public class GenerateReport extends BaseActivity implements View.OnClickListener {
 
+    private static final String TAG ="GenerateReport" ;
     @BindView(R.id.spinnerProjectName)
     Spinner spinnerProjectName;
 
@@ -160,6 +167,12 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     int heightimage = 0;
     int size = 0;
 
+    @BindView(R.id.linearAssignToSpinner)
+    LinearLayout linearAssignToSpinner;
+    @BindView(R.id.textView_AssignTo)
+    TextView textView_AssignTo;
+    MultiSelectDialog multiSelectDialog;
+    List<String> assignToGloablList = new ArrayList<>();
     static GeneralCustomization settingGenCus;
 
     String html = "<html> <body> <h2>Basic HTML Table</h2>" +
@@ -210,6 +223,9 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if(UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE,false)){
+            Util.setAppLocale(UserPreferences.getKeyLanguageCode(),this);
+        }
         setContentView(R.layout.activity_generate_report);
         Util.hideKeyBoard(GenerateReport.this);
 
@@ -232,8 +248,11 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         textViewErrorSelectProject = (TextView) findViewById(R.id.textViewErrorSelectProject);
         llGenerateReport = (LinearLayout) findViewById(R.id.ll_Generate_Report);
         llBackGenerateReport = (LinearLayout) findViewById(R.id.ll_BackGenReport);
+        linearAssignToSpinner = findViewById(R.id.linearAssignToSpinner);
+        textView_AssignTo = findViewById(R.id.textView_AssignTo);
         llGenerateReport.setOnClickListener(this);
         llBackGenerateReport.setOnClickListener(this);
+        linearAssignToSpinner.setOnClickListener(this);
         generateReportParameters = new GenerateReportParameters();
         Intent intent = getIntent();
         from = intent.getStringExtra("from");
@@ -275,22 +294,24 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                 .getString(Constant.GENEARL_LABEL, "");
 
         title = Root.getDefaultAppSharedPreferences(GenerateReport.this)
-                .getString(Constant.GENEARL_LABEL, "Title");
+                .getString(Constant.GENEARL_LABEL, getString(R.string.title));
 
         preparedFor = Root.getDefaultAppSharedPreferences(GenerateReport.this)
-                .getString(Constant.GENERAL_PREPAREDFOR, "Prepared For");
+                .getString(Constant.GENERAL_PREPAREDFOR, getString(R.string.Prepared_for));
 
         assignTo = Root.getDefaultAppSharedPreferences(GenerateReport.this)
-                .getString(Constant.GENERAL_ASSIGNTO, "Assign To");
+                .getString(Constant.GENERAL_ASSIGNTO, getString(R.string.Assign_to_general));
 
         dateRaised = Root.getDefaultAppSharedPreferences(GenerateReport.this)
-                .getString(Constant.GENERAL_DATERAISED, "Date Raised");
+                .getString(Constant.GENERAL_DATERAISED, getString(R.string.Date_Raised));
 
         dueDate = Root.getDefaultAppSharedPreferences(GenerateReport.this)
-                .getString(Constant.GENERAL_DUEDATE, "Date Fix");
+                .getString(Constant.GENERAL_DUEDATE, getString(R.string.date_fix));
 
         isCoverPage = Root.getDefaultAppSharedPreferences(GenerateReport.this)
                 .getString(Constant.REPORT_COVERPAGE, "true");
+
+        muliselectionDialog();
     }
 
     private void setAdvanceSearchSpinner(Spinner spinnerProjectName, Spinner spinnerReportType, Spinner spinnerIssueStatus, Spinner spinnerImage, Spinner spinnerAssignTo, Spinner spinnerImageResize) {
@@ -413,7 +434,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         List<ManageStatus> list = new ArrayList<>();
         list = LocalDatabase.getInstance().getStatus();
         ManageStatus obj = new ManageStatus();
-        obj.setName(getString(R.string.all));
+        obj.setName("All");
+//        obj.setName(getString(R.string.all));
         list.add(list.size(), obj);
 
         issueStatusTypeAdapter = new IssueStatusTypeAdapter(this,
@@ -441,7 +463,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         for (int i = 0; i < list.size(); i++) {
             ManageStatus type;
             type = list.get(i);
-            if (type.getName().toString().equalsIgnoreCase(getString(R.string.All))) {
+            if (type.getName().equalsIgnoreCase("All")) {
                 spinnerIssueStatus.setSelection(i);
                 break;
             }
@@ -620,6 +642,9 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             finish();
             overridePendingTransition(R.anim.slide_out_right, R.anim.slide_in_left);
         }
+        if (view == linearAssignToSpinner) {
+            multiSelectDialog.show(getSupportFragmentManager(), "multiSelectDialog");
+        }
     }
 
 
@@ -637,6 +662,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     }
 
 
+/*
     private void generateReportBtnClicked() {
 
 
@@ -725,6 +751,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
 
     }
+*/
 
 
     private Bitmap getScaledBitmap(Bitmap b, int reqWidth, int reqHeight) {
@@ -865,7 +892,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row0----------------//
         Row row0 = sheet.createRow(0);
         Cell cell0_1 = row0.createCell(0);
-        cell0_1.setCellValue(new XSSFRichTextString("Project Name : "));
+        cell0_1.setCellValue(new XSSFRichTextString(getString(R.string.project_name) + " : "));
         //sheet.addMergedRegion(new CellRangeAddress(0,0,0,5));
         Log.e("Test6", "Running....");
         cell0_1.setCellStyle(mainstyle);
@@ -877,7 +904,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
         Row row1 = sheet.createRow(1);
         Cell cell0_8 = row1.createCell(0);
-        cell0_8.setCellValue(new XSSFRichTextString("Site Location : "));
+        cell0_8.setCellValue(new XSSFRichTextString(getString(R.string.site_location) + " : "));
         //sheet.addMergedRegion(new CellRangeAddress(0,0,0,5));
         cell0_8.setCellStyle(mainstyle);
 
@@ -889,7 +916,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row1----------------//
         Row row2 = sheet.createRow(2);
         Cell cell1_1 = row2.createCell(0);
-        cell1_1.setCellValue(new XSSFRichTextString("Project Code : "));
+        cell1_1.setCellValue(new XSSFRichTextString(getString(R.string.project_code) + " : "));
         cell1_1.setCellStyle(mainstyle);
 
         Cell cell1_2 = row2.createCell(1);
@@ -900,7 +927,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row2----------------//
         Row row3 = sheet.createRow(3);
         Cell cell2_1 = row3.createCell(0);
-        cell2_1.setCellValue(new XSSFRichTextString("Project Date : "));
+        cell2_1.setCellValue(new XSSFRichTextString(getString(R.string.project_date) + " : "));
         cell2_1.setCellStyle(mainstyle);
 
         String issueCreateDate = Util.changeDateWithFormat(settingGenCus.getLabelDateFormat(), projectDate);
@@ -914,7 +941,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row3----------------//
         Row row4 = sheet.createRow(4);
         Cell cell3_1 = row4.createCell(0);
-        cell3_1.setCellValue(new XSSFRichTextString("Prepared For : "));
+        cell3_1.setCellValue(new XSSFRichTextString(getString(R.string.Prepared_for) + " : "));
         cell3_1.setCellStyle(mainstyle);
 
         Cell cell3_2 = row4.createCell(1);
@@ -925,7 +952,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row4----------------//
         Row row5 = sheet.createRow(5);
         Cell cell4_1 = row5.createCell(0);
-        cell4_1.setCellValue(new XSSFRichTextString("Identified Issues : "));
+        cell4_1.setCellValue(new XSSFRichTextString(getString(R.string.identified_issues) + " : "));
         cell4_1.setCellStyle(mainstyle);
 
         Cell cell4_2 = row5.createCell(1);
@@ -945,7 +972,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellA.setCellStyle(style);
 
         Cell cellF = row6.createCell(1);
-        cellF.setCellValue(new XSSFRichTextString("Description"));
+        cellF.setCellValue(new XSSFRichTextString(getString(R.string.description)));
         cellF.setCellStyle(style);
 
         Cell cellB = row6.createCell(2);
@@ -953,11 +980,11 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellB.setCellStyle(style);
 
         Cell cellC = row6.createCell(3);
-        cellC.setCellValue(new XSSFRichTextString("Status"));
+        cellC.setCellValue(new XSSFRichTextString(getString(R.string.status)));
         cellC.setCellStyle(style);
 
         Cell cellD = row6.createCell(4);
-        cellD.setCellValue(new XSSFRichTextString(dateRaised));
+        cellD.setCellValue(new XSSFRichTextString(getString(R.string.date_raised)));
         cellD.setCellStyle(style);
 
         Cell cellE = row6.createCell(5);
@@ -965,7 +992,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellE.setCellStyle(style);
 
         Cell cellG = row6.createCell(6);
-        cellG.setCellValue(new XSSFRichTextString("Tag"));
+        cellG.setCellValue(new XSSFRichTextString(getString(R.string.tag)));
         cellG.setCellStyle(style);
 
 
@@ -1120,7 +1147,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row0----------------//
         Row row0 = sheet.createRow(0);
         Cell cell0_1 = row0.createCell(0);
-        cell0_1.setCellValue(new XSSFRichTextString("Project Name : "));
+        cell0_1.setCellValue(new XSSFRichTextString(getString(R.string.project_name)+" : "));
         //sheet.addMergedRegion(new CellRangeAddress(0,0,0,5));
         Log.e("Test6", "Running....");
         cell0_1.setCellStyle(mainstyle);
@@ -1132,7 +1159,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
         Row row1 = sheet.createRow(1);
         Cell cell0_8 = row1.createCell(0);
-        cell0_8.setCellValue(new XSSFRichTextString("Site Location : "));
+        cell0_8.setCellValue(new XSSFRichTextString(getString(R.string.site_location)+" : "));
         //sheet.addMergedRegion(new CellRangeAddress(0,0,0,5));
         cell0_8.setCellStyle(mainstyle);
 
@@ -1144,7 +1171,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row1----------------//
         Row row2 = sheet.createRow(2);
         Cell cell1_1 = row2.createCell(0);
-        cell1_1.setCellValue(new XSSFRichTextString("Project Code : "));
+        cell1_1.setCellValue(new XSSFRichTextString(getString(R.string.project_code)+" : "));
         cell1_1.setCellStyle(mainstyle);
 
         Cell cell1_2 = row2.createCell(1);
@@ -1155,7 +1182,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row2----------------//
         Row row3 = sheet.createRow(3);
         Cell cell2_1 = row3.createCell(0);
-        cell2_1.setCellValue(new XSSFRichTextString("Project Date : "));
+        cell2_1.setCellValue(new XSSFRichTextString(getString(R.string.project_date)+" : "));
         cell2_1.setCellStyle(mainstyle);
 
         String issueCreateDate = Util.changeDateWithFormat(settingGenCus.getLabelDateFormat(), projectDate);
@@ -1169,7 +1196,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row3----------------//
         Row row4 = sheet.createRow(4);
         Cell cell3_1 = row4.createCell(0);
-        cell3_1.setCellValue(new XSSFRichTextString("Prepared For : "));
+        cell3_1.setCellValue(new XSSFRichTextString(getString(R.string.Prepared_for)+" : "));
         cell3_1.setCellStyle(mainstyle);
 
         Cell cell3_2 = row4.createCell(1);
@@ -1180,7 +1207,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row4----------------//
         Row row5 = sheet.createRow(5);
         Cell cell4_1 = row5.createCell(0);
-        cell4_1.setCellValue(new XSSFRichTextString("Identified Issues : "));
+        cell4_1.setCellValue(new XSSFRichTextString(getString(R.string.identified_issues)+" : "));
         cell4_1.setCellStyle(mainstyle);
 
         Cell cell4_2 = row5.createCell(1);
@@ -1195,23 +1222,23 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         Row row6 = sheet.createRow(6);
 
         Cell cellA1 = row6.createCell(0);
-        cellA1.setCellValue(new XSSFRichTextString("Photo 1"));
+        cellA1.setCellValue(new XSSFRichTextString(getString(R.string.issue_image_one)));
         cellA1.setCellStyle(style);
 
         Cell cellA2 = row6.createCell(1);
-        cellA2.setCellValue(new XSSFRichTextString("Photo 2"));
+        cellA2.setCellValue(new XSSFRichTextString(getString(R.string.issue_image_two)));
         cellA2.setCellStyle(style);
 
         Cell cellA3 = row6.createCell(2);
-        cellA3.setCellValue(new XSSFRichTextString("Photo 3"));
+        cellA3.setCellValue(new XSSFRichTextString(getString(R.string.issue_image_three)));
         cellA3.setCellStyle(style);
 
         Cell cellA4 = row6.createCell(3);
-        cellA4.setCellValue(new XSSFRichTextString("Photo 4"));
+        cellA4.setCellValue(new XSSFRichTextString(getString(R.string.issue_image_four)));
         cellA4.setCellStyle(style);
 
         Cell cellA5 = row6.createCell(4);
-        cellA5.setCellValue(new XSSFRichTextString("Photo 5"));
+        cellA5.setCellValue(new XSSFRichTextString(getString(R.string.issue_image_five)));
         cellA5.setCellStyle(style);
 
         Cell cellA = row6.createCell(5);
@@ -1219,7 +1246,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellA.setCellStyle(style);
 
         Cell cellF = row6.createCell(6);
-        cellF.setCellValue(new XSSFRichTextString("Description"));
+        cellF.setCellValue(new XSSFRichTextString(getString(R.string.description)));
         cellF.setCellStyle(style);
 
         Cell cellB = row6.createCell(7);
@@ -1227,7 +1254,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellB.setCellStyle(style);
 
         Cell cellC = row6.createCell(8);
-        cellC.setCellValue(new XSSFRichTextString("Status"));
+        cellC.setCellValue(new XSSFRichTextString(getString(R.string.status)));
         cellC.setCellStyle(style);
 
         Cell cellD = row6.createCell(9);
@@ -1239,7 +1266,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellE.setCellStyle(style);
 
         Cell cellG = row6.createCell(11);
-        cellG.setCellValue(new XSSFRichTextString("Tag"));
+        cellG.setCellValue(new XSSFRichTextString(getString(R.string.tag)));
         cellG.setCellStyle(style);
 
 
@@ -1760,7 +1787,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row0----------------//
         Row row0 = sheet.createRow(0);
         Cell cell0_1 = row0.createCell(0);
-        cell0_1.setCellValue(new XSSFRichTextString("Project Name : "));
+        cell0_1.setCellValue(new XSSFRichTextString(getString(R.string.project_name)+": "));
         //sheet.addMergedRegion(new CellRangeAddress(0,0,0,5));
         Log.e("Test6", "Running....");
         cell0_1.setCellStyle(mainstyle);
@@ -1772,7 +1799,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
         Row row1 = sheet.createRow(1);
         Cell cell0_8 = row1.createCell(0);
-        cell0_8.setCellValue(new XSSFRichTextString("Site Location : "));
+        cell0_8.setCellValue(new XSSFRichTextString(getString(R.string.site_location)+" : "));
         //sheet.addMergedRegion(new CellRangeAddress(0,0,0,5));
         cell0_8.setCellStyle(mainstyle);
 
@@ -1784,7 +1811,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row1----------------//
         Row row2 = sheet.createRow(2);
         Cell cell1_1 = row2.createCell(0);
-        cell1_1.setCellValue(new XSSFRichTextString("Project Code : "));
+        cell1_1.setCellValue(new XSSFRichTextString(getString(R.string.project_code)+" : "));
         cell1_1.setCellStyle(mainstyle);
 
         Cell cell1_2 = row2.createCell(1);
@@ -1795,7 +1822,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row2----------------//
         Row row3 = sheet.createRow(3);
         Cell cell2_1 = row3.createCell(0);
-        cell2_1.setCellValue(new XSSFRichTextString("Project Date : "));
+        cell2_1.setCellValue(new XSSFRichTextString(getString(R.string.project_date)+" : "));
         cell2_1.setCellStyle(mainstyle);
 
         String issueCreateDate = Util.changeDateWithFormat(settingGenCus.getLabelDateFormat(), projectDate);
@@ -1809,7 +1836,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row3----------------//
         Row row4 = sheet.createRow(4);
         Cell cell3_1 = row4.createCell(0);
-        cell3_1.setCellValue(new XSSFRichTextString("Prepared For : "));
+        cell3_1.setCellValue(new XSSFRichTextString(getString(R.string.Prepared_for)+" : "));
         cell3_1.setCellStyle(mainstyle);
 
         Cell cell3_2 = row4.createCell(1);
@@ -1820,7 +1847,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         //-----------row4----------------//
         Row row5 = sheet.createRow(5);
         Cell cell4_1 = row5.createCell(0);
-        cell4_1.setCellValue(new XSSFRichTextString("Identified Issues : "));
+        cell4_1.setCellValue(new XSSFRichTextString(getString(R.string.identified_issues)+" : "));
         cell4_1.setCellStyle(mainstyle);
 
         Cell cell4_2 = row5.createCell(1);
@@ -1835,7 +1862,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         Row row6 = sheet.createRow(6);
 
         Cell cellA1 = row6.createCell(0);
-        cellA1.setCellValue(new XSSFRichTextString("Photo 1"));
+        cellA1.setCellValue(new XSSFRichTextString(getString(R.string.issue_image_one)));
         cellA1.setCellStyle(style);
 
         Cell cellA = row6.createCell(1);
@@ -1843,7 +1870,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellA.setCellStyle(style);
 
         Cell cellF = row6.createCell(2);
-        cellF.setCellValue(new XSSFRichTextString("Description"));
+        cellF.setCellValue(new XSSFRichTextString(getString(R.string.description)));
         cellF.setCellStyle(style);
 
         Cell cellB = row6.createCell(3);
@@ -1851,7 +1878,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellB.setCellStyle(style);
 
         Cell cellC = row6.createCell(4);
-        cellC.setCellValue(new XSSFRichTextString("Status"));
+        cellC.setCellValue(new XSSFRichTextString(getString(R.string.status)));
         cellC.setCellStyle(style);
 
         Cell cellD = row6.createCell(5);
@@ -1863,7 +1890,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         cellE.setCellStyle(style);
 
         Cell cellG = row6.createCell(7);
-        cellG.setCellValue(new XSSFRichTextString("Tag"));
+        cellG.setCellValue(new XSSFRichTextString(getString(R.string.tag)));
         cellG.setCellStyle(style);
 
 
@@ -2235,7 +2262,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         titleFont.setColor(BaseColor.WHITE);
 
         Phrase phrase1 = new Phrase();
-        Phrase phraseinvisible = new Phrase("Hello", titleFont);
+        Phrase phraseinvisible = new Phrase(getString(R.string.hello), titleFont);
         phrase1.add(phraseinvisible);
         PdfPCell firstCell = new PdfPCell(phrase1);
         firstCell.setBorder(0);
@@ -2311,7 +2338,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         addEmptyLine(paragraph6, 1);
         document.add(paragraph6);
 
-        Paragraph paragraph7 = new Paragraph("Prepared For : " +strPreparedFor, greysubFont);
+        Paragraph paragraph7 = new Paragraph(getString(R.string.Prepared_for)+" : " +strPreparedFor, greysubFont);
         paragraph7.setAlignment(Element.ALIGN_CENTER);
         document.add(paragraph7);
 
@@ -2319,7 +2346,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         addEmptyLine(paragraph8, 1);
         document.add(paragraph8);
 
-        Paragraph paragraph9 = new Paragraph("Identified Issues : " + issueNum, subFont);
+        Paragraph paragraph9 = new Paragraph(getString(R.string.identified_issues)+" : " + issueNum, subFont);
         paragraph9.setAlignment(Element.ALIGN_CENTER);
         document.add(paragraph9);
 
@@ -2341,7 +2368,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
         if (!strPersonName.equals("")) {
 
-            Paragraph paragraph11 = new Paragraph("Auditor Name : " + strPersonName, greysubFont);
+            Paragraph paragraph11 = new Paragraph(getString(R.string.auditor_name)+" : " + strPersonName, greysubFont);
             paragraph11.setAlignment(Element.ALIGN_CENTER);
             document.add(paragraph11);
         }
@@ -2720,13 +2747,13 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                         phrase.add(new Chunk(settingGenCus.getLabelAssignTo() + " : ", labelColor));
                         phrase.add(new Chunk(issue.getIssueAssignTo() + "\n", valueColor));
 
-                        phrase.add(new Chunk("Status : ", labelColor));
+                        phrase.add(new Chunk(getString(R.string.status)+" : ", labelColor));
                         phrase.add(new Chunk(issue.getIssueStatus() + "\n", valueColor));
 
                         phrase.add(new Chunk(settingGenCus.getLabelRasidDate() + " : ", labelColor));
                         phrase.add(new Chunk(issueCreateDate + "\n", valueColor));
 
-                        phrase.add(new Chunk("Tag : ", labelColor));
+                        phrase.add(new Chunk(getString(R.string.tag)+" : ", labelColor));
                         if (issue.getIssueCategory().equalsIgnoreCase(getString(R.string.notApplicable))) {
                             phrase.add(new Chunk(" " + "\n", valueColor));
                         } else {
@@ -2739,7 +2766,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                         phrase.add(new Chunk(settingGenCus.getLabelDueDate() + " : ", labelColor));
                         phrase.add(new Chunk(issueDueDate + "\n", valueColor));
 
-                        phrase.add(new Chunk("Description : ", labelColor));
+                        phrase.add(new Chunk(getString(R.string.description)+" : ", labelColor));
                         phrase.add(new Chunk(issue.getIssueDes() + "\n", valueColor));
 
                         PdfPCell sixthCell = new PdfPCell(phrase);
@@ -2777,13 +2804,13 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                 phrase.add(new Chunk(settingGenCus.getLabelAssignTo() + " : ", labelColor));
                 phrase.add(new Chunk(issue.getIssueAssignTo() + "\n", valueColor));
 
-                phrase.add(new Chunk("Status : ", labelColor));
+                phrase.add(new Chunk(getString(R.string.status)+" : ", labelColor));
                 phrase.add(new Chunk(issue.getIssueStatus() + "\n", valueColor));
 
                 phrase.add(new Chunk(settingGenCus.getLabelRasidDate() + " : ", labelColor));
                 phrase.add(new Chunk(issueCreateDate + "\n", valueColor));
 
-                phrase.add(new Chunk("Tag : ", labelColor));
+                phrase.add(new Chunk(getString(R.string.tag)+" : ", labelColor));
                 if (issue.getIssueCategory().equalsIgnoreCase(getString(R.string.notApplicable))) {
                     phrase.add(new Chunk(" " + "\n", valueColor));
                 } else {
@@ -2796,7 +2823,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                 phrase.add(new Chunk(settingGenCus.getLabelDueDate() + " : ", labelColor));
                 phrase.add(new Chunk(issueDueDate + "\n", valueColor));
 
-                phrase.add(new Chunk("Description : ", labelColor));
+                phrase.add(new Chunk(getString(R.string.description)+" : ", labelColor));
                 phrase.add(new Chunk(issue.getIssueDes() + "\n", valueColor));
 
                 PdfPCell sixthCell = new PdfPCell(phrase);
@@ -2933,13 +2960,13 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             phrase.add(new Chunk(settingGenCus.getLabelAssignTo() + " : ", labelColor));
             phrase.add(new Chunk(issue.getIssueAssignTo() + "\n", valueColor));
 
-            phrase.add(new Chunk("Status : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.status)+" : ", labelColor));
             phrase.add(new Chunk(issue.getIssueStatus() + "\n", valueColor));
 
             phrase.add(new Chunk(settingGenCus.getLabelRasidDate() + " : ", labelColor));
             phrase.add(new Chunk(issueCreateDate + "\n", valueColor));
 
-            phrase.add(new Chunk("Tag : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.tag)+" : ", labelColor));
             if (issue.getIssueCategory().equalsIgnoreCase(getString(R.string.notApplicable))) {
                 phrase.add(new Chunk(" " + "\n", valueColor));
             } else {
@@ -2952,7 +2979,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             phrase.add(new Chunk(settingGenCus.getLabelDueDate() + " : ", labelColor));
             phrase.add(new Chunk(issueDueDate + "\n", valueColor));
 
-            phrase.add(new Chunk("Description : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.description)+" : ", labelColor));
             phrase.add(new Chunk(issue.getIssueDes() + "\n", valueColor));
 
             PdfPCell sixthCell = new PdfPCell(phrase);
@@ -3059,10 +3086,10 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             phrase.add(new Chunk(settingGenCus.getLabelAssignTo() + " : ", labelColor));
             phrase.add(new Chunk(issue.getIssueAssignTo() + "\n", valueColor));
 
-            phrase.add(new Chunk("Status : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.status)+" : ", labelColor));
             phrase.add(new Chunk(issue.getIssueStatus() + "\n", valueColor));
 
-            phrase.add(new Chunk("Tag : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.tag)+" : ", labelColor));
             if (issue.getIssueCategory().equalsIgnoreCase(getString(R.string.notApplicable))) {
                 phrase.add(new Chunk(" " + "\n", valueColor));
             } else {
@@ -3079,7 +3106,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             phrase.add(new Chunk(settingGenCus.getLabelDueDate() + " : ", labelColor));
             phrase.add(new Chunk(issueDueDate + "\n", valueColor));
 
-            phrase.add(new Chunk("Description : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.description)+" : ", labelColor));
             phrase.add(new Chunk(issue.getIssueDes() + "\n", valueColor));
 
             PdfPCell thirdCell = new PdfPCell(phrase);
@@ -3141,10 +3168,10 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             phrase.add(new Chunk(settingGenCus.getLabelAssignTo() + " : ", labelColor));
             phrase.add(new Chunk(issue.getIssueAssignTo() + "\n", valueColor));
 
-            phrase.add(new Chunk("Status : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.status)+" : ", labelColor));
             phrase.add(new Chunk(issue.getIssueStatus() + "\n", valueColor));
 
-            phrase.add(new Chunk("Tag : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.tag)+" : ", labelColor));
             if (issue.getIssueCategory().equalsIgnoreCase(getString(R.string.notApplicable))) {
                 phrase.add(new Chunk(" " + "\n", valueColor));
             } else {
@@ -3160,7 +3187,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
             phrase.add(new Chunk(issueDueDate + "\n", valueColor));
 
 
-            phrase.add(new Chunk("Description : ", labelColor));
+            phrase.add(new Chunk(getString(R.string.description)+" : ", labelColor));
             phrase.add(new Chunk(issue.getIssueDes() + "\n", valueColor));
 
             PdfPCell firstCell = new PdfPCell(phrase);
@@ -3189,6 +3216,337 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     protected void onPause() {
         super.onPause();
         GenerateReport.this.dismissProgressDialog();
+    }
+
+    public void muliselectionDialog() {
+        generateReportParameters.setAssignTo("Select one");
+        List<Issue> assignToList = LocalDatabase.getInstance().getAssignToFromIssueTable();
+        assignToList = setDataInAssignToList(assignToList);
+
+        ArrayList<MultiSelectModel> multiSelectModels = new ArrayList<>();
+
+        for (int i = 0; i < assignToList.size(); i++) {
+            if (!assignToList.get(i).getIssueAssignTo().isEmpty()) {
+                multiSelectModels.add(new MultiSelectModel(i, assignToList.get(i).getIssueAssignTo()));
+            }
+        }
+
+        //MultiSelectModel
+        multiSelectDialog = new MultiSelectDialog()
+                .title(getString(R.string.select_assign_to)) //setting title for dialog
+                .titleSize(18)
+                .positiveText(getString(R.string.done))
+                .negativeText(getString(R.string.cancel))
+                .setMinSelectionLimit(0)
+                .setMaxSelectionLimit(multiSelectModels.size())
+                .multiSelectList(multiSelectModels) // the multi select model list with ids and name
+                .onSubmit(new MultiSelectDialog.SubmitCallbackListener() {
+                    @Override
+                    public void onSelected(ArrayList<Integer> selectedIds, ArrayList<String> selectedNames, String dataString) {
+                        //will return list of selected IDS
+                        assignToGloablList = new ArrayList<>();
+                        if (selectedIds.size() > 0) {
+                            for (int i = 0; i < selectedIds.size(); i++) {
+                                assignToGloablList.add(selectedNames.get(i));
+                                textView_AssignTo.setText(dataString);
+                            }
+                        } else {
+                            textView_AssignTo.setText("");
+                            assignToGloablList = new ArrayList<>();
+                        }
+                    }
+
+                    @Override
+                    public void onCancel() {
+                        textView_AssignTo.setText("");
+                        assignToGloablList = new ArrayList<>();
+                    }
+                });
+
+
+    }
+
+    private List<Issue> setDataInAssignToList(List<Issue> assignToList) {
+        Collections.sort(assignToList, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                Issue p1 = (Issue) o1;
+                Issue p2 = (Issue) o2;
+                return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+            }
+        });
+        return assignToList;
+
+    }
+
+    private void generateReportBtnClicked() {
+        TimeZone tz = TimeZone.getDefault();
+        Calendar c = Calendar.getInstance(tz);
+        //  SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd'T'HHmmss", Locale.ENGLISH);
+        SimpleDateFormat sdf1 = new SimpleDateFormat("dd_MM_yyyy_hh_mm_ss", Locale.ENGLISH);
+        List<Issue> filteredIssueInfoList;
+        List<Issue> filteredIssueInfoListLocal = new ArrayList<>();
+        Log.d(TAG, "generateReportParameters :- " + generateReportParameters.toString());
+        boolean isValid = true;
+        String assignTo = "";
+        if (generateReportParameters.getReportType().equalsIgnoreCase(getString(R.string.excel))) {
+            fileName = projectCode + sdf1.format(c.getTime()) + ".xlsx";
+            if (generateReportParameters.getImageType().equalsIgnoreCase(getString(R.string.without_image))) {
+                if (assignToGloablList.size() > 0) {
+                    for (int j = 0; j < assignToGloablList.size(); j++) {
+                        generateReportParameters.setAssignTo(assignToGloablList.get(j));
+                        filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                        Log.d(TAG, "filtered list without image excel = " + filteredIssueInfoList.size());
+
+                        if (filteredIssueInfoList.size() == 0) {
+                            isValid = false;
+                            assignTo += assignToGloablList.get(j) + ",";
+                        } else {
+                            for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                                Issue obj = filteredIssueInfoList.get(i);
+                                Log.d(TAG, " " + obj.getIssueTitle());
+                                filteredIssueInfoListLocal.add(obj);
+                            }
+                        }
+                    }
+
+                    // sort list according alphabetically
+                    Collections.sort(filteredIssueInfoListLocal, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+
+                    if (isValid) {
+                        if (!filteredIssueInfoListLocal.isEmpty()) {
+                            showProgressDialog();
+                            createExcelWithoutImage(filteredIssueInfoListLocal);
+                        }
+                    } else {
+                        Util.showToastMessage(GenerateReport.this, getString(R.string.there_is_no) + " " + getString(R.string._issue_assign_to) + "  " + assignTo + " " + getString(R.string.recorded_for_this_project));
+                    }
+
+                } else {
+                    filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                    Log.d(TAG, "filtered list without image excel = " + filteredIssueInfoList.size());
+
+                    for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                        Issue obj = filteredIssueInfoList.get(i);
+                        Log.d(TAG, " " + obj.getIssueTitle());
+                    }
+                    // sort list according alphabetically
+                    Collections.sort(filteredIssueInfoList, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+                    if (!filteredIssueInfoList.isEmpty()) {
+                        showProgressDialog();
+                        createExcelWithoutImage(filteredIssueInfoList);
+                    } else {
+                        Toast.makeText(GenerateReport.this, getString(R.string.there_is_no) + " " + settingGenCus.getLabelIssueLabel() + getString(R.string.recorded_for_this_project), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            } else {
+                if (assignToGloablList.size() > 0) {
+                    for (int j = 0; j < assignToGloablList.size(); j++) {
+                        generateReportParameters.setAssignTo(assignToGloablList.get(j));
+
+                        filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                        Log.d(TAG, "filtered list with image excel = " + filteredIssueInfoList.size());
+
+                        if (filteredIssueInfoList.size() == 0) {
+                            isValid = false;
+                            assignTo += assignToGloablList.get(j) + ",";
+                        } else {
+                            for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                                Issue obj = filteredIssueInfoList.get(i);
+                                Log.d(TAG, " " + obj.getIssueTitle());
+                                filteredIssueInfoListLocal.add(obj);
+                            }
+                        }
+                    }
+
+                    // sort list according alphabetically
+                    Collections.sort(filteredIssueInfoListLocal, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+
+                    if (isValid) {
+                        if (!filteredIssueInfoListLocal.isEmpty()) {
+                            showProgressDialog();
+                            createExcelWithImage(filteredIssueInfoListLocal);
+                        }
+                    } else {
+                        Util.showToastMessage(GenerateReport.this, getString(R.string.there_is_no) + " " + getString(R.string._issue_assign_to) + "  " + assignTo + " " + getString(R.string.recorded_for_this_project));
+                    }
+                } else {
+                    filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                    Log.d(TAG, "filtered list with image excel = " + filteredIssueInfoList.size());
+
+                    for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                        Issue obj = filteredIssueInfoList.get(i);
+                        Log.d(TAG, " " + obj.getIssueTitle());
+                    }
+
+                    // sort list according alphabetically
+                    Collections.sort(filteredIssueInfoList, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+                    if (!filteredIssueInfoList.isEmpty()) {
+                        showProgressDialog();
+                        createExcelWithImage(filteredIssueInfoList);
+                    } else {
+                        Toast.makeText(GenerateReport.this, getString(R.string.there_is_no) + " " + settingGenCus.getLabelIssueLabel() + getString(R.string.recorded_for_this_project), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
+        } else {
+            fileName = sdf1.format(c.getTime()) + "_report.pdf";
+            if (generateReportParameters.getImageType().equalsIgnoreCase(getString(R.string.without_image))) {
+                if (assignToGloablList.size() > 0) {
+                    for (int j = 0; j < assignToGloablList.size(); j++) {
+                        generateReportParameters.setAssignTo(assignToGloablList.get(j));
+
+                        filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                       Log.d(TAG, "filtered list with image pdf = " + filteredIssueInfoList.size());
+
+                        if (filteredIssueInfoList.size() == 0) {
+                            isValid = false;
+                            assignTo += assignToGloablList.get(j) + ",";
+                        } else {
+                            for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                                Issue obj = filteredIssueInfoList.get(i);
+                                Log.d(TAG, " " + obj.getIssueTitle());
+                                filteredIssueInfoListLocal.add(obj);
+                            }
+                        }
+                    }
+                    //sort list alphabetically
+                    Collections.sort(filteredIssueInfoListLocal, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+
+
+                    if (isValid) {
+                        if (!filteredIssueInfoListLocal.isEmpty()) {
+                            showProgressDialog();
+                            createPdfWithoutIamge(filteredIssueInfoListLocal);
+                        }
+                    } else {
+                        Util.showToastMessage(GenerateReport.this, getString(R.string.there_is_no) + " " + getString(R.string._issue_assign_to) + "  " + assignTo + " " + getString(R.string.recorded_for_this_project));
+                    }
+                } else {
+                    filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                    Log.d(TAG, "filtered list with image pdf = " + filteredIssueInfoList.size());
+
+                    for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                        Issue obj = filteredIssueInfoList.get(i);
+                        Log.d(TAG, " " + obj.getIssueTitle());
+                    }
+                    Collections.sort(filteredIssueInfoList, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+                    if (!filteredIssueInfoList.isEmpty()) {
+                        showProgressDialog();
+                        createPdfWithoutIamge(filteredIssueInfoList);
+                    } else {
+                        Toast.makeText(GenerateReport.this, getString(R.string.there_is_no) + " " + settingGenCus.getLabelIssueLabel() + getString(R.string.recorded_for_this_project), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            } else {
+
+                if (assignToGloablList.size() > 0) {
+                    for (int j = 0; j < assignToGloablList.size(); j++) {
+                        generateReportParameters.setAssignTo(assignToGloablList.get(j));
+
+                        filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                        Log.d(TAG, "filtered list with image pdf = " + filteredIssueInfoList.size());
+
+                        if (filteredIssueInfoList.size() == 0) {
+                            isValid = false;
+                            assignTo += assignToGloablList.get(j) + ",";
+                        } else {
+                            for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                                Issue obj = filteredIssueInfoList.get(i);
+                                Log.d(TAG, " " + obj.getIssueTitle());
+                                filteredIssueInfoListLocal.add(obj);
+                            }
+                        }
+                    }
+
+                    //sort list alphabetically
+                    Collections.sort(filteredIssueInfoListLocal, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+
+
+                    if (isValid) {
+                        if (!filteredIssueInfoListLocal.isEmpty()) {
+                            showProgressDialog();
+                            createPdfWithImage(filteredIssueInfoListLocal);
+                        }
+                    } else {
+                        Util.showToastMessage(GenerateReport.this, getString(R.string.there_is_no) + " " + getString(R.string._issue_assign_to) + "  " + assignTo + " " + getString(R.string.recorded_for_this_project));
+                    }
+                } else {
+                    filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
+                    Log.d(TAG, "filtered list with image pdf = " + filteredIssueInfoList.size());
+
+                    for (int i = 0; i < filteredIssueInfoList.size(); i++) {
+                        Issue obj = filteredIssueInfoList.get(i);
+                        Log.d(TAG, " " + obj.getIssueTitle());
+                    }
+
+                    //sort list alphabetically
+                    Collections.sort(filteredIssueInfoList, new Comparator() {
+                        @Override
+                        public int compare(Object o1, Object o2) {
+                            Issue p1 = (Issue) o1;
+                            Issue p2 = (Issue) o2;
+                            return p1.getIssueAssignTo().compareToIgnoreCase(p2.getIssueAssignTo());
+                        }
+                    });
+                    if (!filteredIssueInfoList.isEmpty()) {
+                        showProgressDialog();
+                        createPdfWithImage(filteredIssueInfoList);
+                    } else {
+                        Toast.makeText(GenerateReport.this, getString(R.string.there_is_no) + " " + settingGenCus.getLabelIssueLabel() + getString(R.string.recorded_for_this_project), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
+        }
     }
 }
 

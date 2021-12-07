@@ -101,7 +101,7 @@ public class SettingManageTagFragment extends BaseFragment implements View.OnCli
                 // custom dialog
                 final Dialog dialog = new Dialog(getActivity());
                 dialog.setContentView(R.layout.manage_tag_dialog);
-                dialog.setTitle("Title...");
+                dialog.setTitle(getString(R.string.title___));
 
                 // set the custom dialog components - text, image and button
                 save = (Button)dialog.findViewById(R.id.save);

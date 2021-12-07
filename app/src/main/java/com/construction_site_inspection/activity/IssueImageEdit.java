@@ -1100,7 +1100,7 @@ public class IssueImageEdit extends AppCompatActivity {
 
                 if (TextUtils.isEmpty(editTextEnterText.getText().toString())) {
 
-                    Toast.makeText(IssueImageEdit.this, "Please enter fer words", Toast.LENGTH_LONG).show();
+                    Toast.makeText(IssueImageEdit.this, ""+getString(R.string.please_enter_few_words), Toast.LENGTH_LONG).show();
                     return;
                 }
                 customView.setCurrentToolId(3);
@@ -1160,7 +1160,7 @@ public class IssueImageEdit extends AppCompatActivity {
     private Uri getOutputPhotoFile() {
         String timeStamp = new SimpleDateFormat("yyyMMdd_HHmmss", Locale.US).format(new Date());
         File directory = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getString(R.string.app_name));
+                Environment.DIRECTORY_PICTURES), "Site Inspection");
         if (!directory.exists()) {
             if (!directory.mkdirs()) {
                 Log.e("getOutputPhotoFile", "Failed to create storage directory.");

@@ -736,7 +736,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
         Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
-        startActivityForResult(Intent.createChooser(intent, "Select File"), SELECT_FILE);
+        startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
@@ -752,7 +752,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
     private Uri getOutputPhotoFile() {
         String timeStamp = new SimpleDateFormat("yyyMMdd_HHmmss", Locale.US).format(new Date());
         File directory = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getString(R.string.app_name));
+                Environment.DIRECTORY_PICTURES), "Site Inspection");
         if (!directory.exists()) {
             if (!directory.mkdirs()) {
                 Log.e("getOutputPhotoFile", "Failed to create storage directory.");

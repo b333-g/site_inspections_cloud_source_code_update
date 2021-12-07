@@ -14,7 +14,7 @@
         android:padding="@dimen/pending_5dp"
 
         android:textSize="@dimen/text_large"
-        android:text="Edit Tag"/>
+        android:text="@string/edit_tag"/>
 
 
     <EditText
@@ -38,7 +38,7 @@
         android:textColor="@color/color_white"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Save"/>
+        android:text="@string/save"/>
 
     <View
         android:layout_width="10dp"
@@ -52,6 +52,6 @@
         android:layout_height="wrap_content"
         android:background="@color/colorAccent"
         android:textColor="@color/color_white"
-        android:text="Cancel"/>
+        android:text="@string/cancel"/>
 </LinearLayout>
 </LinearLayout>

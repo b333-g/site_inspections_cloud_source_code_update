@@ -1,6 +1,7 @@
 package com.construction_site_inspection.adapter;
 
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -87,7 +88,7 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     // Replace the contents of a view (invoked by the layout manager)
     @Override
-    public void onBindViewHolder(RecyclerView.ViewHolder holder, final int position) {
+    public void onBindViewHolder(RecyclerView.ViewHolder holder,  final int position) {
         Log.e("pos", "" + position);
         final Issue issueInfo = issueList.get( position);
         switch (getItemViewType(position)) {
@@ -104,7 +105,7 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 String projectCreationDateFormet = Util.getDateWithFormat(obj.getLabelDateFormat(), projectInfo.getDate());
                 headerViewHolder.textViewLabelTotalIssue.setEllipsize(TextUtils.TruncateAt.END);
                 headerViewHolder.textViewLabelTotalIssue.setSingleLine(true);
-                headerViewHolder.textViewLabelTotalIssue.setText("Total " + obj.getLabelIssueLabelPlural());
+                headerViewHolder.textViewLabelTotalIssue.setText(context.getString(R.string.total)+" " + obj.getLabelIssueLabelPlural());
 
                 headerViewHolder.textViewProjectDateVal.setText(projectCreationDateFormet);
                 headerViewHolder.textViewProjectNameVal.setText(projectInfo.getProjectName());
@@ -148,19 +149,19 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
                     viewHolder.strip.setImageResource(R.drawable.perpal);
                 } else {
-                    if (issueList.get( position).getIssueStatus().equals(context.getString(R.string.open))) {
+                    if (issueList.get( position).getIssueStatus().equals("Open")) {
                         viewHolder.strip.setImageResource(R.drawable.red);
                     }
 
-                  else if (issueInfo.getIssueStatus().equals(context.getString(R.string.close))) {
+                  else if (issueInfo.getIssueStatus().equals("Close")) {
                         viewHolder.strip.setImageResource(R.drawable.green);
                     }
 
-                   else if (issueInfo.getIssueStatus().equals(context.getString(R.string.in_progress))) {
+                   else if (issueInfo.getIssueStatus().equals("In Progress")) {
                         viewHolder.strip.setImageResource(R.drawable.blue);
                     }
 
-                    else if (issueInfo.getIssueStatus().equals(context.getString(R.string.on_hold))) {
+                    else if (issueInfo.getIssueStatus().equals("On Hold")) {
                         viewHolder.strip.setImageResource(R.drawable.yellow);
                     }
                 }
@@ -173,10 +174,16 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 viewHolder.textViewLabelIssueListAssignTo.setEllipsize(TextUtils.TruncateAt.END);
                 viewHolder.textViewLabelIssueListAssignTo.setSingleLine(true);
 
-                //change label
+              /*  //change label
                 viewHolder.textViewLabelIssueListCreateDate.setText(obj.getLabelRasidDate());
                 viewHolder.textViewLabelIssueListDueDate.setText(obj.getLabelDueDate());
-                viewHolder.textViewLabelIssueListAssignTo.setText(obj.getLabelAssignTo());
+                viewHolder.textViewLabelIssueListAssignTo.setText(obj.getLabelAssignTo());*/
+
+                //change label
+                viewHolder.textViewLabelIssueListCreateDate.setText(context.getString(R.string.raised_date));
+                viewHolder.textViewLabelIssueListDueDate.setText(context.getString(R.string.due_date));
+                viewHolder.textViewLabelIssueListAssignTo.setText(context.getString(R.string.Assign_to_general));
+
 
                 //change date format
                 //String issueCreateDate= Util.getDateWithFormat(obj.getLabelDateFormat(),issueInfoList.get(position).getIssueDateRaised());
@@ -190,6 +197,10 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 viewHolder.textViewIssueAssignToVal.setText(issueList.get( position).getIssueAssignTo());
                 viewHolder.textViewIssueStatusVal.setText(issueList.get( position).getIssueStatus());
 
+
+                if(issueList.get(position).getIssueReference() != null && !issueList.get(position).getIssueReference().equals("null")){
+                    viewHolder.textViewIssueReferenceNumberVal.setText(issueList.get(position).getIssueReference());
+                }
 
 //                String path = issueInfo.getIssueImagePathOne() + "/" + issueInfo.getIssueImageOneName();
 //                if (issueInfo.getIssueImageOneName().equalsIgnoreCase("issueImageOne")) {
@@ -384,6 +395,10 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         @BindView(R.id.ll_DragDrop)
         LinearLayout llDragDrop;
+
+        @BindView(R.id.textView_IssueReferenceNumberVal)
+        TextView textViewIssueReferenceNumberVal;
+
 
         public ViewHolder(View itemView) {
             super(itemView);

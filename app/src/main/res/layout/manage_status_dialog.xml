@@ -40,7 +40,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/roboto_regular"
-                android:hint="Write Status Name Here"
+                android:hint="@string/write_status_name_here"
                 android:singleLine="true"
                 android:inputType="textCapSentences"
                 android:textColorHint="@color/colorAccent"

@@ -619,7 +619,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
-        startActivityForResult(Intent.createChooser(intent, "Select File"), SELECT_FILE);
+        startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
@@ -637,7 +637,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     private Uri getOutputPhotoFile() {
         String timeStamp = new SimpleDateFormat("yyyMMdd_HHmmss", Locale.US).format(new Date());
         File directory = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getString(R.string.app_name));
+                Environment.DIRECTORY_PICTURES), "Site Inspection");
        tempUri=directory.getPath();
         if (!directory.exists()) {
             if (!directory.mkdirs()) {
@@ -1051,7 +1051,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         GalIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
 
-      getActivity().startActivityForResult(Intent.createChooser(GalIntent, "Select Image From Gallery"), 2);
+      getActivity().startActivityForResult(Intent.createChooser(GalIntent, getString(R.string.select_image_from_gallery)), 2);
 
     }
 

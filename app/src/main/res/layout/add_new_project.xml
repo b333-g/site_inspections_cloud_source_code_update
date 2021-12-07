@@ -43,7 +43,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toRightOf="@+id/ll_BackAddNewProject"
-            android:text="Add new project"
+            android:text="@string/addNewPro"
             android:textColor="@color/white"
             android:textSize="@dimen/text_large"
             android:textStyle="normal" />

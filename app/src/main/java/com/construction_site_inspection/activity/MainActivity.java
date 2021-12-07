@@ -1,6 +1,7 @@
 package com.construction_site_inspection.activity;
 
 import android.content.DialogInterface;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Environment;
 import android.support.design.widget.TabLayout;
@@ -17,6 +18,8 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.construction_site_inspection.R;
+import com.construction_site_inspection.app.Constant;
+import com.construction_site_inspection.custom.ChooseLanguageDialog;
 import com.construction_site_inspection.custom.SoftInputListnerLinearLayout;
 import com.construction_site_inspection.db.LocalDatabase;
 import com.construction_site_inspection.fragment.FragmentIssue;
@@ -27,11 +30,13 @@ import com.construction_site_inspection.model.GeneralCustomization;
 import com.construction_site_inspection.model.ManageStatus;
 import com.construction_site_inspection.model.ManageTag;
 import com.construction_site_inspection.ui.BaseActivity;
+import com.construction_site_inspection.util.UserPreferences;
 import com.construction_site_inspection.util.Util;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import butterknife.ButterKnife;
 
@@ -45,9 +50,16 @@ public class MainActivity extends BaseActivity {
     public TextView tabTwo;
     List<ManageTag> manageTagList;
     List<ManageStatus> manageStatusList;
+
+    private boolean is_language_choose;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        is_language_choose = UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE,false);
+        if(is_language_choose){
+            Util.setAppLocale(UserPreferences.getKeyLanguageCode(),this);
+        }
         setContentView(R.layout.main_activity);
         Util.hideKeyBoard(MainActivity.this);
         ButterKnife.bind(this);
@@ -111,6 +123,9 @@ public class MainActivity extends BaseActivity {
 
 
         }
+        if(!is_language_choose){
+            getAllLanguages();
+        }
 
     }
 
@@ -148,7 +163,12 @@ public class MainActivity extends BaseActivity {
         tabTwo = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab_title, null);
         tabTwo.setEllipsize(TextUtils.TruncateAt.END);
         tabTwo.setMaxLines(1);
-        tabTwo.setText(obj.getLabelIssueLabelPlural());
+//        tabTwo.setText(obj.getLabelIssueLabelPlural());
+        if(UserPreferences.getBooleanValue(Constant.IS_UPDATED,false)){
+            tabTwo.setText(obj.getLabelIssueLabelPlural());
+        }else{
+            tabTwo.setText(getString(R.string.snags));
+        }
         tabTwo.setCompoundDrawablesWithIntrinsicBounds(0,  R.mipmap.issue, 0, 0);
         tabLayout.getTabAt(1).setCustomView(tabTwo);
 
@@ -205,11 +225,11 @@ public class MainActivity extends BaseActivity {
         } catch (Exception e) {
             e.printStackTrace();
             AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
-            alertDialogBuilder.setTitle("Exit Application?");
+            alertDialogBuilder.setTitle(getString(R.string.exit_application));
             alertDialogBuilder
-                    .setMessage("Click yes to exit!")
+                    .setMessage(getString(R.string.click_yes_to_exit))
                     .setCancelable(false)
-                    .setPositiveButton("Yes",
+                    .setPositiveButton(getString(R.string.yes),
                             new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface dialog, int id) {
                                     moveTaskToBack(true);
@@ -220,7 +240,7 @@ public class MainActivity extends BaseActivity {
                                 }
                             })
 
-                    .setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    .setNegativeButton(getString(R.string.no), new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface dialog, int id) {
                             dialog.cancel();
                         }
@@ -343,5 +363,42 @@ public class MainActivity extends BaseActivity {
         public void hideProgress();
     }
 
+    //language choose dialog
+    private void getAllLanguages() {
+        ArrayList<String> languageList = new ArrayList<>();
+        languageList.add(getString(R.string.english));
+        languageList.add(getString(R.string.german));
+        languageList.add(getString(R.string.spanish));
+        languageList.add(getString(R.string.french));
+        languageList.add(getString(R.string.italian));
 
+        ChooseLanguageDialog chooseLanguageDialog = new ChooseLanguageDialog(MainActivity.this, languageList, new ChooseLanguageDialog.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(int position, boolean isFinal) {
+                switch (position) {
+                    case 0:
+                        UserPreferences.setKeyLanguageCode("en");
+                        break;
+                    case 1:
+                        UserPreferences.setKeyLanguageCode("de");
+                        break;
+                    case 2:
+                        UserPreferences.setKeyLanguageCode("es");
+                        break;
+                    case 3:
+                        UserPreferences.setKeyLanguageCode("fr");
+                        break;
+                    case 4:
+                        UserPreferences.setKeyLanguageCode("it");
+                        break;
+                }
+                UserPreferences.setBooleanValue(Constant.IS_LANGUAGE_CHOOSE, true);
+                if(isFinal){
+                    recreate();
+                }
+            }
+
+        });
+        chooseLanguageDialog.show();
+    }
 }

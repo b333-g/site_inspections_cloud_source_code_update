@@ -99,7 +99,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Undo"
+                android:text="@string/undo"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@android:color/white"
@@ -128,7 +128,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Redo"
+                android:text="@string/redo"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@android:color/white"
@@ -196,7 +196,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Color"
+                android:text="@string/color"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@android:color/white"
@@ -222,7 +222,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Size"
+                android:text="@string/size"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:layout_gravity="bottom|center_horizontal"
@@ -259,13 +259,18 @@
             android:background="@color/white"
             android:fitsSystemWindows="true">
 
-        <com.construction_site_inspection.custom_view.CustomView
-            android:id="@+id/custom_layout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_margin="@dimen/margin_medium"
-            android:background="@color/colorBlack80"
-            android:fitsSystemWindows="true"/>
+            <com.construction_site_inspection.custom_view.CustomView
+                android:id="@+id/custom_layout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/margin_medium"
+                android:layout_marginLeft="@dimen/margin_medium"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:layout_marginEnd="@dimen/margin_medium"
+                android:layout_marginRight="@dimen/margin_medium"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:background="@color/colorBlack80"
+                android:fitsSystemWindows="true" />
         </RelativeLayout>
 
 
@@ -362,7 +367,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Text"
+                android:text="@string/text"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@android:color/white"
@@ -390,7 +395,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Arrow"
+                android:text="@string/arrow"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@android:color/white"
@@ -420,7 +425,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Line"
+                android:text="@string/line"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@android:color/white"
@@ -449,7 +454,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pen"
+                android:text="@string/pen"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@android:color/white"
@@ -477,7 +482,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Circle"
+                android:text="@string/circle"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@android:color/white"
@@ -535,7 +540,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Crop"
+                android:text="@string/crop"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@android:color/white"

@@ -63,7 +63,7 @@
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
                         android:layout_toRightOf="@+id/ll_BackProjectDetail"
-                        android:text="Project detail"
+                        android:text="@string/project_detail"
                         android:textColor="@color/white"
                         android:textSize="@dimen/text_large"
                         android:textStyle="normal" />

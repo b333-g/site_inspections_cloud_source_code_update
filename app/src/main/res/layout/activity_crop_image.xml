@@ -30,7 +30,7 @@
         android:layout_height="wrap_content"
         android:background="@color/colorAccent"
         android:textColor="@color/color_white"
-        android:text="Save"/>
+        android:text="@string/save"/>
 
     <android.support.v4.widget.Space
         android:layout_width="25dp"
@@ -42,7 +42,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="right"
         android:background="@color/colorAccent"
-        android:text="Cancel"
+        android:text="@string/cancel"
         android:textColor="@color/color_white" />
 
 </LinearLayout>
