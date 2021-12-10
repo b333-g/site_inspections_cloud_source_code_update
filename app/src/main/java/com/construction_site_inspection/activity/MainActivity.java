@@ -35,6 +35,7 @@ import com.construction_site_inspection.util.Util;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -366,30 +367,46 @@ public class MainActivity extends BaseActivity {
     //language choose dialog
     private void getAllLanguages() {
         ArrayList<String> languageList = new ArrayList<>();
+        languageList.add(getString(R.string.dutch));
         languageList.add(getString(R.string.english));
-        languageList.add(getString(R.string.german));
-        languageList.add(getString(R.string.spanish));
         languageList.add(getString(R.string.french));
+        languageList.add(getString(R.string.german));
         languageList.add(getString(R.string.italian));
+        languageList.add(getString(R.string.polish));
+        languageList.add(getString(R.string.portuguese));
+        languageList.add(getString(R.string.spanish));
+        languageList.add(getString(R.string.swedish));
 
         ChooseLanguageDialog chooseLanguageDialog = new ChooseLanguageDialog(MainActivity.this, languageList, new ChooseLanguageDialog.OnItemSelectedListener() {
             @Override
             public void onItemSelected(int position, boolean isFinal) {
                 switch (position) {
                     case 0:
-                        UserPreferences.setKeyLanguageCode("en");
+                        UserPreferences.setKeyLanguageCode("nl");   // Dutch
                         break;
                     case 1:
-                        UserPreferences.setKeyLanguageCode("de");
+                        UserPreferences.setKeyLanguageCode("en");   // English
                         break;
                     case 2:
-                        UserPreferences.setKeyLanguageCode("es");
+                        UserPreferences.setKeyLanguageCode("fr");   // French
                         break;
                     case 3:
-                        UserPreferences.setKeyLanguageCode("fr");
+                        UserPreferences.setKeyLanguageCode("de");   // German
                         break;
                     case 4:
-                        UserPreferences.setKeyLanguageCode("it");
+                        UserPreferences.setKeyLanguageCode("it");   // Italian
+                        break;
+                    case 5:
+                        UserPreferences.setKeyLanguageCode("pl");   // Polish
+                        break;
+                    case 6:
+                        UserPreferences.setKeyLanguageCode("pt");   // Portuguese
+                        break;
+                    case 7:
+                        UserPreferences.setKeyLanguageCode("es");   // Spanish
+                        break;
+                    case 8:
+                        UserPreferences.setKeyLanguageCode("sv");   // Swedish
                         break;
                 }
                 UserPreferences.setBooleanValue(Constant.IS_LANGUAGE_CHOOSE, true);

@@ -31,6 +31,7 @@ public interface Constant {
     int charCountProjectCode=12;
     int charCountProjectName=100;
     int charCountPreparedFor=80;
+    int charCountRefrenceNumber=20;
 
     String LOCATION = "LOCATION";
     String STATE = "STATE";

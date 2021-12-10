@@ -161,7 +161,7 @@ public class AddNewIssueFragment extends BaseFragment {
     public static AutoCompleteTextView autocompleteTextViewAssignTo;
     public static ImageView imageViewIssueImageOne;
     public static ImageView imageViewIssueImageTwo;
-    public static ImageView  imageViewIssueImageThree;
+    public static ImageView imageViewIssueImageThree;
     public static ImageView imageViewIssueImageFour;
     public static ImageView imageViewIssueImageFive;
 
@@ -264,6 +264,7 @@ public class AddNewIssueFragment extends BaseFragment {
     static GeneralCustomization settingGenCus;
     View view;
     TextView textViewIssueTitleCount, textViewIssueDesCount;
+    TextView textViewCountIssueReferenceNo;
 
     @Nullable
     @Override
@@ -284,20 +285,20 @@ public class AddNewIssueFragment extends BaseFragment {
 
         imageViewIssueImageOne = view.findViewById(R.id.imageView_IssueImageOne);
         imageViewIssueImageTwo = view.findViewById(R.id.imageView_IssueImageTwo);
-        imageViewIssueImageThree =  view.findViewById(R.id.imageView_IssueImageThree);
-        imageViewIssueImageFour =  view.findViewById(R.id.imageView_IssueImageFour);
-        imageViewIssueImageFive =  view.findViewById(R.id.imageView_IssueImageFive);
+        imageViewIssueImageThree = view.findViewById(R.id.imageView_IssueImageThree);
+        imageViewIssueImageFour = view.findViewById(R.id.imageView_IssueImageFour);
+        imageViewIssueImageFive = view.findViewById(R.id.imageView_IssueImageFive);
 
         // Setting change label
-        textViewLableAddnewIssueCreateDate =  view.findViewById(R.id.textViewLableAddnewIssueCreateDate);
+        textViewLableAddnewIssueCreateDate = view.findViewById(R.id.textViewLableAddnewIssueCreateDate);
         textViewLableAddnewIssueDueDate = view.findViewById(R.id.textViewLableAddnewIssueDueDate);
-        textViewLableAddnewIssueStatus =  view.findViewById(R.id.textViewLabelAddNewIssueStatus);
-        textViewLableAddnewIssueStatus =  view.findViewById(R.id.textViewLabelAddNewIssueStatus);
+        textViewLableAddnewIssueStatus = view.findViewById(R.id.textViewLabelAddNewIssueStatus);
+        textViewLableAddnewIssueStatus = view.findViewById(R.id.textViewLabelAddNewIssueStatus);
         inputTypeIssueTitleHint = view.findViewById(R.id.inputType_IssueTitle);
-        inputTypeIssueAssignHint =  view.findViewById(R.id.inputType_IssueAssignTo);
-        editTextIssueTitleDefault =  view.findViewById(R.id.editText_IssueTitle);
-        editTextIssueDesDefault =  view.findViewById(R.id.editText_IssueDescription);
-        autocompleteTextViewAssignTo =  view.findViewById(R.id.autocompleteTextViewAssignTo);
+        inputTypeIssueAssignHint = view.findViewById(R.id.inputType_IssueAssignTo);
+        editTextIssueTitleDefault = view.findViewById(R.id.editText_IssueTitle);
+        editTextIssueDesDefault = view.findViewById(R.id.editText_IssueDescription);
+        autocompleteTextViewAssignTo = view.findViewById(R.id.autocompleteTextViewAssignTo);
 
         /*textViewLableAddnewIssueCreateDate.setEllipsize(TextUtils.TruncateAt.END);
         textViewLableAddnewIssueCreateDate.setSingleLine(true);
@@ -354,9 +355,11 @@ public class AddNewIssueFragment extends BaseFragment {
         textViewIssueDateFix.setText(issueFixDate);
         textViewIssueTitleCount = (TextView) view.findViewById(R.id.textView_CountIssueTitle);
         textViewIssueDesCount = (TextView) view.findViewById(R.id.textView_CountIssueDes);
+        textViewCountIssueReferenceNo = (TextView) view.findViewById(R.id.textView_CountIssueReferenceNo);
 
         descriptionChCount(editTextIssueDesDefault);
         issueTitleChCount(editTextIssueTitleDefault);
+        issueReferenceNoChCount(editTextIssueReference);
         editTextIssueTitleDefault.addTextChangedListener(new MyTextWatcher(editTextIssueTitleDefault));
         // editTextIssueAssignTo.addTextChangedListener(new MyTextWatcher(editTextIssueAssignTo));
         editTextIssueDesDefault.addTextChangedListener(new MyTextWatcher(editTextIssueDesDefault));
@@ -697,16 +700,16 @@ public class AddNewIssueFragment extends BaseFragment {
             textViewLableAddnewIssueDueDate.setText(R.string.due_date);
 
 //            inputTypeIssueTitleHint.setHint(settingGenCus.getLabelIssueLabel() + " title");
-            inputTypeIssueTitleHint.setHint(getString(R.string.snag) + " "+getString(R.string.title));
+            inputTypeIssueTitleHint.setHint(getString(R.string.snag) + " " + getString(R.string.title));
 //            inputTypeIssueAssignHint.setHint(settingGenCus.getLabelAssignTo());
             inputTypeIssueAssignHint.setHint(getString(R.string.Assign_to_general));
 //            textViewLableAddnewIssueStatus.setText(settingGenCus.getLabelIssueLabel() + " Status");
-            textViewLableAddnewIssueStatus.setText(getString(R.string.snag) + " "+getString(R.string.status));
+            textViewLableAddnewIssueStatus.setText(getString(R.string.snag) + " " + getString(R.string.status));
 
             editTextIssueTitleDefault.setText(settingGenCus.getDefaultIssueTitle());
             editTextIssueDesDefault.setText(settingGenCus.getDefaultDescription());
 //            textViewAddnewIssueTitle.setText("Add new " + settingGenCus.getLabelIssueLabel());
-            textViewAddnewIssueTitle.setText(getString(R.string.add_new)+" " + getString(R.string.snag));
+            textViewAddnewIssueTitle.setText(getString(R.string.add_new) + " " + getString(R.string.snag));
 
             autocompleteTextViewAssignTo.setText(settingGenCus.getDefaultAssignTo());
 
@@ -791,7 +794,7 @@ public class AddNewIssueFragment extends BaseFragment {
         String issueDateFixDMYFormat = Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(), issueDateFix);
         String issueDis = editTextIssueDescription.getText().toString().trim();
         String issueReferenceNumber = editTextIssueReference.getText().toString().trim();
-        new InsertIssueInfoTask().execute("add_issue", issueTitle, issueAssignTo, issueStatus, issueCategory, issueDateRaisedDMYFormat, issueDateFixDMYFormat, issueDis,issueReferenceNumber);
+        new InsertIssueInfoTask().execute("add_issue", issueTitle, issueAssignTo, issueStatus, issueCategory, issueDateRaisedDMYFormat, issueDateFixDMYFormat, issueDis, issueReferenceNumber);
 
 
     }
@@ -1754,4 +1757,40 @@ public class AddNewIssueFragment extends BaseFragment {
             return rootView;
         }
     }
+
+    //add by megha
+    private void issueReferenceNoChCount(final EditText editTextIssueTitle) {
+        editTextIssueReference.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCountRefrenceNumber)});
+        editTextIssueReference.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                int length = editTextIssueReference.length();
+                String charCount = String.valueOf(length);
+                Log.e("count", "" + charCount);
+                textViewCountIssueReferenceNo.setText(charCount);
+                if (s.length() > 0) {
+                    // position the text type in the left top corner
+                    editTextIssueTitle.setGravity(Gravity.LEFT | Gravity.TOP);
+                } else {
+                    // no text entered. Center the hint text.
+                    editTextIssueTitle.setGravity(Gravity.LEFT);
+                }
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCountRefrenceNumber) {
+                    textViewCountIssueReferenceNo.setTextColor(Color.parseColor("#FF0000"));
+                } else {
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+        });
+    }
+
 }

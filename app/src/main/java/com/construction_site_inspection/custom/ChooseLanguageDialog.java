@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -59,7 +60,7 @@ public class ChooseLanguageDialog extends Dialog {
         btnOk.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                mListener.onItemSelected(selectedIndex,true);
+                mListener.onItemSelected(selectedIndex, true);
                 isFinal = true;
                 dismiss();
             }
@@ -80,24 +81,36 @@ public class ChooseLanguageDialog extends Dialog {
 
             if (UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE, false)) {
                 String countrycode = UserPreferences.getKeyLanguageCode();
-                if (countrycode.equalsIgnoreCase("en")) {
+                if (countrycode.equalsIgnoreCase("nl")) {           // Dutch
                     selectedLanguage = 0;
                     selectedIndex = 0;
-                } else if (countrycode.equalsIgnoreCase("de")) {
+                } else if (countrycode.equalsIgnoreCase("en")) {    // English
                     selectedLanguage = 1;
                     selectedIndex = 1;
-                } else if (countrycode.equalsIgnoreCase("es")) {
+                } else if (countrycode.equalsIgnoreCase("fr")) {    // French
                     selectedLanguage = 2;
                     selectedIndex = 2;
-                } else if (countrycode.equalsIgnoreCase("fr")) {
+                } else if (countrycode.equalsIgnoreCase("de")) {    // German
                     selectedLanguage = 3;
                     selectedIndex = 3;
-                } else if (countrycode.equalsIgnoreCase("it")) {
+                } else if (countrycode.equalsIgnoreCase("it")) {    // Italian
                     selectedLanguage = 4;
                     selectedIndex = 4;
+                } else if (countrycode.equalsIgnoreCase("pl")) {    // Polish
+                    selectedLanguage = 5;
+                    selectedIndex = 5;
+                } else if (countrycode.equalsIgnoreCase("pt")) {    // Portuguese
+                    selectedLanguage = 6;
+                    selectedIndex = 6;
+                } else if (countrycode.equalsIgnoreCase("es")) {    // Spanish
+                    selectedLanguage = 7;
+                    selectedIndex = 7;
+                } else if (countrycode.equalsIgnoreCase("sv")) {    // Swedish
+                    selectedLanguage = 8;
+                    selectedIndex = 8;
                 } else {
-                    selectedLanguage = 0;
-                    selectedIndex = 0;
+                    selectedLanguage = 1;
+                    selectedIndex = 1;
                 }
 
                 holder.tvSearchableValue.setChecked(position == selectedLanguage);
@@ -105,14 +118,14 @@ public class ChooseLanguageDialog extends Dialog {
 
 
             } else {
-                holder.tvSearchableValue.setChecked(position == 0);
+                holder.tvSearchableValue.setChecked(position == 1);
                 holder.tvSearchableValue.setTag(position);
             }
 
             holder.tvSearchableValue.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    mListener.onItemSelected(position,false);
+                    mListener.onItemSelected(position, false);
                     selectedIndex = position;
                     holder.tvSearchableValue.setChecked(true);
                     selectedLanguage = (Integer) view.getTag();

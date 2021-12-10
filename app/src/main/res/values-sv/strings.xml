@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Webbplatsinspektion</string>
+    <string name="start">Starta</string>
+    <string name="skip">HOPA över</string>
+    <string name="start_app">Starta appen ---></string>
+    <string name="addNewPro">Lägg till nytt projekt</string>
+    <string name="slide_1_title">Hej mat!</string>
+    <string name="slide_1_desc">Det enklaste sättet att beställa mat från din favoritrestaurang!</string>
+    <string name="slide_2_title">Filmbiljetter</string>
+    <string name="slide_2_desc">Boka biobiljetter till din familj och dina vänner!</string>
+    <string name="slide_3_title">Bra rabatter</string>
+    <string name="slide_3_desc">Bästa rabatter på varje enskild tjänst vi erbjuder!</string>
+    <string name="slide_4_title">Världsresor</string>
+    <string name="slide_4_desc">Boka biljetter till vilken transport som helst och res världen över!</string>
+    <string name="play_again_desc">För att se välkomstreglaget igen, gå till Inställningar -> appar -> välkomstreglage -> rensa data</string>
+    <string name="play_again">Spela igen</string>
+    <string name="please_wait">Snälla vänta...</string>
+    <string name="project_name">Projektnamn</string>
+    <string name="project_location">Plats</string>
+    <string name="project_des">Beskrivning</string>
+    <string name="project_id">Projekt-ID</string>
+    <string name="save">Spara</string>
+    <string name="errorMsgProjectName">Ange ditt projektnamn</string>
+    <string name="errorMsgProjectLocation">Ange din projektplats</string>
+    <string name="nav_settings">Inställningar</string>
+    <string name="nav_about_us">Om oss</string>
+    <string name="delete_success_msg">Posten har raderats framgångsrikt</string>
+    <string name="successfully_inserted">Informationen har sparats</string>
+    <string name="confirm_delete_msg">Är du säker på att du vill radera </string>
+    <string name="confirm_copy_msg">Är du säker på att du vill kopiera </string>
+    <string name="add_new_project">Tryck på "+"-knappen för att lägga till ett nytt projekt</string>
+    <string name="tap_add_new_issue">Tryck på "+"-knappen för att lägga till ett nytt problem</string>
+    <string name="tap_add_new_report">Tryck på "+"-knappen för att förbereda en ny rapport</string>
+
+    <!-- Toolbar titles when navigation menu item is selected -->
+    <string-array name="nav_item_activity_titles">
+        <item>Hem</item>
+        <item>Foton</item>
+        <item>Filmer</item>
+        <item>Meddelanden</item>
+        <item>Inställningar</item>
+    </string-array>
+
+    <!-- Navigation Drawer menu labels -->
+    <string name="nav_home">Hem</string>
+    <string name="activity_title_about_us">Om oss</string>
+    <string name="activity_title_privacy_policy">Sekretesspolicy</string>
+    <string name="action_clear_all">Rensa alla</string>
+    <string name="action_logout">Logga ut</string>
+    <string name="action_mark_all_read">Markera alla som lästa</string>
+    <string name="privacy_policy">Sekretesspolicy</string>
+    <string name="confirm">Är du säker?</string>
+    <string name="navigation_drawer_open">Öppna navigeringslådan</string>
+    <string name="navigation_drawer_close">Stäng navigeringslådan</string>
+    <string name="openDrawer">öppen_lådan</string>
+    <string name="closeDrawer">close_drawer</string>
+    <string name="tab_project">Projekt</string>
+    <string name="tab_observation">Observation</string>
+    <string name="tab_setting">Inställning</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nej</string>
+    <string name="btn_yes">Ja</string>
+    <string name="btn_no">Nej</string>
+    <string name="issue_title">Ärendetitel</string>
+    <string name="issue_assign_to">Tilldela till</string>
+    <string name="date_raised">Datum höjt</string>
+    <string name="date_fix">Datumfix</string>
+    <string name="issue_status">Projektstatus</string>
+    <string name="project_site_id">Projektkod</string>
+    <string name="crite_date">Skapat datum</string>
+    <string name="issue_crite_date">Rapporterat datum</string>
+    <string name="due_date">Förfallodatum</string>
+    <string name="status">Status</string>
+    <string name="total_issue">Totalt problem</string>
+    <string name="open">Öppet</string>
+    <string name="close">Stäng</string>
+    <string name="in_progress">Pågår</string>
+    <string name="on_hold">På vänt</string>
+    <string name="project_inserted">Informationen har sparats</string>
+    <string name="edit">Redigera</string>
+    <string name="issues">Problem</string>
+    <string name="err_msg_select_project_name">Välj projektnamn</string>
+    <string name="err_msg_project_name">Ange projektnamn</string>
+    <string name="err_msg_project_location">Ange projektplats</string>
+    <string name="err_msg_project_code">Ange projektkod</string>
+    <string name="err_msg_project_code_exist">Projektkod finns redan</string>
+    <string name="err_msg_project_des">Ange projektbeskrivning</string>
+    <string name="err_msg_issue_title">Ange titel</string>
+    <string name="err_msg_issue_assign_tp">Ange tilldela namn</string>
+    <string name="err_msg_issue_des">Ange beskrivning</string>
+    <string name="popup_edit">Redigera</string>
+    <string name="popup_delete">Ta bort</string>
+    <string name="popup_report">Rapportera</string>
+    <string name="project_zip">Projektsäkerhetskopiering (zip)</string>
+    <string name="zip_msg">Dela zip-fil till e-post eller Dropbox, Google Drive. </string>
+    <string name="move_text">Obs! Tryck och håll finger för att flytta text till önskad plats</string>
+    <string name="issue_image_one">Foto 1</string>
+    <string name="issue_image_two">Foto 2</string>
+    <string name="issue_image_three">Foto 3</string>
+    <string name="issue_image_four">Foto 4</string>
+    <string name="issue_image_five"> Foto 5</string>
+    <string name="filterby">Filtrera efter</string>
+    <string name="category">Kategori</string>
+    <string name="search">Sök</string>
+    <string name="select_status">Välj </string>
+    <string name="please_select">Välj</string>
+    <string name="select_category">Inte tillämpligt</string>
+    <string name="select_project">Välj projekt</string>
+    <string name="select_issue">Välj</string>
+    <string name="issue_category">Kategori</string>
+    <string name="cat_Electric">Elarbete</string>
+    <string name="cat_Plumbing">VVS</string>
+    <string name="cat_Flouring">Mjölning</string>
+    <string name="cat_Wall_finishing">Väggbehandling</string>
+    <string name="cat_Furniture">Möbler</string>
+    <string name="cat_AC_placement">AC-placering</string>
+    <string name="cat_Decoration">Dekoration </string>
+    <string name="cat_Painting">Målning</string>
+    <string name="cat_colouring">färgning</string>
+    <string name="cat_other">Övrigt</string>
+    <string name="all">Alla</string>
+
+    <!--DefaultValue Settings-->
+    <string name="Default_Title">Standardtitel för ärende</string>
+    <string name="Default_Description">Standardbeskrivning</string>
+    <string name="Assign_to">Tilldela till</string>
+
+    <!--General Config Settings-->
+    <string name="Issue"> Etikett/namn för Snagging/Issue/Punch-lista</string>
+    <string name="IssuePlural"> Etikett/namn för Snagging/Issue/Punch-lista</string>
+    <string name="Prepared_for">Förberedd för</string>
+    <string name="Assign_to_general">Tilldela till</string>
+    <string name="Date_Raised">Höjd datum</string>
+    <string name="Due_Date">Förfallodatum</string>
+    <string name="Date_Format"> Datumformat</string>
+    <string name="select_report_type">Välj rapporttyp</string>
+    <string name="select_image_type">Välj bildtyp</string>
+
+    <!--Setting Values-->
+    <string name="General_Customization">Ändra allmänna ordalydelser</string>
+    <string name="Company_Info">Företagsinformation</string>
+    <string name="Report_Config">Rapportkonfiguration</string>
+    <string name="Default_values">Standardvärden</string>
+    <string name="Manage_Tag">Hantera taggar</string>
+
+    <!--report generate Values-->
+    <string name="Project_name">Projektnamn</string>
+    <string name="Report_type">Rapporttyp</string>
+    <string name="Issue_status">Projektstatus</string>
+    <string name="Image"> Välj Bild</string>
+    <string name="Report_Assign_to">Tilldela till</string>
+
+    <!--ManageTag Values-->
+    <string name="Electric_work">Elarbete</string>
+    <string name="Plumbing">VVS</string>
+    <string name="Flouring">Mjöl</string>
+    <string name="Wall_finishing">Väggbehandling </string>
+    <string name="Furniture">Möbler</string>
+    <string name="AC_placement">AC-placering</string>
+    <string name="Decoration">Dekoration</string>
+    <string name="Painting">Målning</string>
+    <string name="Colouring">Färgfärg</string>
+    <string name="Tag">Tagg</string>
+    <string name="enter_text">Skriv in din text</string>
+    <string name="select_text_size">Välj textstorlek</string>
+    <string name="cancel">Avbryt</string>
+    <string name="anotation">Kommentera foton för att markera</string>
+    <string name="add_new_issue">Lägg till nytt</string>
+    <string name="default_image_storage_setting">Bilder kommer att lagras internt i appen om vi behåller det här alternativet PÅ,annars skulle det gå till fotobibliotek.</string>
+    <string name="multiple_img_msg">Som standard är den här inställningen avstängd. Men om du PÅ detta skulle appen tillåta att ta flera bilder.</string>
+    <string name="internal">Intern lagring</string>
+    <string name="note">Obs!</string>
+    <string name="note_paint">Obs: efter att ha placerat text kan du dra och flytta till designområdet</string>
+    <string name="all_the_issue">Obs! Alla problem som återkopplas till detta projekt kommer att raderas.</string>
+    <string name="successfully_deleted">Posten har raderats framgångsrikt</string>
+    <string name="Other">Inte tillämpligt</string>
+    <string-array name="mobile_manufacturers">
+        <item>Välj ett objekt</item>
+        <item>Samsung</item>
+        <item>Foxconn</item>
+        <item>Apple</item>
+        <item>Oppo</item>
+        <item>Nokia</item>
+        <item>LYF</item>
+        <item>Xiaomi</item>
+        <item>Huawei</item>
+        <item>Asus</item>
+        <item>Lenovo</item>
+    </string-array>
+    <!--Report parameter-->
+    <string name="pdf">PDF</string>
+    <string name="excel">Excel</string>
+    <string name="with_image">Med bild</string>
+    <string name="without_image">Utan bild</string>
+    <string name="status_open">Öppna</string>
+    <string name="status_inPro">Pågår</string>
+    <string name="status_OnHold">På vänt</string>
+    <string name="status_Close">Stäng</string>
+
+    <!--Report Settings-->
+    <string name="Title">Dessa alternativ kommer att vara avaktiverade värdena på rapportförsättssidan</string>
+    <string name="prepare">Dessa alternativ kommer att visas på rapportförsättssidan</string>
+    <string name="title_show_cover_page">Det här alternativet PÅ/AV försättssidan för rapporten. Om du fortsätter att vara PÅ visas bara försättssidan för rapporten.</string>
+    <string name="title_show_page_no_footer">Om du vill visa sidnummer på rapportsidor, låt det här alternativet vara PÅ.</string>
+    <string name="title_show_on_copy_write_text">Lägg till en lämplig text som visas i sidfoten på rapportmallen.</string>
+    <string name="title_show_on_prepare_for">Skriv namnet på företaget/individen som rapporten skickades till.</string>
+
+    <!--Resize Image-->
+    <string name="selectimagesize">Standard</string>
+    <string name="imagesize1">Låg</string>
+    <string name="imagesize2">Medium</string>
+    <string name="imagesize3">Hög</string>
+    <string name="cover_page">Visa försättssida i rapporten</string>
+    <string name="address">Visa adressen i rapporten</string>
+    <string name="page_number">Visa sidnummer i rapporten</string>
+    <string name="timestamp">Visa tidsstämpel på rapportbilder</string>
+    <string name="pdf_footer">PDF-rapportsidans sidfotstext</string>
+    <string name="write_pdf_footer">Skriv texten till sidfoten för PDF-rapport</string>
+    <string name="Generate_Report">Generera</string>
+    <string name="Text_Report">Generera en rapport</string>
+    <string name="notApplicable">Ej tillämpligt</string>
+    <string name="successfully_updated">Informationen har sparats</string>
+    <string name="there_are_no_project">Det har inte lagts till några projekt ännu. Snälla</string>
+    <string name="there_are_no_issue">Det har ännu inte lagts några problem till detta projekt. Vänligen</string>
+    <string name="dialog_title">Bekräftelse</string>
+    <string name="there_no_issue">Det har inte lagts till några problem ännu. Snälla</string>
+    <string name="there_no_report">Det finns inga rapporter förberedda än. Vänligen</string>
+    <string name="All">Alla</string>
+    <string name="enter_text_note">Skriv anteckning</string>
+    <string name="share">Dela</string>
+    <string name="copy">Kopiera</string>
+    <string name="zip">Generera zip</string>
+    <string name="confirm_delete_msg_report">Är du säker på att du vill ta bort den här rapporten</string>
+    <string name="report">Rapport</string>
+    <string name="imageresizeTo">Bildstorlek</string>
+    <string name="report_setting_msg">Fyll i företagsinformationen om du vill visa dem på rapportens försättssida. Rapportens försättssida är utformad för att visa Auktorisera person , signatur, logotyp etc. \nVar vänlig gå till fliken Inställningar och fullständig grundläggande konfiguration.</string>
+    <string name="go_to_report">Rapporten har skapats. Gå till rapportfliken för att kontrollera den.</string>
+    <string name="singular">Singular</string>
+    <string name="plural">Plural</string>
+    <string name="Ok">OK</string>
+    <string name="add_multiple_image">Vill du lägga till flera bilder för</string>
+    <string name="Manage_Status">Hantera status</string>
+    <string name="first">Lägg till foto 1 först</string>
+    <string name="second">Lägg till foto 2 först</string>
+    <string name="third">Lägg till foto 3 först</string>
+    <string name="fourth">Lägg till foto 4 först</string>
+    <string name="start_date">Startdatum</string>
+    <string name="end_date">Slutdatum</string>
+    <string name="generate">Generera zip för att dela</string>
+    <string name="link_to_google_map">www.google.com</string>
+    <string name="Modulename1">Projekt</string>
+    <string name="Modulename2">Snags</string>
+    <string name="Modulename3">Rapport</string>
+    <string name="Modulename4">Inställningar</string>
+    <string name="company_name">Företagets namn</string>
+    <string name="auditor_name">Revisorns namn</string>
+    <string name="contact_number_with_country_code">Kontaktnummer med landskod</string>
+    <string name="logo">Logotyp</string>
+    <string name="signature">Signatur</string>
+    <string name="person_signature">Personsignatur</string>
+    <string name="edit_tag">Redigera tagg</string>
+    <string name="edit_project">Redigera projekt</string>
+    <string name="project">Projekt</string>
+    <string name="undo">Ångra</string>
+    <string name="redo">Gör om</string>
+    <string name="camera">Kamera</string>
+    <string name="color">Färg</string>
+    <string name="size">Storlek</string>
+    <string name="text">Text</string>
+    <string name="arrow">Pil</string>
+    <string name="line">Linje</string>
+    <string name="pen">Penna </string>
+    <string name="circle">Cirkel</string>
+    <string name="rect">Rekta"</string>
+    <string name="crop">Beskär"</string>
+    <string name="write_status_name_here">Skriv statusnamn här</string>
+    <string name="write_tag_name_here">Skriv taggnamn här</string>
+    <string name="project_detail">Projektdetalj</string>
+    <string name="app_settings">Appinställningar</string>
+    <string name="pdf_footer_text">PDF-sidfotstext (copyright)</string>
+    <string name="support">Support</string>
+    <string name="draw_your_signature_here">Rita din signatur här</string>
+    <string name="clear">rensa</string>
+    <string name="there_is_no_project_backup">Det finns ingen projektsäkerhetskopiering</string>
+    <string name="other">Övrigt</string>
+    <string name="delete">Ta bort</string>
+    <string name="open_camera">Öppna kamera</string>
+    <string name="gallery">Galleri</string>
+    <string name="pick_color">Välj färg</string>
+    <string name="add">Lägg till</string>
+    <string name="advance_search">Avancerad sökning</string>
+    <string name="title">Titel</string>
+    <string name="site_location">Webbplatsplats</string>
+    <string name="project_code">Projektkod</string>
+    <string name="project_date">Projektdatum</string>
+    <string name="identified_issues"> Identifierade problem</string>
+    <string name="description">Beskrivning</string>
+    <string name="snag">Snag</string>
+    <string name="snags">Snags</string>
+    <string name="raised_date">Höjt datum</string>
+    <string name="option"> alternativ</string>
+    <string name="options">alternativ</string>
+    <string name="please_select_atleast">Välj åtminstone </string>
+    <string name="you_can_only_select_upto">Du kan bara välja upp till </string>
+    <string name="done">Klart</string>
+    <string name="tag">Tagg</string>
+    <string name="ok">Ok</string>
+    <string name="there_is_no">Det finns ingen</string>
+    <string name="recorded_for_this_project"> inspelad för detta projekt</string>
+    <string name="_issue_assign_to">problem tilldela till</string>
+    <string name="select_assign_to">Välj Tilldela till</string>
+    <string name="please_enter_few_words">Ange några ord</string>
+    <string name="exit_application">Avsluta ansökan?</string>
+    <string name="click_yes_to_exit">Klicka ja för att avsluta!</string>
+    <string name="choose_language">Välj språk</string>
+    <string name="english">engelska</string>
+    <string name="german">tyska</string>
+    <string name="spanish">spanska</string>
+    <string name="french">franska</string>
+    <string name="italian">italienska</string>
+
+    <string name="dutch">holländska</string>
+    <string name="portuguese">portugisiska</string>
+    <string name="polish">putsa</string>
+    <string name="swedish">svenska</string>
+
+    <string name="change_language">Ändra språk</string>
+    <string name="total">Totalt</string>
+    <string name="reference_no">Ref nr.</string>
+    <string name="reference_number">Referensnummer</string>
+    <string name="title...">Titel...</string>
+    <string name="add_new">Lägg till ny</string>
+    <string name="no_image_available">Ingen bild tillgänglig</string>
+    <string name="select_file">Välj fil</string>
+    <string name="select_image_from_gallery">Välj bild från galleriet</string>
+    <string name="send_mail">Skicka e-post...</string>
+    <string name="there_are_no">Det finns inga</string>
+    <string name="added_yet_please_tap_on_button_to_add_new">har lagts till ännu. Vänligen tryck på +-knappen för att lägga till ny</string>
+    <string name="no_match_found">Ingen matchning hittades</string>
+    <string name="detail">Detalj</string>
+    <string name="title_dialog_fragment_tutorial">DialogFragment Tutorial</string>
+    <string name="please_enter_company_name">Ange företagsnamn</string>
+    <string name="please_enter_issue_title">Ange ärendetitel</string>
+    <string name="please_enter_description_of_issue">Ange namn på auktorisera person</string>
+    <string name="observation">Observation</string>
+    <string name="observations">Observationer</string>
+    <string name="want_to_add_multiple_images_for">Vill du lägga till flera bilder för</string>
+    <string name="please_assign_someone">Vänligen tilldela någon</string>
+    <string name="rate_us">Betygsätt oss</string>
+    <string name="feedback_or_support">FeedBack/Support</string>
+    <string name="settings">Inställningar</string>
+    <string name="zip_file_point1">1. Ladda ner zip-filen som bifogas med detta e-postmeddelande.</string>
+    <string name="zip_file_point2">2. Och tryck sedan på zip-filen efter nedladdning, antingen från meddelandecentret eller nedladdningsappen.</string>
+    <string name="zip_file_point3">3. Den visar dig ikonen för webbplatsinspektion och klickar på att zip-filen skulle importeras till appen Site Inspection.</string>
+    <string name="for_more_help">För mer hjälp, besök följande länk.</string>
+    <string name="share_with">Dela med</string>
+    <string name="share_file_using">Dela fil med</string>
+    <string name="hello">Hej</string>
+    <string name="permission_is_required_for_import_the_project">Behörighet krävs för att importera projektet</string>
+    <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Enheten har inget program för att öppna den här filen. Ladda ner från playstore.</string>
+</resources>

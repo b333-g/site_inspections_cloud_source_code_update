@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Site-inspectie</string>
+    <string name="start">Start</string>
+    <string name="skip">OVERSLAAN</string>
+    <string name="start_app">App starten ---></string>
+    <string name="addNewPro">Nieuw project toevoegen</string>
+    <string name="slide_1_title">Hallo eten!</string>
+    <string name="slide_1_desc">De gemakkelijkste manier om eten te bestellen bij je favoriete restaurant!</string>
+    <string name="slide_2_title">Filmtickets</string>
+    <string name="slide_2_desc">Boek bioscoopkaartjes voor je familie en vrienden!</string>
+    <string name="slide_3_title">Grote kortingen</string>
+    <string name="slide_3_desc">Beste kortingen op elke service die we aanbieden!</string>
+    <string name="slide_4_title">Wereldreizen</string>
+    <string name="slide_4_desc">Boek tickets voor elk transport en reis de wereld rond!</string>
+    <string name="play_again_desc">Als je de welkomstschuifregelaar opnieuw wilt zien, ga je naar Instellingen -> apps -> welkomstschuifregelaar -> gegevens wissen</string>
+    <string name="play_again">Speel opnieuw</string>
+    <string name="please_wait">Een ogenblik geduld...</string>
+    <string name="project_name">Projectnaam</string>
+    <string name="project_location">Locatie</string>
+    <string name="project_des">Beschrijving</string>
+    <string name="project_id">Project-ID</string>
+    <string name="save">Opslaan</string>
+    <string name="errorMsgProjectName">Vul je projectnaam in</string>
+    <string name="errorMsgProjectLocation">Vul je projectlocatie in</string>
+    <string name="nav_settings">Instellingen</string>
+    <string name="nav_about_us">Over ons</string>
+    <string name="delete_success_msg">Record is succesvol verwijderd</string>
+    <string name="successfully_inserted">Informatie is succesvol opgeslagen</string>
+    <string name="confirm_delete_msg">Weet je zeker dat je </string>
+    <string name="confirm_copy_msg">Weet je zeker dat je wilt kopiëren </string>
+    <string name="add_new_project">Tik op de knop "+" om een nieuw project toe te voegen</string>
+    <string name="tap_add_new_issue">Tik op de knop "+" om een nieuw probleem toe te voegen</string>
+    <string name="tap_add_new_report">Tik op de knop "+" om een nieuw rapport voor te bereiden</string>
+
+    <!-- Toolbar titles when navigation menu item is selected -->
+    <string-array name="nav_item_activity_titles">
+        <item>Home</item>
+        <item>Foto&quot;s</item>
+        <item>Films</item>
+        <item>Meldingen</item>
+        <item>Instellingen</item>
+    </string-array>
+    <!-- Navigatie Lade menulabels -->
+    <string name="nav_home">Home</string>
+    <string name="activity_title_about_us">Over ons</string>
+    <string name="activity_title_privacy_policy">Privacybeleid</string>
+    <string name="action_clear_all">Alles wissen</string>
+    <string name="action_logout">Uitloggen</string>
+    <string name="action_mark_all_read">Markeer alles als gelezen</string>
+    <string name="privacy_policy">Privacybeleid</string>
+    <string name="confirm">Weet je het zeker?</string>
+    <string name="navigation_drawer_open">Navigatielade openen</string>
+    <string name="navigation_drawer_close">Navigatielade sluiten</string>
+    <string name="openDrawer">open_drawer</string>
+    <string name="closeDrawer">close_drawer</string>
+    <string name="tab_project">Projecten</string>
+    <string name="tab_observation">Observatie</string>
+    <string name="tab_setting">Instelling</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nee</string>
+    <string name="btn_yes">Ja</string>
+    <string name="btn_no">Nee</string>
+    <string name="issue_title">Titel van uitgave</string>
+    <string name="issue_assign_to">Toewijzen aan</string>
+    <string name="date_raised">Verhoogde datum</string>
+    <string name="date_fix">Datumcorrectie</string>
+    <string name="issue_status">Probleemstatus</string>
+    <string name="project_site_id">Projectcode</string>
+    <string name="crite_date">Aanmaakdatum</string>
+    <string name="issue_crite_date">Gerapporteerde datum</string>
+    <string name="due_date">Vervaldatum</string>
+    <string name="status">Status</string>
+    <string name="total_issue">Totaal probleem</string>
+    <string name="open">Open</string>
+    <string name="close">Sluiten</string>
+    <string name="in_progress">In uitvoering</string>
+    <string name="on_hold">In de wacht</string>
+    <string name="project_inserted">Informatie is succesvol opgeslagen</string>
+    <string name="edit">Bewerken</string>
+    <string name="issues">Problemen</string>
+    <string name="err_msg_select_project_name">Selecteer projectnaam</string>
+    <string name="err_msg_project_name">Voer projectnaam in</string>
+    <string name="err_msg_project_location">Voer projectlocatie in</string>
+    <string name="err_msg_project_code">Voer projectcode in</string>
+    <string name="err_msg_project_code_exist">Projectcode bestaat al</string>
+    <string name="err_msg_project_des">Voer projectbeschrijving in</string>
+    <string name="err_msg_issue_title">Voer titel in</string>
+    <string name="err_msg_issue_assign_tp">Voer toewijzen aan naam in</string>
+    <string name="err_msg_issue_des">Voer beschrijving in</string>
+    <string name="popup_edit">Bewerken</string>
+    <string name="popup_delete">Verwijderen</string>
+    <string name="popup_report">Melden</string>
+    <string name="project_zip">Projectback-up (zip)</string>
+    <string name="zip_msg">Deel zip-bestand naar e-mail of Dropbox, Google Drive. </string>
+    <string name="move_text">Opmerking: houd uw vinger ingedrukt om tekst naar de gewenste locatie te verplaatsen</string>
+    <string name="issue_image_one">Foto 1</string>
+    <string name="issue_image_two">Foto 2</string>
+    <string name="issue_image_three">Foto 3</string>
+    <string name="issue_image_four">Foto 4</string>
+    <string name="issue_image_five"> Foto 5</string>
+    <string name="filterby">Filteren op</string>
+    <string name="category">Categorie</string>
+    <string name="search">Zoeken</string>
+    <string name="select_status">Selecteer </string>
+    <string name="please_select">Selecteer a.u.b.</string>
+    <string name="select_category">Niet van toepassing</string>
+    <string name="select_project">Selecteer a.u.b. project</string>
+    <string name="select_issue">Selecteer a.u.b.</string>
+    <string name="issue_category">Categorie</string>
+    <string name="cat_Electric">Elektriciteitswerk</string>
+    <string name="cat_Plumbing">Loodgieterswerk</string>
+    <string name="cat_Flouring">Bloem</string>
+    <string name="cat_Wall_finishing">Wandafwerking</string>
+    <string name="cat_Furniture">Meubels</string>
+    <string name="cat_AC_placement">AC-plaatsing</string>
+    <string name="cat_Decoration">Decoratie </string>
+    <string name="cat_Painting">Schilderen</string>
+    <string name="cat_colouring">kleuring</string>
+    <string name="cat_other">Overige</string>
+    <string name="all">Alle</string>
+    <!--DefaultValue Settings-->
+    <string name="Default_Title">Standaard titel van uitgave</string>
+    <string name="Default_Description">Standaardbeschrijving</string>
+    <string name="Assign_to">Toewijzen aan</string>
+    <!--General Config Settings-->
+    <string name="Issue"> Label/Naam voor Snagging/Issue/Punch-lijst</string>
+    <string name="IssuePlural"> Label/Naam voor Snagging/Issue/Punch-lijst</string>
+    <string name="Prepared_for">Voorbereid voor</string>
+    <string name="Assign_to_general">Toewijzen aan</string>
+    <string name="Date_Raised">Verhoogde datum</string>
+    <string name="Due_Date">Vervaldatum</string>
+    <string name="Date_Format">Datumnotatie</string>
+    <string name="select_report_type">Selecteer rapporttype</string>
+    <string name="select_image_type">Selecteer afbeeldingstype</string>
+    <!--Setting Values-->
+    <string name="General_Customization">Algemene formuleringen wijzigen</string>
+    <string name="Company_Info">Bedrijfsinfo</string>
+    <string name="Report_Config">Rapportconfiguratie</string>
+    <string name="Default_values">Standaardwaarden</string>
+    <string name="Manage_Tag">Tags beheren</string>
+    <!--rapport genereren Waarden-->
+    <string name="Project_name">Projectnaam</string>
+    <string name="Report_type">Rapporttype</string>
+    <string name="Issue_status">Probleemstatus</string>
+    <string name="Image"> Kies Afbeelding</string>
+    <string name="Report_Assign_to">Toewijzen aan</string>
+    <!--ManageTag Values-->
+    <string name="Electric_work">Elektriciteitswerken</string>
+    <string name="Plumbing">Loodgieterswerk</string>
+    <string name="Flouring">Bloemen</string>
+    <string name="Wall_finishing">Wandafwerking </string>
+    <string name="Furniture">Meubels</string>
+    <string name="AC_placement">AC-plaatsing</string>
+    <string name="Decoration">Decoratie</string>
+    <string name="Painting">Schilderen</string>
+    <string name="Colouring">Kleur</string>
+    <string name="Tag">Label</string>
+    <string name="enter_text">Vul je tekst in</string>
+    <string name="select_text_size">Selecteer tekstgrootte</string>
+    <string name="cancel">Annuleren</string>
+    <string name="anotation">Annoteer foto&quot;s om te markeren</string>
+    <string name="add_new_issue">Nieuwe toevoegen</string>
+    <string name="default_image_storage_setting">Afbeeldingen worden intern in de app opgeslagen als we deze optie AAN houden,anders zou het naar de fotobibliotheek gaan.</string>
+    <string name="multiple_img_msg">Standaard staat deze instelling uit. Maar als je dit AAN zet, kan de app meerdere afbeeldingen vastleggen.</string>
+    <string name="internal">Interne opslag</string>
+    <string name="note">Opmerking:</string>
+    <string name="note_paint">Opmerking: na het plaatsen van tekst kun je slepen en verplaatsen naar het ontwerpgebied</string>
+    <string name="all_the_issue">Opmerking: alle problemen die verband houden met dit project worden verwijderd.</string>
+    <string name="successfully_deleted">Record is succesvol verwijderd</string>
+    <string name="Other">Niet van toepassing</string>
+    <string-array name="mobile_manufacturers">
+        <item>Selecteer één item</item>
+        <item>Samsung</item>
+        <item>Foxconn</item>
+        <item>Appel</item>
+        <item>Oppo</item>
+        <item>Nokia</item>
+        <item>LYF</item>
+        <item>Xiaomi</item>
+        <item>Huawei</item>
+        <item>Asus</item>
+        <item>Lenovo</item>
+    </string-array>
+    <!--Report parameter-->
+    <string name="pdf">PDF</string>
+    <string name="excel">Excel</string>
+    <string name="with_image">Met afbeelding</string>
+    <string name="without_image">Zonder afbeelding</string>
+    <string name="status_open">Open</string>
+    <string name="status_inPro">In uitvoering</string>
+    <string name="status_OnHold">In de wacht</string>
+    <string name="status_Close">Sluiten</string>
+    <!--Report Settings-->
+    <string name="Title">Deze opties staan aan uit de waarden op de voorpagina van het rapport</string>
+    <string name="prepare">Deze optie wordt getoond op de voorpagina van het rapport</string>
+    <string name="title_show_cover_page">Deze optie AAN/UIT het voorblad van het rapport. Als u AAN blijft, wordt alleen de voorpagina
+van het rapport weergegeven.</string>
+    <string name="title_show_page_no_footer">Als je het paginanummer op rapportpagina&quot;s wilt tonen, laat deze optie dan AAN staan.</string>
+    <string name="title_show_on_copy_write_text">Voeg een toepasselijke tekst toe die in de voettekst van het rapportsjabloon wordt weergegeven.</string>
+    <string name="title_show_on_prepare_for">Schrijf de naam van het bedrijf/de persoon bij wie het rapport is ingediend.</string>
+    <!--Resize Image-->
+    <string name="selectimagesize">Standaard</string>
+    <string name="imagesize1">Laag</string>
+    <string name="imagesize2">Medium</string>
+    <string name="imagesize3">Hoog</string>
+    <string name="cover_page">Toon voorblad in rapport</string>
+    <string name="address">Toon het adres op het rapport</string>
+    <string name="page_number">Toon paginanummer in rapport</string>
+    <string name="timestamp">Tijdstempel op rapportafbeeldingen tonen</string>
+    <string name="pdf_footer">PDF-rapportpagina voettekst</string>
+    <string name="write_pdf_footer">Schrijf de tekst voor de paginavoettekst van het PDF-rapport</string>
+    <string name="Generate_Report">Genereer</string>
+    <string name="Text_Report">Genereer een rapport</string>
+    <string name="notApplicable">Niet van toepassing</string>
+    <string name="successfully_updated">Informatie is succesvol opgeslagen</string>
+    <string name="there_are_no_project">Er zijn nog geen projecten toegevoegd. Alsjeblieft</string>
+    <string name="there_are_no_issue">Er zijn nog geen problemen toegevoegd aan dit project. Alsjeblieft</string>
+    <string name="dialog_title">Bevestiging</string>
+    <string name="there_no_issue">Er zijn nog geen problemen toegevoegd. Alsjeblieft</string>
+    <string name="there_no_report">Er is nog geen rapport opgesteld. Alsjeblieft</string>
+    <string name="All">Alles</string>
+    <string name="enter_text_note">Voer een opmerking in</string>
+    <string name="share">Delen</string>
+    <string name="copy">Kopiëren</string>
+    <string name="zip">Zip genereren</string>
+    <string name="confirm_delete_msg_report">Weet je zeker dat je dit rapport wilt verwijderen</string>
+    <string name="report">Rapport</string>
+    <string name="imageresizeTo">Afbeeldingsgrootte</string>
+    <string name="report_setting_msg">Vul de bedrijfsinformatie in als je ze op de omslagpagina van het rapport wilt tonen. Het voorblad
+van het rapport is ontworpen om de persoon autoriseren, handtekening, logo enz. weer te geven. \nGa naar het tabblad Instellingen en
+voltooi de basisconfiguratie.</string>
+    <string name="go_to_report">Rapport is succesvol gegenereerd. Ga naar het rapport-tabblad om het te controleren.</string>
+    <string name="singular">Singuler</string>
+    <string name="plural">Meervoud</string>
+    <string name="Ok">oke</string>
+    <string name="add_multiple_image">Wil je meerdere afbeeldingen toevoegen voor</string>
+    <string name="Manage_Status">Status beheren</string>
+    <string name="first">Voeg eerst foto 1 toe</string>
+    <string name="second">Voeg eerst foto 2 toe</string>
+    <string name="third">Voeg eerst foto 3 toe</string>
+    <string name="fourth">Voeg eerst foto 4 toe</string>
+    <string name="start_date">Startdatum</string>
+    <string name="end_date">Einddatum</string>
+    <string name="generate">Zip genereren om te delen</string>
+    <string name="link_to_google_map">www.google.com</string>
+    <string name="Modulename1">Projecten</string>
+    <string name="Modulename2">Hindernissen</string>
+    <string name="Modulename3">Rapport</string>
+    <string name="Modulename4">Instellingen</string>
+    <string name="company_name">Bedrijfsnaam</string>
+    <string name="auditor_name">Naam accountant</string>
+    <string name="contact_number_with_country_code">Contactnummer met landcode</string>
+    <string name="logo">Logo</string>
+    <string name="signature">Handtekening</string>
+    <string name="person_signature">Handtekening persoon</string>
+    <string name="edit_tag">Tag bewerken</string>
+    <string name="edit_project">Project bewerken</string>
+    <string name="project">Project</string>
+    <string name="undo">Ongedaan maken</string>
+    <string name="redo">Opnieuw</string>
+    <string name="camera">Camera</string>
+    <string name="color">Kleur</string>
+    <string name="size">Grootte</string>
+    <string name="text">Tekst</string>
+    <string name="arrow">Pijl</string>
+    <string name="line">Lijn</string>
+    <string name="pen">Pen </string>
+    <string name="circle">Cirkel</string>
+    <string name="rect">Rect"</string>
+    <string name="crop">Crop"</string>
+    <string name="write_status_name_here">Schrijf hier de statusnaam</string>
+    <string name="write_tag_name_here">Schrijf hier de tagnaam</string>
+    <string name="project_detail">Projectdetail</string>
+    <string name="app_settings">App-instellingen</string>
+    <string name="pdf_footer_text">PDF Voettekst (copyright)</string>
+    <string name="support">Ondersteuning</string>
+    <string name="draw_your_signature_here">Trek hier je handtekening</string>
+    <string name="clear">clear</string>
+    <string name="there_is_no_project_backup">Er is geen projectback-up</string>
+    <string name="other">Overig</string>
+    <string name="delete">Verwijderen</string>
+    <string name="open_camera">Camera openen</string>
+    <string name="gallery">Galerij</string>
+    <string name="pick_color">Kleur kiezen</string>
+    <string name="add">Toevoegen</string>
+    <string name="advance_search">Geavanceerd zoeken</string>
+    <string name="title">Titel</string>
+    <string name="site_location">Sitelocatie</string>
+    <string name="project_code">Projectcode</string>
+    <string name="project_date">Projectdatum</string>
+    <string name="identified_issues"> Geïdentificeerde problemen</string>
+    <string name="description">Beschrijving</string>
+    <string name="snag">Snag</string>
+    <string name="snags">Haakpunten</string>
+    <string name="raised_date">Verhoogde datum</string>
+    <string name="option"> optie</string>
+    <string name="options">opties</string>
+    <string name="please_select_atleast">Selecteer ten minste </string>
+    <string name="you_can_only_select_upto">Je kunt maximaal </string>
+    <string name="done">Klaar</string>
+    <string name="tag">Label</string>
+    <string name="ok">oke</string>
+    <string name="there_is_no">Er is geen</string>
+    <string name="recorded_for_this_project"> opgenomen voor dit project</string>
+    <string name="_issue_assign_to">probleem toewijzen aan</string>
+    <string name="select_assign_to">Selecteer Toewijzen aan</string>
+    <string name="please_enter_few_words">Voer een paar woorden in</string>
+    <string name="exit_application">Toepassing afsluiten?</string>
+    <string name="click_yes_to_exit">Klik op ja om af te sluiten!</string>
+    <string name="choose_language">Taal kiezen</string>
+    <string name="english">Engels</string>
+    <string name="german">Duits</string>
+    <string name="spanish">Spaans</string>
+    <string name="french">Frans</string>
+    <string name="italian">Italiaans</string>
+
+    <string name="dutch">Nederlands</string>
+    <string name="portuguese">Portuguese</string>
+    <string name="polish">Portugees</string>
+    <string name="swedish">Zweeds</string>
+
+    <string name="change_language">Taal wijzigen</string>
+    <string name="total">Totaal</string>
+    <string name="reference_no">Refnr.</string>
+    <string name="reference_number">Referentienummer</string>
+    <string name="title...">Titel...</string>
+    <string name="add_new">Nieuwe toevoegen</string>
+    <string name="no_image_available">Geen afbeelding beschikbaar</string>
+    <string name="select_file">Bestand selecteren</string>
+    <string name="select_image_from_gallery">Selecteer afbeelding uit galerij</string>
+    <string name="send_mail">E-mail verzenden...</string>
+    <string name="there_are_no">Er zijn geen</string>
+    <string name="added_yet_please_tap_on_button_to_add_new">nog niet toegevoegd. Tik op de + knop om nieuwe</string>
+    <string name="no_match_found">Geen overeenkomst gevonden</string>
+    <string name="detail">Detail</string>
+    <string name="title_dialog_fragment_tutorial">DialogFragment Tutorial</string>
+    <string name="please_enter_company_name">Voer bedrijfsnaam in</string>
+    <string name="please_enter_issue_title">Voer de titel van het nummer in</string>
+    <string name="please_enter_description_of_issue">Voer naam van gemachtigde persoon in</string>
+    <string name="observation">Observatie</string>
+    <string name="observations">Observaties</string>
+    <string name="want_to_add_multiple_images_for">Wil je meerdere afbeeldingen toevoegen voor</string>
+    <string name="please_assign_someone">Wijs iemand toe</string>
+    <string name="rate_us">Beoordeel ons</string>
+    <string name="feedback_or_support">FeedBack/ondersteuning</string>
+    <string name="settings">Instellingen</string>
+    <string name="zip_file_point1">1. Download het zip-bestand dat bij deze e-mail is gevoegd.</string>
+    <string name="zip_file_point2">2. En tik vervolgens op het zip-bestand na het downloaden, ofwel vanuit het meldingscentrum of de download-app.</string>
+    <string name="zip_file_point3">3. Het zal je het pictogram voor site-inspectie laten zien en erop klikken om de zip te importeren naar de site-inspectie-app.</string>
+    <string name="for_more_help">Ga voor meer hulp naar de volgende link.</string>
+    <string name="share_with">Deel met</string>
+    <string name="share_file_using">Bestand delen met</string>
+    <string name="hello">Hallo</string>
+    <string name="permission_is_required_for_import_the_project">Toestemming is vereist voor het importeren van het project</string>
+    <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Apparaat heeft geenapplicatie om dit bestand te openen. Download vanuit de playstore.</string>
+</resources>

@@ -78,7 +78,7 @@ import butterknife.OnClick;
 
 import static android.app.Activity.RESULT_OK;
 
-public class EditIssue extends BaseFragment  {
+public class EditIssue extends BaseFragment {
 
 
     @BindView(R.id.root_layoutAddNewIssue)
@@ -168,7 +168,6 @@ public class EditIssue extends BaseFragment  {
     public static ImageView imageViewIssueImageFiveEdit;
 
 
-
     @BindView(R.id.inputType_IssueAssignTo)
     TextInputLayout inputTypeIssueAssignTo;
 
@@ -213,11 +212,11 @@ public class EditIssue extends BaseFragment  {
 
     String userImageUrl = "";
     private int REQUEST_CAMERA = 0, SELECT_FILE = 1;
-    public static String captureType="";
+    public static String captureType = "";
     private static final int PERMISSION_REQUEST_CODE = 1;
-    String selectedtime="";
-    String selectedtimetosend="";
-    String selecteddate="";
+    String selectedtime = "";
+    String selectedtimetosend = "";
+    String selecteddate = "";
     public Toolbar toolbar;
     public static String issueImageOneName = "issueImageOne";
     public static String issueImageTwoName = "issueImageTwo";
@@ -231,31 +230,33 @@ public class EditIssue extends BaseFragment  {
     public static Bitmap bitmapFour;
     public static Bitmap bitmapFive;
     IssueStatusTypeAdapter issueStatusTypeAdapter;
-    String issueType="";
-    String categoryType="";
+    String issueType = "";
+    String categoryType = "";
 
     static Uri path;
 
     List<Project> projectInfoList = new ArrayList<>();
-    List<ManageTag> manageTagList=new ArrayList<>();
+    List<ManageTag> manageTagList = new ArrayList<>();
     IssueProjectTypeAdapter issueProjectTypeAdapter;
-    String projectId="0";
-    String projectName="no_select";
-    public static String issueInsert="no";
+    String projectId = "0";
+    String projectName = "no_select";
+    public static String issueInsert = "no";
     IssueManageTagAdapter issueManageTagAdapter;
     Issue issueInfo;
     Issue issueInfoId;
     static GeneralCustomization settingGenCus;
     View view;
-    TextView textViewIssueTitleCount,textViewIssueDesCount;
-    public static String  EDIT_ISSUE = "edit_issue";
-    String dbImageFileNameOne="";
-    String dbImageFileNameTwo="";
-    String dbImageFileNameThree="";
-    String dbImageFileNameFour="";
-    String dbImageFileNameFive="";
-    String issueCategory="";
-    String issueStatus="";
+    TextView textViewIssueTitleCount, textViewIssueDesCount;
+    public static String EDIT_ISSUE = "edit_issue";
+    String dbImageFileNameOne = "";
+    String dbImageFileNameTwo = "";
+    String dbImageFileNameThree = "";
+    String dbImageFileNameFour = "";
+    String dbImageFileNameFive = "";
+    String issueCategory = "";
+    String issueStatus = "";
+
+    TextView textViewCountIssueReferenceNo;
 
     @Nullable
     @Override
@@ -265,27 +266,27 @@ public class EditIssue extends BaseFragment  {
                 .inflate(R.layout.edit_issue, container, false);
 
         ButterKnife.bind(this, view);
-      //  Util.hideSoftKeyBoard(getActivity(),view);
-       // Util.hideSoftKeyBoard(getActivity());
-        settingGenCus=new GeneralCustomization();
-        settingGenCus=Util.getIssueLable(getActivity());
+        //  Util.hideSoftKeyBoard(getActivity(),view);
+        // Util.hideSoftKeyBoard(getActivity());
+        settingGenCus = new GeneralCustomization();
+        settingGenCus = Util.getIssueLable(getActivity());
 
-        imageViewIssueImageOneEdit=(ImageView)view.findViewById(R.id.imageView_IssueImageOne);
-        imageViewIssueImageTwoEdit=(ImageView)view.findViewById(R.id.imageView_IssueImageTwo);
-        imageViewIssueImageThreeEdit=(ImageView)view.findViewById(R.id.imageView_IssueImageThree);
-        imageViewIssueImageFourEdit=(ImageView)view.findViewById(R.id.imageView_IssueImageFour);
-        imageViewIssueImageFiveEdit=(ImageView)view.findViewById(R.id.imageView_IssueImageFive);
+        imageViewIssueImageOneEdit = (ImageView) view.findViewById(R.id.imageView_IssueImageOne);
+        imageViewIssueImageTwoEdit = (ImageView) view.findViewById(R.id.imageView_IssueImageTwo);
+        imageViewIssueImageThreeEdit = (ImageView) view.findViewById(R.id.imageView_IssueImageThree);
+        imageViewIssueImageFourEdit = (ImageView) view.findViewById(R.id.imageView_IssueImageFour);
+        imageViewIssueImageFiveEdit = (ImageView) view.findViewById(R.id.imageView_IssueImageFive);
 
         // Setting change label
-        textViewLableAddnewIssueCreateDate=(TextView)view.findViewById(R.id.textViewLableAddnewIssueCreateDate);
-        textViewLableAddnewIssueDueDate=(TextView)view.findViewById(R.id.textViewLableAddnewIssueDueDate);
-        textViewLableAddnewIssueStatus=(TextView)view.findViewById(R.id.textViewLabelAddNewIssueStatus);
-        textViewLableAddnewIssueStatus=(TextView)view.findViewById(R.id.textViewLabelAddNewIssueStatus);
-        inputTypeIssueTitleHint=(TextInputLayout)view.findViewById(R.id.inputType_IssueTitle);
-        inputTypeIssueAssignHint=(TextInputLayout)view.findViewById(R.id.inputType_IssueAssignTo);
-        editTextIssueTitleDefault=(EditText)view.findViewById(R.id.editText_IssueTitle);
-        editTextIssueDesDefault=(EditText)view.findViewById(R.id.editText_IssueDescription);
-        autocompleteTextViewAssignTo=(AutoCompleteTextView) view.findViewById(R.id.autocompleteTextViewAssignTo);
+        textViewLableAddnewIssueCreateDate = (TextView) view.findViewById(R.id.textViewLableAddnewIssueCreateDate);
+        textViewLableAddnewIssueDueDate = (TextView) view.findViewById(R.id.textViewLableAddnewIssueDueDate);
+        textViewLableAddnewIssueStatus = (TextView) view.findViewById(R.id.textViewLabelAddNewIssueStatus);
+        textViewLableAddnewIssueStatus = (TextView) view.findViewById(R.id.textViewLabelAddNewIssueStatus);
+        inputTypeIssueTitleHint = (TextInputLayout) view.findViewById(R.id.inputType_IssueTitle);
+        inputTypeIssueAssignHint = (TextInputLayout) view.findViewById(R.id.inputType_IssueAssignTo);
+        editTextIssueTitleDefault = (EditText) view.findViewById(R.id.editText_IssueTitle);
+        editTextIssueDesDefault = (EditText) view.findViewById(R.id.editText_IssueDescription);
+        autocompleteTextViewAssignTo = (AutoCompleteTextView) view.findViewById(R.id.autocompleteTextViewAssignTo);
 
 
         //-------------------------
@@ -293,7 +294,6 @@ public class EditIssue extends BaseFragment  {
         // changeLabelAndValueAcordingToSettings();
         return view;
     }
-
 
 
     @Override
@@ -304,25 +304,28 @@ public class EditIssue extends BaseFragment  {
         Bundle bundle = getArguments();
         if (bundle != null) {
             issueInfoId = (Issue) bundle.getSerializable(EDIT_ISSUE);
-           try{
+            try {
 
-               issueInfo=LocalDatabase.getInstance().getIssueByIssueId(issueInfoId.getIssueId());
-               if(!(issueInfo ==null)){
-                   Log.d("data","issue id = "+issueInfo.getIssueId()+" project id = "+issueInfo.getProjectId());
-                   showIssueDetail(issueInfo);
-               }
-           }catch (Exception e){
+                issueInfo = LocalDatabase.getInstance().getIssueByIssueId(issueInfoId.getIssueId());
+                if (!(issueInfo == null)) {
+                    Log.d("data", "issue id = " + issueInfo.getIssueId() + " project id = " + issueInfo.getProjectId());
+                    showIssueDetail(issueInfo);
+                }
+            } catch (Exception e) {
 
-           }
+            }
         }
         setItemInProjectViseSpinner(spinnerAddIssueProjectVise);
         autocompleteTextViewAssignTo.setThreshold(1);
         setItemInAutoCompleteTextView(autocompleteTextViewAssignTo);
-        textViewIssueTitleCount=(TextView)view.findViewById(R.id.textView_CountIssueTitle);
-        textViewIssueDesCount=(TextView)view.findViewById(R.id.textView_CountIssueDes);
+        textViewIssueTitleCount = (TextView) view.findViewById(R.id.textView_CountIssueTitle);
+        textViewIssueDesCount = (TextView) view.findViewById(R.id.textView_CountIssueDes);
+        textViewCountIssueReferenceNo = (TextView) view.findViewById(R.id.textView_CountIssueReferenceNo);
+
 
         descriptionChCount(editTextIssueDescription);
         issueTitleChCount(editTextIssueTitle);
+        issueReferenceNoChCount(editTextIssueReference);
         editTextIssueTitle.addTextChangedListener(new MyTextWatcher(editTextIssueTitle));
         autocompleteTextViewAssignTo.addTextChangedListener(new MyTextWatcher(autocompleteTextViewAssignTo));
         editTextIssueDescription.addTextChangedListener(new MyTextWatcher(editTextIssueDescription));
@@ -330,14 +333,13 @@ public class EditIssue extends BaseFragment  {
     }
 
 
-
     private void showIssueDetail(Issue issueInfo) {
-        issueCategory=issueInfo.getIssueCategory();
-        issueStatus=issueInfo.getIssueStatus();
+        issueCategory = issueInfo.getIssueCategory();
+        issueStatus = issueInfo.getIssueStatus();
         // Log.d("data","loc"+projectInfo.getProjectLocation());
         // String projectCreationDate= Util.getDate(obj.getLabelDateFormat(),projectInfo.getDate());
-        String issueCreationDate= Util.getDateWithFormat(settingGenCus.getLabelDateFormat(),issueInfo.getIssueDateRaised());
-        String issueDueDate= Util.getDateWithFormat(settingGenCus.getLabelDateFormat(),issueInfo.getIssueDateFix());
+        String issueCreationDate = Util.getDateWithFormat(settingGenCus.getLabelDateFormat(), issueInfo.getIssueDateRaised());
+        String issueDueDate = Util.getDateWithFormat(settingGenCus.getLabelDateFormat(), issueInfo.getIssueDateFix());
 
         editTextIssueTitle.setText(issueInfo.getIssueTitle());
         editTextIssueDescription.setText(issueInfo.getIssueDes());
@@ -352,18 +354,18 @@ public class EditIssue extends BaseFragment  {
         Bitmap bitmap1=getImageFileFromSDCard(issueInfo.getIssueImageTwoName());
         imageViewIssueImageTwo.setImageBitmap(bitmap1);
     */
-        dbImageFileNameOne=issueInfo.getIssueImageOneName();
-        dbImageFileNameTwo=issueInfo.getIssueImageTwoName();
-        dbImageFileNameThree=issueInfo.getIssueImageThreeName();
-        dbImageFileNameFour=issueInfo.getIssueImageFourName();
-        dbImageFileNameFive=issueInfo.getIssueImageFiveName();
+        dbImageFileNameOne = issueInfo.getIssueImageOneName();
+        dbImageFileNameTwo = issueInfo.getIssueImageTwoName();
+        dbImageFileNameThree = issueInfo.getIssueImageThreeName();
+        dbImageFileNameFour = issueInfo.getIssueImageFourName();
+        dbImageFileNameFive = issueInfo.getIssueImageFiveName();
 
-        String pathOne=issueInfo.getIssueImagePathOne()+"/"+issueInfo.getIssueImageOneName();
-        Log.d("data","image path 1 edit issue "+pathOne);
+        String pathOne = issueInfo.getIssueImagePathOne() + "/" + issueInfo.getIssueImageOneName();
+        Log.d("data", "image path 1 edit issue " + pathOne);
 
-        if(!(issueInfo.getIssueImageOneName().equalsIgnoreCase("issueImageOne"))){
+        if (!(issueInfo.getIssueImageOneName().equalsIgnoreCase("issueImageOne"))) {
             File file = new File(pathOne);
-            Bitmap bitmap=getImageFileFromSDCard(file);
+            Bitmap bitmap = getImageFileFromSDCard(file);
             imageViewIssueImageOneEdit.setImageBitmap(bitmap);
            /* Glide.with(getActivity())// Download image from server set into categoryImage view
                     .load(file)
@@ -373,12 +375,12 @@ public class EditIssue extends BaseFragment  {
 
         }
 
-        String pathTwo=issueInfo.getIssueImagePathTwo()+"/"+issueInfo.getIssueImageTwoName();
-        Log.d("data","image path 2 edit issue "+pathTwo);
-        if(!(issueInfo.getIssueImageTwoName() .equalsIgnoreCase("issueImageTwo"))){
+        String pathTwo = issueInfo.getIssueImagePathTwo() + "/" + issueInfo.getIssueImageTwoName();
+        Log.d("data", "image path 2 edit issue " + pathTwo);
+        if (!(issueInfo.getIssueImageTwoName().equalsIgnoreCase("issueImageTwo"))) {
             File file = new File(pathTwo);
 
-            Bitmap bitmap=getImageFileFromSDCard(file);
+            Bitmap bitmap = getImageFileFromSDCard(file);
             imageViewIssueImageTwoEdit.setImageBitmap(bitmap);
             /*Glide.with(getActivity())// Download image from server set into categoryImage view
                     .load(fileTow)
@@ -387,12 +389,12 @@ public class EditIssue extends BaseFragment  {
 
         }
 
-        String pathThree=issueInfo.getIssueImagePathThree()+"/"+issueInfo.getIssueImageThreeName();
-        Log.d("data","image path 2 edit issue "+pathTwo);
-        if(!(issueInfo.getIssueImageThreeName() .equalsIgnoreCase("issueImageThree"))){
+        String pathThree = issueInfo.getIssueImagePathThree() + "/" + issueInfo.getIssueImageThreeName();
+        Log.d("data", "image path 2 edit issue " + pathTwo);
+        if (!(issueInfo.getIssueImageThreeName().equalsIgnoreCase("issueImageThree"))) {
             File file = new File(pathThree);
 
-            Bitmap bitmap=getImageFileFromSDCard(file);
+            Bitmap bitmap = getImageFileFromSDCard(file);
             imageViewIssueImageThreeEdit.setImageBitmap(bitmap);
             /*Glide.with(getActivity())// Download image from server set into categoryImage view
                     .load(fileTow)
@@ -401,12 +403,12 @@ public class EditIssue extends BaseFragment  {
 
         }
 
-        String pathFour=issueInfo.getIssueImagePathFour()+"/"+issueInfo.getIssueImageFourName();
-        Log.d("data","image path 2 edit issue "+pathTwo);
-        if(!(issueInfo.getIssueImageFourName() .equalsIgnoreCase("issueImageFour"))){
+        String pathFour = issueInfo.getIssueImagePathFour() + "/" + issueInfo.getIssueImageFourName();
+        Log.d("data", "image path 2 edit issue " + pathTwo);
+        if (!(issueInfo.getIssueImageFourName().equalsIgnoreCase("issueImageFour"))) {
             File file = new File(pathFour);
 
-            Bitmap bitmap=getImageFileFromSDCard(file);
+            Bitmap bitmap = getImageFileFromSDCard(file);
             imageViewIssueImageFourEdit.setImageBitmap(bitmap);
             /*Glide.with(getActivity())// Download image from server set into categoryImage view
                     .load(fileTow)
@@ -415,12 +417,12 @@ public class EditIssue extends BaseFragment  {
 
         }
 
-        String pathFive=issueInfo.getIssueImagePathFive()+"/"+issueInfo.getIssueImageFiveName();
-        Log.d("data","image path 2 edit issue "+pathTwo);
-        if(!(issueInfo.getIssueImageFiveName() .equalsIgnoreCase("issueImageFive"))){
+        String pathFive = issueInfo.getIssueImagePathFive() + "/" + issueInfo.getIssueImageFiveName();
+        Log.d("data", "image path 2 edit issue " + pathTwo);
+        if (!(issueInfo.getIssueImageFiveName().equalsIgnoreCase("issueImageFive"))) {
             File file = new File(pathFive);
 
-            Bitmap bitmap=getImageFileFromSDCard(file);
+            Bitmap bitmap = getImageFileFromSDCard(file);
             imageViewIssueImageFiveEdit.setImageBitmap(bitmap);
             /*Glide.with(getActivity())// Download image from server set into categoryImage view
                     .load(fileTow)
@@ -431,30 +433,30 @@ public class EditIssue extends BaseFragment  {
     }
 
     private void descriptionChCount(final EditText editTextIssueDescription) {
-        editTextIssueDescription.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Constant.charCount)});
+        editTextIssueDescription.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCount)});
         editTextIssueDescription.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 int length = editTextIssueDescription.length();
                 String charCount = String.valueOf(length);
-                Log.e("count",""+charCount);
+                Log.e("count", "" + charCount);
                 textViewIssueDesCount.setText(charCount);
-                if (s.length() > 0){
+                if (s.length() > 0) {
                     // position the text type in the left top corner
                     editTextIssueDescription.setGravity(Gravity.LEFT | Gravity.TOP);
-                }else{
+                } else {
                     // no text entered. Center the hint text.
                     editTextIssueDescription.setGravity(Gravity.CENTER);
                 }
-                int c=Integer.parseInt(charCount);
-                if(c == Constant.charCount){
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCount) {
                     textViewIssueDesCount.setTextColor(Color.parseColor("#FF0000"));
 
-                }
-                else{
+                } else {
                 }
             }
 
@@ -480,29 +482,29 @@ public class EditIssue extends BaseFragment  {
 
     private void issueTitleChCount(final EditText editTextIssueTitle) {
 
-        editTextIssueTitle.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Constant.charCountProjectName)});
+        editTextIssueTitle.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCountProjectName)});
         editTextIssueTitle.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 int length = editTextIssueTitle.length();
                 String charCount = String.valueOf(length);
-                Log.e("count",""+charCount);
+                Log.e("count", "" + charCount);
                 textViewIssueTitleCount.setText(charCount);
-                if (s.length() > 0){
+                if (s.length() > 0) {
                     // position the text type in the left top corner
                     editTextIssueTitle.setGravity(Gravity.LEFT | Gravity.TOP);
-                }else{
+                } else {
                     // no text entered. Center the hint text.
                     editTextIssueTitle.setGravity(Gravity.CENTER);
                 }
-                int c=Integer.parseInt(charCount);
-                if(c == Constant.charCount){
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCount) {
                     textViewIssueTitleCount.setTextColor(Color.parseColor("#FF0000"));
-                }
-                else{
+                } else {
                 }
             }
 
@@ -516,20 +518,18 @@ public class EditIssue extends BaseFragment  {
     }
 
 
-
-
     private void setItemInAutoCompleteTextView(AutoCompleteTextView autoCompleteTextViewAssignTo) {
-        List<Issue> assignToList=new ArrayList<>();
-        assignToList= LocalDatabase.getInstance().getAssignToFromIssueTable();
-        if(assignToList!=null && !assignToList.isEmpty()) {
-            autoCompleteTextViewAssignTo.setAdapter(new ArrayAdapter<Issue>(getActivity(),android.R.layout.simple_list_item_1, assignToList));
+        List<Issue> assignToList = new ArrayList<>();
+        assignToList = LocalDatabase.getInstance().getAssignToFromIssueTable();
+        if (assignToList != null && !assignToList.isEmpty()) {
+            autoCompleteTextViewAssignTo.setAdapter(new ArrayAdapter<Issue>(getActivity(), android.R.layout.simple_list_item_1, assignToList));
             autoCompleteTextViewAssignTo.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 @Override
                 public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                     Issue assignTo = (Issue) parent.getItemAtPosition(position);
-                    Log.d("setting",""+assignTo.getIssueAssignTo());
+                    Log.d("setting", "" + assignTo.getIssueAssignTo());
                     //assignToStr=assignTo.getIssueAssignTo();
-                    InputMethodManager in = (InputMethodManager)getActivity(). getSystemService(Context.INPUT_METHOD_SERVICE);
+                    InputMethodManager in = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                     in.hideSoftInputFromWindow(view.getApplicationWindowToken(), 0);
 
                 }
@@ -540,11 +540,11 @@ public class EditIssue extends BaseFragment  {
 
 
     private void setItemInProjectViseSpinner(final Spinner spinnerIssueProjectVise) {
-        Project obj=new Project();
+        Project obj = new Project();
         obj.setProjectName(getString(R.string.select_project));
-        projectInfoList= LocalDatabase.getInstance().getProject();
-        projectInfoList.add(0,obj);
-        if(projectInfoList!=null && !projectInfoList.isEmpty()){
+        projectInfoList = LocalDatabase.getInstance().getProject();
+        projectInfoList.add(0, obj);
+        if (projectInfoList != null && !projectInfoList.isEmpty()) {
             issueProjectTypeAdapter = new IssueProjectTypeAdapter(getActivity(),
                     R.layout.spinner_row_issue_type, R.id.textView_IssueType, projectInfoList);
         }
@@ -554,21 +554,22 @@ public class EditIssue extends BaseFragment  {
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 // projectName = spinnerIssueProjectVise.getSelectedItem().toString();
 
-                Project projectInfo=projectInfoList.get(i);
-                projectName=projectInfo.getProjectName();
-                projectId= String.valueOf(projectInfo.getProjectId());
-                Log.d("data","project id "+projectId+" "+projectName);
+                Project projectInfo = projectInfoList.get(i);
+                projectName = projectInfo.getProjectName();
+                projectId = String.valueOf(projectInfo.getProjectId());
+                Log.d("data", "project id " + projectId + " " + projectName);
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
 
             }
         });
 
-        if(!issueInfo.getProjectName().equalsIgnoreCase("")){
-            for(int i=0;i<projectInfoList.size();i++){
-                Project project=projectInfoList.get(i);
-                if(project.getProjectId()==issueInfo.getProjectId()){
+        if (!issueInfo.getProjectName().equalsIgnoreCase("")) {
+            for (int i = 0; i < projectInfoList.size(); i++) {
+                Project project = projectInfoList.get(i);
+                if (project.getProjectId() == issueInfo.getProjectId()) {
                     spinnerIssueProjectVise.setSelection(i);
                     break;
                 }
@@ -576,22 +577,21 @@ public class EditIssue extends BaseFragment  {
         }
 
 
-
     }
 
     public void setItemInIssueCategoryTypeSpinner() {
 
-        ManageTag obj=new ManageTag();
+        ManageTag obj = new ManageTag();
         obj.setName(getString(R.string.cat_other));
 
-        ManageTag objNot=new ManageTag();
+        ManageTag objNot = new ManageTag();
         objNot.setName(getString(R.string.notApplicable));
-        manageTagList= LocalDatabase.getInstance().getTag();
-        manageTagList.add(0,objNot);
-        manageTagList.add(manageTagList.size(),obj);
-        Log.d("data","manage tag "+manageTagList.size());
+        manageTagList = LocalDatabase.getInstance().getTag();
+        manageTagList.add(0, objNot);
+        manageTagList.add(manageTagList.size(), obj);
+        Log.d("data", "manage tag " + manageTagList.size());
 
-        if(manageTagList!=null && !manageTagList.isEmpty()){
+        if (manageTagList != null && !manageTagList.isEmpty()) {
             issueManageTagAdapter = new IssueManageTagAdapter(getActivity(),
                     R.layout.spinner_row_manage_tag, R.id.textView_ManageTagType, manageTagList);
         }
@@ -602,10 +602,11 @@ public class EditIssue extends BaseFragment  {
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 // projectName = spinnerIssueProjectVise.getSelectedItem().toString();
                 ManageTag type;
-                type=manageTagList.get(i);
-                categoryType=type.getName();
-                Log.d("data",""+projectId);
+                type = manageTagList.get(i);
+                categoryType = type.getName();
+                Log.d("data", "" + projectId);
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
 
@@ -613,10 +614,10 @@ public class EditIssue extends BaseFragment  {
         });
 
 
-        if(!issueCategory.equalsIgnoreCase("")){
-            for(int i=0;i<manageTagList.size();i++){
-                ManageTag tag=manageTagList.get(i);
-                if(tag.getName().toString().equalsIgnoreCase(issueCategory)){
+        if (!issueCategory.equalsIgnoreCase("")) {
+            for (int i = 0; i < manageTagList.size(); i++) {
+                ManageTag tag = manageTagList.get(i);
+                if (tag.getName().toString().equalsIgnoreCase(issueCategory)) {
                     // spinnerState.setSelection(i);
                     //  Log.d("setting","match = "+i+" "+obj.getText().toString()+" == "+state);
                     //position=i;
@@ -631,7 +632,7 @@ public class EditIssue extends BaseFragment  {
     public void setItemInIssueTypeSpinner() {
 
         List<ManageStatus> list = new ArrayList<>();
-        list= LocalDatabase.getInstance().getStatus();
+        list = LocalDatabase.getInstance().getStatus();
 
         issueStatusTypeAdapter = new IssueStatusTypeAdapter(getActivity(),
                 R.layout.spinner_row_issue_type, R.id.textView_IssueType, list);
@@ -643,9 +644,9 @@ public class EditIssue extends BaseFragment  {
 
                 issueType = spinnerIssueStatus.getSelectedItem().toString();
                 ManageStatus type;
-                type= finalList.get(i);
-                issueType= type.getName();
-                Log.d("data",""+issueType);
+                type = finalList.get(i);
+                issueType = type.getName();
+                Log.d("data", "" + issueType);
             }
 
             @Override
@@ -653,10 +654,10 @@ public class EditIssue extends BaseFragment  {
 
             }
         });
-        if(!issueStatus.equalsIgnoreCase("")){
-            for(int i=0;i<list.size();i++){
-                ManageStatus obj=list.get(i);
-                if(obj.getName().toString().equalsIgnoreCase(issueStatus)){
+        if (!issueStatus.equalsIgnoreCase("")) {
+            for (int i = 0; i < list.size(); i++) {
+                ManageStatus obj = list.get(i);
+                if (obj.getName().toString().equalsIgnoreCase(issueStatus)) {
                     // spinnerState.setSelection(i);
                     //  Log.d("setting","match = "+i+" "+obj.getText().toString()+" == "+state);
                     //position=i;
@@ -667,10 +668,10 @@ public class EditIssue extends BaseFragment  {
         }
 
 
-
     }
+
     public void setImageOnImageView(Bitmap bitmap) {
-        Log.d("data","imgae url "+bitmap.getByteCount());
+        Log.d("data", "imgae url " + bitmap.getByteCount());
     }
 
 
@@ -695,7 +696,7 @@ public class EditIssue extends BaseFragment  {
                     break;
 
                 case R.id.autocompleteTextViewAssignTo:
-                   // validateIssueAssignTo();
+                    // validateIssueAssignTo();
                     break;
 
                 case R.id.editText_IssueDescription:
@@ -704,7 +705,6 @@ public class EditIssue extends BaseFragment  {
             }
         }
     }
-
 
 
     @Override
@@ -726,67 +726,66 @@ public class EditIssue extends BaseFragment  {
 */
 
 
-   try{
-       settingGenCus=new GeneralCustomization();
-       settingGenCus=Util.getIssueLable(getActivity());
-       textViewLableAddnewIssueCreateDate.setEllipsize(TextUtils.TruncateAt.END);
-       textViewLableAddnewIssueCreateDate.setSingleLine(true);
-       textViewLableAddnewIssueDueDate.setEllipsize(TextUtils.TruncateAt.END);
-       textViewLableAddnewIssueDueDate.setSingleLine(true);
+        try {
+            settingGenCus = new GeneralCustomization();
+            settingGenCus = Util.getIssueLable(getActivity());
+            textViewLableAddnewIssueCreateDate.setEllipsize(TextUtils.TruncateAt.END);
+            textViewLableAddnewIssueCreateDate.setSingleLine(true);
+            textViewLableAddnewIssueDueDate.setEllipsize(TextUtils.TruncateAt.END);
+            textViewLableAddnewIssueDueDate.setSingleLine(true);
        /*textViewLableAddnewIssueCreateDate.setText(settingGenCus.getLabelRasidDate());
        textViewLableAddnewIssueDueDate.setText(settingGenCus.getLabelDueDate());
        inputTypeIssueAssignHint.setHint(settingGenCus.getLabelAssignTo());
        textViewLableAddnewIssueStatus.setText(settingGenCus.getLabelIssueLabel()+" Status");
        textViewAddnewIssueTitle.setText("Edit "+settingGenCus.getLabelIssueLabel());
 */
-       textViewLableAddnewIssueCreateDate.setText(getString(R.string.raised_date));
-       textViewLableAddnewIssueDueDate.setText(getString(R.string.due_date));
-       inputTypeIssueAssignHint.setHint(getString(R.string.Assign_to));
-       String addNewIssueStatus = getString(R.string.snag) + " "+getString(R.string.status);
-       textViewLableAddnewIssueStatus.setText(addNewIssueStatus);
-       String addNewIssueTitle = getString(R.string.edit)+" " + getString(R.string.snag);
-       textViewAddnewIssueTitle.setText(addNewIssueTitle);
+            textViewLableAddnewIssueCreateDate.setText(getString(R.string.raised_date));
+            textViewLableAddnewIssueDueDate.setText(getString(R.string.due_date));
+            inputTypeIssueAssignHint.setHint(getString(R.string.Assign_to));
+            String addNewIssueStatus = getString(R.string.snag) + " " + getString(R.string.status);
+            textViewLableAddnewIssueStatus.setText(addNewIssueStatus);
+            String addNewIssueTitle = getString(R.string.edit) + " " + getString(R.string.snag);
+            textViewAddnewIssueTitle.setText(addNewIssueTitle);
 
-       String issueCreationDate= Util.getDateWithFormat(settingGenCus.getLabelDateFormat(),issueInfo.getIssueDateRaised());
-       String issueDueDate= Util.getDateWithFormat(settingGenCus.getLabelDateFormat(),issueInfo.getIssueDateFix());
+            String issueCreationDate = Util.getDateWithFormat(settingGenCus.getLabelDateFormat(), issueInfo.getIssueDateRaised());
+            String issueDueDate = Util.getDateWithFormat(settingGenCus.getLabelDateFormat(), issueInfo.getIssueDateFix());
 
-       textViewIssueDateRaised.setText(issueCreationDate);
-       textViewIssueDateFix.setText(issueDueDate);
+            textViewIssueDateRaised.setText(issueCreationDate);
+            textViewIssueDateFix.setText(issueDueDate);
 
-       String addImageSingleOrMultiple=settingGenCus.getAddSingleImage();
-       if(addImageSingleOrMultiple.equalsIgnoreCase("false")){
-           Log.d("data","add single image");
-          // LinearLayout llMain= (LinearLayout)view.findViewById(R.id.ll_MainIssueImageLayout);
-           linearimageupload1.setVisibility(View.VISIBLE);
-           textViewLabelPhoto1.setVisibility(View.GONE);
-           linearimageupload2.setVisibility(View.GONE);
-           linearimageupload3.setVisibility(View.GONE);
-           linearimageupload4.setVisibility(View.GONE);
-           linearimageupload5.setVisibility(View.GONE);
-         //  onemorelayout.setHorizontalGravity(Gravity.CENTER);
-           FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.MATCH_PARENT);
-           params.gravity = Gravity.CENTER_HORIZONTAL;
-           onemorelayout.setLayoutParams(params);
+            String addImageSingleOrMultiple = settingGenCus.getAddSingleImage();
+            if (addImageSingleOrMultiple.equalsIgnoreCase("false")) {
+                Log.d("data", "add single image");
+                // LinearLayout llMain= (LinearLayout)view.findViewById(R.id.ll_MainIssueImageLayout);
+                linearimageupload1.setVisibility(View.VISIBLE);
+                textViewLabelPhoto1.setVisibility(View.GONE);
+                linearimageupload2.setVisibility(View.GONE);
+                linearimageupload3.setVisibility(View.GONE);
+                linearimageupload4.setVisibility(View.GONE);
+                linearimageupload5.setVisibility(View.GONE);
+                //  onemorelayout.setHorizontalGravity(Gravity.CENTER);
+                FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.MATCH_PARENT);
+                params.gravity = Gravity.CENTER_HORIZONTAL;
+                onemorelayout.setLayoutParams(params);
 
-       }else{
-           Log.d("data","add multiple image");
-           linearimageupload1.setVisibility(View.VISIBLE);
-           textViewLabelPhoto1.setVisibility(View.VISIBLE);
-           linearimageupload2.setVisibility(View.VISIBLE);
-           linearimageupload3.setVisibility(View.VISIBLE);
-           linearimageupload4.setVisibility(View.VISIBLE);
-           linearimageupload5.setVisibility(View.VISIBLE);
-          // onemorelayout.setHorizontalGravity(Gravity.START);
-           FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.MATCH_PARENT);
-           params.gravity = Gravity.START;
-           onemorelayout.setLayoutParams(params);
-       }
+            } else {
+                Log.d("data", "add multiple image");
+                linearimageupload1.setVisibility(View.VISIBLE);
+                textViewLabelPhoto1.setVisibility(View.VISIBLE);
+                linearimageupload2.setVisibility(View.VISIBLE);
+                linearimageupload3.setVisibility(View.VISIBLE);
+                linearimageupload4.setVisibility(View.VISIBLE);
+                linearimageupload5.setVisibility(View.VISIBLE);
+                // onemorelayout.setHorizontalGravity(Gravity.START);
+                FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.MATCH_PARENT);
+                params.gravity = Gravity.START;
+                onemorelayout.setLayoutParams(params);
+            }
 
 
+        } catch (Exception e) {
 
-   }catch (Exception e){
-
-   }
+        }
 
     }
 
@@ -821,20 +820,20 @@ public class EditIssue extends BaseFragment  {
 
 
         //Toast.makeText(getActivity(), "Thank You!", Toast.LENGTH_SHORT).show();
-        String title=editTextIssueTitle.getText().toString().trim();
-        String issueTitle =  title.replaceAll("/","");
+        String title = editTextIssueTitle.getText().toString().trim();
+        String issueTitle = title.replaceAll("/", "");
         String issueAssignTo = autocompleteTextViewAssignTo.getText().toString();
-        String issueStatus=issueType;
-        String issueCategory=categoryType;
-      //  String issueDateRaised=issueInfo.getIssueDateRaised();
-      //  String issueDateFix=issueInfo.getIssueDateFix();
-        String issueDis=editTextIssueDescription.getText().toString().trim();
-        String issueDateRaised=textViewIssueDateRaised.getText().toString();
-        String issueDateRaisedDMYFormat=Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(),issueDateRaised);
-        String issueDateFix=textViewIssueDateFix.getText().toString().trim();
-        String issueDateFixDMYFormat=Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(),issueDateFix);
+        String issueStatus = issueType;
+        String issueCategory = categoryType;
+        //  String issueDateRaised=issueInfo.getIssueDateRaised();
+        //  String issueDateFix=issueInfo.getIssueDateFix();
+        String issueDis = editTextIssueDescription.getText().toString().trim();
+        String issueDateRaised = textViewIssueDateRaised.getText().toString();
+        String issueDateRaisedDMYFormat = Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(), issueDateRaised);
+        String issueDateFix = textViewIssueDateFix.getText().toString().trim();
+        String issueDateFixDMYFormat = Util.convertDateDDMMYY(settingGenCus.getLabelDateFormat(), issueDateFix);
         String issueReferenceNumber = editTextIssueReference.getText().toString().trim();
-        new InsertIssueInfoTask().execute("edit_issue",issueTitle,issueAssignTo,issueStatus,issueCategory,issueDateRaisedDMYFormat,issueDateFixDMYFormat,issueDis,issueReferenceNumber);
+        new InsertIssueInfoTask().execute("edit_issue", issueTitle, issueAssignTo, issueStatus, issueCategory, issueDateRaisedDMYFormat, issueDateFixDMYFormat, issueDis, issueReferenceNumber);
 
 
     }
@@ -843,7 +842,7 @@ public class EditIssue extends BaseFragment  {
     private boolean validateIssueName() {
         if (editTextIssueTitle.getText().toString().trim().isEmpty()) {
             errorIssueName.setText(getString(R.string.err_msg_issue_title));
-           // requestFocus(editTextIssueTitle);
+            // requestFocus(editTextIssueTitle);
             editTextIssueTitle.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -857,8 +856,8 @@ public class EditIssue extends BaseFragment  {
 
     private boolean validateIssueAssignTo() {
         if (autocompleteTextViewAssignTo.getText().toString().trim().isEmpty()) {
-           // errorIssueAssignTo.setText(getString(R.string.err_msg_issue_assign_tp));
-           // requestFocus(autocompleteTextViewAssignTo);
+            // errorIssueAssignTo.setText(getString(R.string.err_msg_issue_assign_tp));
+            // requestFocus(autocompleteTextViewAssignTo);
             autocompleteTextViewAssignTo.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -873,8 +872,8 @@ public class EditIssue extends BaseFragment  {
 
     private boolean validateIssueDes() {
         if (editTextIssueDescription.getText().toString().trim().isEmpty()) {
-           // errorIssueDes.setText(getString(R.string.err_msg_issue_des));
-           // requestFocus(editTextIssueDescription);
+            // errorIssueDes.setText(getString(R.string.err_msg_issue_des));
+            // requestFocus(editTextIssueDescription);
             editTextIssueDescription.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -885,7 +884,6 @@ public class EditIssue extends BaseFragment  {
 
         return true;
     }
-
 
 
     @OnClick({R.id.editText_IssueDateRaised, R.id.editText_IssueDateFix,
@@ -902,27 +900,27 @@ public class EditIssue extends BaseFragment  {
             R.id.imageView_DeleteIssueFourImage, R.id.imageView_DeleteIssueFiveImage,
 
             R.id.imageView_EditIssueOneImage,
-            R.id.imageView_EditIssueTwoImage,R.id.imageView_EditIssueThreeImage,
-            R.id.imageView_EditIssueFourImage,R.id.imageView_EditIssueFiveImage,
+            R.id.imageView_EditIssueTwoImage, R.id.imageView_EditIssueThreeImage,
+            R.id.imageView_EditIssueFourImage, R.id.imageView_EditIssueFiveImage,
 
-            R.id.ll_AddNewIssueDb,R.id.ll_BackAddNewIssue})
+            R.id.ll_AddNewIssueDb, R.id.ll_BackAddNewIssue})
     public void onClick(View view) {
         try {
 
             switch (view.getId()) {
                 case R.id.editText_IssueDateRaised:
-                    Log.d("data","raisd");
+                    Log.d("data", "raisd");
                     setIssueRaisedDate("create");
                     break;
 
                 case R.id.editText_IssueDateFix:
-                    Log.d("data","rix");
+                    Log.d("data", "rix");
                     setIssueRaisedDate("fix");
                     break;
 
                 case R.id.imageView_CaptureIssueOneImgeByGallery:
-                    captureType="CaptureIssueOneByGallery";
-                    Util.hideSoftKeyBoard(getActivity(),view);
+                    captureType = "CaptureIssueOneByGallery";
+                    Util.hideSoftKeyBoard(getActivity(), view);
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                         requestPermission();
@@ -935,15 +933,15 @@ public class EditIssue extends BaseFragment  {
                 case R.id.imageView_CaptureIssueTwoImageByGallery:
                     //Util.hideSoftKeyBoard(getActivity(),view);
 
-                    captureType="CaptureIssueTwoByGallery";
-                    if(!issueImageOneName.equalsIgnoreCase("issueImageOne") || !dbImageFileNameOne.equalsIgnoreCase("issueImageOne")) {
+                    captureType = "CaptureIssueTwoByGallery";
+                    if (!issueImageOneName.equalsIgnoreCase("issueImageOne") || !dbImageFileNameOne.equalsIgnoreCase("issueImageOne")) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
 
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.first, Toast.LENGTH_SHORT).show();
 
                     }
@@ -953,15 +951,15 @@ public class EditIssue extends BaseFragment  {
                 case R.id.imageView_CaptureIssueThreeImgeByGallery:
                     //Util.hideSoftKeyBoard(getActivity(),view);
 
-                    captureType="CaptureIssueThreeByGallery";
-                    if(!issueImageTwoName.equalsIgnoreCase("issueImageTwo") || !dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")) {
+                    captureType = "CaptureIssueThreeByGallery";
+                    if (!issueImageTwoName.equalsIgnoreCase("issueImageTwo") || !dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
 
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.second, Toast.LENGTH_SHORT).show();
 
                     }
@@ -971,15 +969,15 @@ public class EditIssue extends BaseFragment  {
                 case R.id.imageView_CaptureIssueFourImgeByGallery:
                     //Util.hideSoftKeyBoard(getActivity(),view);
 
-                    captureType="CaptureIssueFourByGallery";
-                    if(!issueImageThreeName.equalsIgnoreCase("issueImageThree") || !dbImageFileNameThree.equalsIgnoreCase("issueImageThree")) {
+                    captureType = "CaptureIssueFourByGallery";
+                    if (!issueImageThreeName.equalsIgnoreCase("issueImageThree") || !dbImageFileNameThree.equalsIgnoreCase("issueImageThree")) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
 
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.third, Toast.LENGTH_SHORT).show();
 
                     }
@@ -989,15 +987,15 @@ public class EditIssue extends BaseFragment  {
                 case R.id.imageView_CaptureIssueFiveImgeByGallery:
                     //Util.hideSoftKeyBoard(getActivity(),view);
 
-                    captureType="CaptureIssueFiveByGallery";
-                    if(!issueImageFourName.equalsIgnoreCase("issueImageFour") || !dbImageFileNameFour.equalsIgnoreCase("issueImageFour")) {
+                    captureType = "CaptureIssueFiveByGallery";
+                    if (!issueImageFourName.equalsIgnoreCase("issueImageFour") || !dbImageFileNameFour.equalsIgnoreCase("issueImageFour")) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
 
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.fourth, Toast.LENGTH_SHORT).show();
 
                     }
@@ -1005,9 +1003,9 @@ public class EditIssue extends BaseFragment  {
                     break;
 
                 case R.id.imageView_CaptureIssueOneImgeByCamera:
-                   // Util.hideSoftKeyBoard(getActivity(),view);
+                    // Util.hideSoftKeyBoard(getActivity(),view);
 
-                    captureType="CaptureIssueOneByCamera";
+                    captureType = "CaptureIssueOneByCamera";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                         requestPermission();
                     } else {
@@ -1017,17 +1015,17 @@ public class EditIssue extends BaseFragment  {
 
 
                 case R.id.imageView_CaptureIssueTwoImageByCamera:
-                   // Util.hideKeyBoard(getActivity());
-                    captureType="CaptureIssueTwoByCamera";
+                    // Util.hideKeyBoard(getActivity());
+                    captureType = "CaptureIssueTwoByCamera";
 
-                    if(!issueImageOneName.equalsIgnoreCase("issueImageOne") || !dbImageFileNameOne.equalsIgnoreCase("issueImageOne")) {
+                    if (!issueImageOneName.equalsIgnoreCase("issueImageOne") || !dbImageFileNameOne.equalsIgnoreCase("issueImageOne")) {
 
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.first, Toast.LENGTH_SHORT).show();
 
                     }
@@ -1035,16 +1033,16 @@ public class EditIssue extends BaseFragment  {
 
                 case R.id.imageView_CaptureIssueThreeImgeByCamera:
                     // Util.hideKeyBoard(getActivity());
-                    captureType="CaptureIssueThreeByCamera";
+                    captureType = "CaptureIssueThreeByCamera";
 
-                    if(!issueImageTwoName.equalsIgnoreCase("issueImageTwo") || !dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")) {
+                    if (!issueImageTwoName.equalsIgnoreCase("issueImageTwo") || !dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")) {
 
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.second, Toast.LENGTH_SHORT).show();
 
                     }
@@ -1052,16 +1050,16 @@ public class EditIssue extends BaseFragment  {
 
                 case R.id.imageView_CaptureIssueFourImgeByCamera:
                     // Util.hideKeyBoard(getActivity());
-                    captureType="CaptureIssueFourByCamera";
+                    captureType = "CaptureIssueFourByCamera";
 
-                    if(!issueImageThreeName.equalsIgnoreCase("issueImageThree") || !dbImageFileNameThree.equalsIgnoreCase("issueImageThree")) {
+                    if (!issueImageThreeName.equalsIgnoreCase("issueImageThree") || !dbImageFileNameThree.equalsIgnoreCase("issueImageThree")) {
 
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.third, Toast.LENGTH_SHORT).show();
 
                     }
@@ -1069,29 +1067,29 @@ public class EditIssue extends BaseFragment  {
 
                 case R.id.imageView_CaptureIssueFiveImgeByCamera:
                     // Util.hideKeyBoard(getActivity());
-                    captureType="CaptureIssueFiveByCamera";
+                    captureType = "CaptureIssueFiveByCamera";
 
-                    if(!issueImageFourName.equalsIgnoreCase("issueImageFour") || !dbImageFileNameFour.equalsIgnoreCase("issueImageFour")) {
+                    if (!issueImageFourName.equalsIgnoreCase("issueImageFour") || !dbImageFileNameFour.equalsIgnoreCase("issueImageFour")) {
 
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             requestPermission();
                         } else {
                             loadProjectImage();
                         }
-                    }else{
+                    } else {
                         Toast.makeText(getActivity(), R.string.fourth, Toast.LENGTH_SHORT).show();
 
                     }
                     break;
 
                 case R.id.ll_AddNewIssueDb:
-                   // Util.hideSoftKeyBoard(getActivity(),view);
+                    // Util.hideSoftKeyBoard(getActivity(),view);
                     submitForm();
                     break;
 
 
                 case R.id.ll_BackAddNewIssue:
-                  //  Util.hideSoftKeyBoard(getActivity(),view);
+                    //  Util.hideSoftKeyBoard(getActivity(),view);
                     if (getActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
                         getActivity().getSupportFragmentManager().popBackStackImmediate();
                     }
@@ -1099,13 +1097,13 @@ public class EditIssue extends BaseFragment  {
 
 
                 case R.id.imageView_DeleteIssueOneImage:
-                          deleteIssueImage1();
-                          break;
+                    deleteIssueImage1();
+                    break;
 
 
                 case R.id.imageView_DeleteIssueTwoImage:
-                          deleteIssueImage2();
-                          break;
+                    deleteIssueImage2();
+                    break;
 
                 case R.id.imageView_DeleteIssueThreeImage:
                     deleteIssueImage3();
@@ -1121,20 +1119,20 @@ public class EditIssue extends BaseFragment  {
 
 
                 case R.id.imageView_EditIssueOneImage:
-                    Log.d("data","EditIssueOneImage");
-                    captureType="NoCaptureType";
-                    if(dbImageFileNameOne.equalsIgnoreCase("issueImageOne") && issueImageOneName.equalsIgnoreCase("issueImageOne") ){
+                    Log.d("data", "EditIssueOneImage");
+                    captureType = "NoCaptureType";
+                    if (dbImageFileNameOne.equalsIgnoreCase("issueImageOne") && issueImageOneName.equalsIgnoreCase("issueImageOne")) {
                         Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
-                    }else{
+                    } else {
                         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-                        myIntent.putExtra("from","EditIssueDetail");
-                        myIntent.putExtra("image","image1");
-                        myIntent.putExtra("edit","yes");
-                        myIntent.putExtra("image_path","no_image_path");
-                        myIntent.putExtra("name",dbImageFileNameOne);
-                        String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),dbImageFileNameOne);
-                        myIntent.putExtra("filePath",imageStorePath);
+                        myIntent.putExtra("from", "EditIssueDetail");
+                        myIntent.putExtra("image", "image1");
+                        myIntent.putExtra("edit", "yes");
+                        myIntent.putExtra("image_path", "no_image_path");
+                        myIntent.putExtra("name", dbImageFileNameOne);
+                        String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), dbImageFileNameOne);
+                        myIntent.putExtra("filePath", imageStorePath);
 
                         getActivity().startActivity(myIntent);
                         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -1144,21 +1142,21 @@ public class EditIssue extends BaseFragment  {
 
 
                 case R.id.imageView_EditIssueTwoImage:
-                    Log.d("data","EditIssueTwoImage");
-                    captureType="NoCaptureType";
-                    Log.d("data","EditIssueTwoImage"+dbImageFileNameTwo+" "+issueImageTwoName);
-                    if(dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")  && issueImageTwoName.equalsIgnoreCase("issueImageTwo") ){
+                    Log.d("data", "EditIssueTwoImage");
+                    captureType = "NoCaptureType";
+                    Log.d("data", "EditIssueTwoImage" + dbImageFileNameTwo + " " + issueImageTwoName);
+                    if (dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo") && issueImageTwoName.equalsIgnoreCase("issueImageTwo")) {
                         Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
-                    }else{
+                    } else {
                         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-                        myIntent.putExtra("from","EditIssueDetail");
-                        myIntent.putExtra("image","image2");
-                        myIntent.putExtra("edit","yes");
-                        myIntent.putExtra("image_path","no_image_path");
-                        myIntent.putExtra("name",dbImageFileNameTwo);
-                        String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),dbImageFileNameTwo);
-                        myIntent.putExtra("filePath",imageStorePath);
+                        myIntent.putExtra("from", "EditIssueDetail");
+                        myIntent.putExtra("image", "image2");
+                        myIntent.putExtra("edit", "yes");
+                        myIntent.putExtra("image_path", "no_image_path");
+                        myIntent.putExtra("name", dbImageFileNameTwo);
+                        String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), dbImageFileNameTwo);
+                        myIntent.putExtra("filePath", imageStorePath);
 
                         getActivity().startActivity(myIntent);
                         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -1167,21 +1165,21 @@ public class EditIssue extends BaseFragment  {
                     break;
 
                 case R.id.imageView_EditIssueThreeImage:
-                    Log.d("data","EditIssueTwoImage");
-                    captureType="NoCaptureType";
-                    Log.d("data","EditIssueTwoImage"+dbImageFileNameTwo+" "+issueImageTwoName);
-                    if(dbImageFileNameThree.equalsIgnoreCase("issueImageThree")  && issueImageThreeName.equalsIgnoreCase("issueImageThree") ){
+                    Log.d("data", "EditIssueTwoImage");
+                    captureType = "NoCaptureType";
+                    Log.d("data", "EditIssueTwoImage" + dbImageFileNameTwo + " " + issueImageTwoName);
+                    if (dbImageFileNameThree.equalsIgnoreCase("issueImageThree") && issueImageThreeName.equalsIgnoreCase("issueImageThree")) {
                         Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
-                    }else{
+                    } else {
                         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-                        myIntent.putExtra("from","EditIssueDetail");
-                        myIntent.putExtra("image","image3");
-                        myIntent.putExtra("edit","yes");
-                        myIntent.putExtra("image_path","no_image_path");
-                        myIntent.putExtra("name",dbImageFileNameThree);
-                        String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),dbImageFileNameThree);
-                        myIntent.putExtra("filePath",imageStorePath);
+                        myIntent.putExtra("from", "EditIssueDetail");
+                        myIntent.putExtra("image", "image3");
+                        myIntent.putExtra("edit", "yes");
+                        myIntent.putExtra("image_path", "no_image_path");
+                        myIntent.putExtra("name", dbImageFileNameThree);
+                        String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), dbImageFileNameThree);
+                        myIntent.putExtra("filePath", imageStorePath);
 
                         getActivity().startActivity(myIntent);
                         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -1190,21 +1188,21 @@ public class EditIssue extends BaseFragment  {
                     break;
 
                 case R.id.imageView_EditIssueFourImage:
-                    Log.d("data","EditIssueTwoImage");
-                    captureType="NoCaptureType";
-                    Log.d("data","EditIssueTwoImage"+dbImageFileNameTwo+" "+issueImageTwoName);
-                    if(dbImageFileNameFour.equalsIgnoreCase("issueImageFour")  && issueImageFourName.equalsIgnoreCase("issueImageFour") ){
+                    Log.d("data", "EditIssueTwoImage");
+                    captureType = "NoCaptureType";
+                    Log.d("data", "EditIssueTwoImage" + dbImageFileNameTwo + " " + issueImageTwoName);
+                    if (dbImageFileNameFour.equalsIgnoreCase("issueImageFour") && issueImageFourName.equalsIgnoreCase("issueImageFour")) {
                         Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
-                    }else{
+                    } else {
                         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-                        myIntent.putExtra("from","EditIssueDetail");
-                        myIntent.putExtra("image","image4");
-                        myIntent.putExtra("edit","yes");
-                        myIntent.putExtra("image_path","no_image_path");
-                        myIntent.putExtra("name",dbImageFileNameFour);
-                        String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),dbImageFileNameFour);
-                        myIntent.putExtra("filePath",imageStorePath);
+                        myIntent.putExtra("from", "EditIssueDetail");
+                        myIntent.putExtra("image", "image4");
+                        myIntent.putExtra("edit", "yes");
+                        myIntent.putExtra("image_path", "no_image_path");
+                        myIntent.putExtra("name", dbImageFileNameFour);
+                        String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), dbImageFileNameFour);
+                        myIntent.putExtra("filePath", imageStorePath);
 
                         getActivity().startActivity(myIntent);
                         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -1213,30 +1211,27 @@ public class EditIssue extends BaseFragment  {
                     break;
 
                 case R.id.imageView_EditIssueFiveImage:
-                    Log.d("data","EditIssueTwoImage");
-                    captureType="NoCaptureType";
-                    Log.d("data","EditIssueTwoImage"+dbImageFileNameTwo+" "+issueImageTwoName);
-                    if(dbImageFileNameFive.equalsIgnoreCase("issueImageFive")  && issueImageFiveName.equalsIgnoreCase("issueImageFive") ){
+                    Log.d("data", "EditIssueTwoImage");
+                    captureType = "NoCaptureType";
+                    Log.d("data", "EditIssueTwoImage" + dbImageFileNameTwo + " " + issueImageTwoName);
+                    if (dbImageFileNameFive.equalsIgnoreCase("issueImageFive") && issueImageFiveName.equalsIgnoreCase("issueImageFive")) {
                         Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
-                    }else{
+                    } else {
                         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-                        myIntent.putExtra("from","EditIssueDetail");
-                        myIntent.putExtra("image","image5");
-                        myIntent.putExtra("edit","yes");
-                        myIntent.putExtra("image_path","no_image_path");
-                        myIntent.putExtra("name",dbImageFileNameFive);
-                        String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),dbImageFileNameFive);
-                        myIntent.putExtra("filePath",imageStorePath);
+                        myIntent.putExtra("from", "EditIssueDetail");
+                        myIntent.putExtra("image", "image5");
+                        myIntent.putExtra("edit", "yes");
+                        myIntent.putExtra("image_path", "no_image_path");
+                        myIntent.putExtra("name", dbImageFileNameFive);
+                        String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), dbImageFileNameFive);
+                        myIntent.putExtra("filePath", imageStorePath);
 
                         getActivity().startActivity(myIntent);
                         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
 
                     }
                     break;
-
-
-
 
 
             }
@@ -1246,27 +1241,27 @@ public class EditIssue extends BaseFragment  {
     }
 
     private void deleteIssueImage1() {
-        Log.d("data","deleteIssueImage1 "+dbImageFileNameOne);
+        Log.d("data", "deleteIssueImage1 " + dbImageFileNameOne);
 
-        if(!dbImageFileNameOne.isEmpty() && !dbImageFileNameOne.equalsIgnoreCase("issueImageOne")){
+        if (!dbImageFileNameOne.isEmpty() && !dbImageFileNameOne.equalsIgnoreCase("issueImageOne")) {
 
-            Issue obj=new Issue();
+            Issue obj = new Issue();
             obj.setIssueId(issueInfo.getIssueId());
             obj.setIssueImageOneName("issueImageOne");
             LocalDatabase.getInstance().deleteIssueOneImage(obj);
             imageViewIssueImageOneEdit.setImageResource(R.drawable.no_image);
-            String deleteImageOne=issueInfo.getIssueImagePathOne()+"/"+dbImageFileNameOne;
-            Log.d("data","image path "+path);
+            String deleteImageOne = issueInfo.getIssueImagePathOne() + "/" + dbImageFileNameOne;
+            Log.d("data", "image path " + path);
             deleteOldImageFile(deleteImageOne);
-            dbImageFileNameOne="issueImageOne";
-            issueImageOneName="issueImageOne";
-        }else{
+            dbImageFileNameOne = "issueImageOne";
+            issueImageOneName = "issueImageOne";
+        } else {
 
-            if(!issueImageOneName.equalsIgnoreCase("issueImageOne") ){
-                Log.d("data","delete local image"+issueImageOneName);
+            if (!issueImageOneName.equalsIgnoreCase("issueImageOne")) {
+                Log.d("data", "delete local image" + issueImageOneName);
                 imageViewIssueImageOneEdit.setImageResource(R.drawable.no_image);
-                issueImageOneName="issueImageOne";
-            }else{
+                issueImageOneName = "issueImageOne";
+            } else {
                 Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
             }
@@ -1275,28 +1270,27 @@ public class EditIssue extends BaseFragment  {
     }
 
 
-
     private void deleteIssueImage2() {
 
-        if(!dbImageFileNameTwo.isEmpty() && !dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")){
+        if (!dbImageFileNameTwo.isEmpty() && !dbImageFileNameTwo.equalsIgnoreCase("issueImageTwo")) {
 
-            Issue obj=new Issue();
+            Issue obj = new Issue();
             obj.setIssueId(issueInfo.getIssueId());
             obj.setIssueImageTwoName("issueImageTwo");
             LocalDatabase.getInstance().deleteIssueTwoImage(obj);
             imageViewIssueImageTwoEdit.setImageResource(R.drawable.no_image);
-            String deleteImageTwo=issueInfo.getIssueImagePathTwo()+"/"+dbImageFileNameTwo;
-            Log.d("data","image path "+path);
+            String deleteImageTwo = issueInfo.getIssueImagePathTwo() + "/" + dbImageFileNameTwo;
+            Log.d("data", "image path " + path);
             deleteOldImageFile(deleteImageTwo);
-            dbImageFileNameTwo="issueImageTwo";
-            issueImageTwoName="issueImageTwo";
-        }else{
+            dbImageFileNameTwo = "issueImageTwo";
+            issueImageTwoName = "issueImageTwo";
+        } else {
 
-            if(!issueImageTwoName.equalsIgnoreCase("issueImageTwo") ){
-                Log.d("data","delete local image"+issueImageOneName);
+            if (!issueImageTwoName.equalsIgnoreCase("issueImageTwo")) {
+                Log.d("data", "delete local image" + issueImageOneName);
                 imageViewIssueImageTwoEdit.setImageResource(R.drawable.no_image);
-                issueImageTwoName="issueImageTwo";
-            }else{
+                issueImageTwoName = "issueImageTwo";
+            } else {
                 Toast.makeText(getActivity(), getString(R.string.no_image_available), Toast.LENGTH_SHORT).show();
 
             }
@@ -1384,13 +1378,14 @@ public class EditIssue extends BaseFragment  {
             }
         }
     }
+
     //Run time permission
     // is a public method that is used to request permissions. We can ask for multiple permissions by passing a string array of permissions.
     private void requestPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (getActivity().checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            if (getActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                    || getActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || getActivity().checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
                 requestPermissions(new String[]
                                 {
@@ -1414,9 +1409,9 @@ public class EditIssue extends BaseFragment  {
             case PERMISSION_REQUEST_CODE:
                 if (grantResults.length > 0 &&
 
-                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2]== PackageManager.PERMISSION_GRANTED) {
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED) {
                     loadProjectImage();
 
                 } else {
@@ -1500,7 +1495,7 @@ public class EditIssue extends BaseFragment  {
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
-            if(requestCode==SELECT_FILE){
+            if (requestCode == SELECT_FILE) {
                 if (data != null) {
                     onSelectFromGalleryResult(data);
                 }
@@ -1525,8 +1520,8 @@ public class EditIssue extends BaseFragment  {
         }*/
         path = data.getData();
         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-        myIntent.putExtra("image_path",path.toString());
-        myIntent.putExtra("from","EditIssueDetail");
+        myIntent.putExtra("image_path", path.toString());
+        myIntent.putExtra("from", "EditIssueDetail");
         getActivity().startActivity(myIntent);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
 
@@ -1536,11 +1531,10 @@ public class EditIssue extends BaseFragment  {
     }
 
 
-
     private void onCaptureImageResult(Intent data) {
         Intent myIntent = new Intent(getActivity(), IssueImageEdit.class);
-        myIntent.putExtra("image_path",path.toString());
-        myIntent.putExtra("from","EditIssueDetail");
+        myIntent.putExtra("image_path", path.toString());
+        myIntent.putExtra("from", "EditIssueDetail");
         startActivity(myIntent);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
 
@@ -1584,26 +1578,23 @@ public class EditIssue extends BaseFragment  {
     }
 
 
-
-
-
     private void setIssueRaisedDate(final String dateType) {
         Calendar now = Calendar.getInstance();
         DatePickerDialog dpd = DatePickerDialog.newInstance(new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePickerDialog view, int year, int monthOfYear, int dayOfMonth) {
-                String selectedtime =  dayOfMonth + "-" + (monthOfYear + 1) + "-" + year;
+                String selectedtime = dayOfMonth + "-" + (monthOfYear + 1) + "-" + year;
                 selectedtimetosend = selectedtime;
                 Calendar calendar = Calendar.getInstance();
                 calendar.set(year, monthOfYear, dayOfMonth);
                 // selecteddate = dayOfMonth + "-" + (monthOfYear + 1) + "-" + year;
-                String date=Util.changeDatePickerDateFormat(calendar.getTime(),settingGenCus.getLabelDateFormat());
+                String date = Util.changeDatePickerDateFormat(calendar.getTime(), settingGenCus.getLabelDateFormat());
 
-                if(dateType.equals("create")){
+                if (dateType.equals("create")) {
                     issueInfo.setIssueDateRaised(selectedtime);
                     textViewIssueDateRaised.setText(date);
                 }
-                if(dateType.equals("fix")){
+                if (dateType.equals("fix")) {
                     issueInfo.setIssueDateFix(selectedtime);
                     textViewIssueDateFix.setText(date);
                 }
@@ -1620,8 +1611,9 @@ public class EditIssue extends BaseFragment  {
             Toast.makeText(getContext(), "" + e.toString(), Toast.LENGTH_LONG).show();
         }
     }
-    private class InsertIssueInfoTask extends AsyncTask<String, Void,String> {
-        InsertIssueInfoTask(){
+
+    private class InsertIssueInfoTask extends AsyncTask<String, Void, String> {
+        InsertIssueInfoTask() {
         }
 
         @Override
@@ -1629,12 +1621,13 @@ public class EditIssue extends BaseFragment  {
             super.onPreExecute();
             showProgressDialog();
         }
+
         @Override
         protected String doInBackground(String... params) {
-            String val=params[0];
-            if(val.equals("edit_issue")){
+            String val = params[0];
+            if (val.equals("edit_issue")) {
 
-                Issue obj=new Issue();
+                Issue obj = new Issue();
                 obj.setIssueTitle(params[1]);
                 obj.setIssueAssignTo(params[2]);
                 obj.setIssueStatus(params[3]);
@@ -1643,153 +1636,148 @@ public class EditIssue extends BaseFragment  {
                 obj.setIssueDateFix(params[6]);
                 obj.setIssueDes(params[7]);
                 obj.setIssueReference(params[8]);
-               // obj.setIssueImageOneName(issueImageOneName);
-               // obj.setIssueImageTwoName(issueImageTwoName);
+                // obj.setIssueImageOneName(issueImageOneName);
+                // obj.setIssueImageTwoName(issueImageTwoName);
                 obj.setProjectId(Integer.parseInt(projectId));
                 obj.setProjectName(projectName);
                 obj.setIssueId(issueInfo.getIssueId());
 
-                Log.d("data","issueImageOneName = "+issueImageOneName);
-                Log.d("data","issueImageTwoName = "+issueImageTwoName);
+                Log.d("data", "issueImageOneName = " + issueImageOneName);
+                Log.d("data", "issueImageTwoName = " + issueImageTwoName);
 
-                if(!issueImageOneName.isEmpty() && !issueImageOneName.equalsIgnoreCase("issueImageOne")){
+                if (!issueImageOneName.isEmpty() && !issueImageOneName.equalsIgnoreCase("issueImageOne")) {
                     //   File photo = new File(Environment.getExternalStorageDirectory()+"/Site Inspection");
                     // Get image storage path
-                    String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),issueImageOneName);
-                    Log.d("data",""+imageStorePath);
+                    String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), issueImageOneName);
+                    Log.d("data", "" + imageStorePath);
                     File dir = new File(imageStorePath);
                     System.out.println(dir.toString());
                     obj.setIssueImagePathOne(imageStorePath);
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdirs();
                         storeImageOne(dir);
-                    }else{
+                    } else {
                         storeImageOne(dir);
                     }
                     obj.setIssueImageOneName(issueImageOneName);
 
-                    String deleteImageOne=issueInfo.getIssueImagePathOne()+"/"+dbImageFileNameOne;
-                    Log.d("data","image path "+path);
+                    String deleteImageOne = issueInfo.getIssueImagePathOne() + "/" + dbImageFileNameOne;
+                    Log.d("data", "image path " + path);
                     deleteOldImageFile(deleteImageOne);
-                }else{
+                } else {
                     obj.setIssueImageOneName(dbImageFileNameOne);
                     obj.setIssueImagePathOne(issueInfo.getIssueImagePathOne());
 
                 }
 
 
-
-
-                if(!issueImageTwoName.isEmpty() && !issueImageTwoName.equalsIgnoreCase("issueImageTwo")){
-                    Log.d("data","enter in issue image two "+issueImageTwoName);
+                if (!issueImageTwoName.isEmpty() && !issueImageTwoName.equalsIgnoreCase("issueImageTwo")) {
+                    Log.d("data", "enter in issue image two " + issueImageTwoName);
                     //    File photo = new File(Environment.getExternalStorageDirectory()+"/Site Inspection");
-                    String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),issueImageTwoName);
-                    Log.d("data",""+imageStorePath);
+                    String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), issueImageTwoName);
+                    Log.d("data", "" + imageStorePath);
                     obj.setIssueImagePathTwo(imageStorePath);
                     File dir = new File(imageStorePath);
                     System.out.println(dir.toString());
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdirs();
                         storeImageTwo(dir);
-                    }else{
+                    } else {
                         storeImageTwo(dir);
                     }
 
                     obj.setIssueImageTwoName(issueImageTwoName);
-                    String deleteImageTwo=issueInfo.getIssueImagePathTwo()+"/"+dbImageFileNameTwo;
-                    Log.d("data","image path "+path);
+                    String deleteImageTwo = issueInfo.getIssueImagePathTwo() + "/" + dbImageFileNameTwo;
+                    Log.d("data", "image path " + path);
                     deleteOldImageFile(deleteImageTwo);
 
-                }else{
+                } else {
                     obj.setIssueImageTwoName(dbImageFileNameTwo);
                     obj.setIssueImagePathTwo(issueInfo.getIssueImagePathTwo());
                 }
 
-                if(!issueImageThreeName.isEmpty() && !issueImageThreeName.equalsIgnoreCase("issueImageThree")){
-                    Log.d("data","enter in issue image two "+issueImageThreeName);
+                if (!issueImageThreeName.isEmpty() && !issueImageThreeName.equalsIgnoreCase("issueImageThree")) {
+                    Log.d("data", "enter in issue image two " + issueImageThreeName);
                     //    File photo = new File(Environment.getExternalStorageDirectory()+"/Site Inspection");
-                    String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),issueImageThreeName);
-                    Log.d("data",""+imageStorePath);
+                    String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), issueImageThreeName);
+                    Log.d("data", "" + imageStorePath);
                     obj.setIssueImagePathThree(imageStorePath);
                     File dir = new File(imageStorePath);
                     System.out.println(dir.toString());
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdirs();
                         storeImageThree(dir);
-                    }else{
+                    } else {
                         storeImageThree(dir);
                     }
 
                     obj.setIssueImageThreeName(issueImageThreeName);
-                    String deleteImageThree=issueInfo.getIssueImagePathThree()+"/"+dbImageFileNameThree;
-                    Log.d("data","image path "+path);
+                    String deleteImageThree = issueInfo.getIssueImagePathThree() + "/" + dbImageFileNameThree;
+                    Log.d("data", "image path " + path);
                     deleteOldImageFile(deleteImageThree);
 
-                }else{
+                } else {
                     obj.setIssueImageThreeName(dbImageFileNameThree);
                     obj.setIssueImagePathThree(issueInfo.getIssueImagePathThree());
                 }
 
-                if(!issueImageFourName.isEmpty() && !issueImageFourName.equalsIgnoreCase("issueImageFour")){
-                    Log.d("data","enter in issue image two "+issueImageFourName);
+                if (!issueImageFourName.isEmpty() && !issueImageFourName.equalsIgnoreCase("issueImageFour")) {
+                    Log.d("data", "enter in issue image two " + issueImageFourName);
                     //    File photo = new File(Environment.getExternalStorageDirectory()+"/Site Inspection");
-                    String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),issueImageFourName);
-                    Log.d("data",""+imageStorePath);
+                    String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), issueImageFourName);
+                    Log.d("data", "" + imageStorePath);
                     obj.setIssueImagePathFour(imageStorePath);
                     File dir = new File(imageStorePath);
                     System.out.println(dir.toString());
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdirs();
                         storeImageFour(dir);
-                    }else{
+                    } else {
                         storeImageFour(dir);
                     }
 
                     obj.setIssueImageFourName(issueImageFourName);
-                    String deleteImageFour=issueInfo.getIssueImagePathFour()+"/"+dbImageFileNameFour;
-                    Log.d("data","image path "+path);
+                    String deleteImageFour = issueInfo.getIssueImagePathFour() + "/" + dbImageFileNameFour;
+                    Log.d("data", "image path " + path);
                     deleteOldImageFile(deleteImageFour);
 
-                }else{
+                } else {
                     obj.setIssueImageFourName(dbImageFileNameFour);
                     obj.setIssueImagePathFour(issueInfo.getIssueImagePathFour());
                 }
 
-                if(!issueImageFiveName.isEmpty() && !issueImageFiveName.equalsIgnoreCase("issueImageFive")){
-                    Log.d("data","enter in issue image two "+issueImageFiveName);
+                if (!issueImageFiveName.isEmpty() && !issueImageFiveName.equalsIgnoreCase("issueImageFive")) {
+                    Log.d("data", "enter in issue image two " + issueImageFiveName);
                     //    File photo = new File(Environment.getExternalStorageDirectory()+"/Site Inspection");
-                    String imageStorePath=Util.getImageStorePath(getActivity(),settingGenCus.getInternalPath(),issueImageFiveName);
-                    Log.d("data",""+imageStorePath);
+                    String imageStorePath = Util.getImageStorePath(getActivity(), settingGenCus.getInternalPath(), issueImageFiveName);
+                    Log.d("data", "" + imageStorePath);
                     obj.setIssueImagePathFive(imageStorePath);
                     File dir = new File(imageStorePath);
                     System.out.println(dir.toString());
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdirs();
                         storeImageFive(dir);
-                    }else{
+                    } else {
                         storeImageFive(dir);
                     }
 
                     obj.setIssueImageFiveName(issueImageFiveName);
-                    String deleteImageFive=issueInfo.getIssueImagePathFive()+"/"+dbImageFileNameFive;
-                    Log.d("data","image path "+path);
+                    String deleteImageFive = issueInfo.getIssueImagePathFive() + "/" + dbImageFileNameFive;
+                    Log.d("data", "image path " + path);
                     deleteOldImageFile(deleteImageFive);
 
-                }else{
+                } else {
                     obj.setIssueImageFiveName(dbImageFileNameFive);
                     obj.setIssueImagePathFive(issueInfo.getIssueImagePathFive());
                 }
 
 
-
-
                 LocalDatabase.getInstance().editProjectIssueInfo(obj);
-                EditIssue.issueImageOneName="";
-                EditIssue.issueImageTwoName="";
-                EditIssue.issueImageThreeName="";
-                EditIssue.issueImageFourName="";
-                EditIssue.issueImageFiveName="";
-
+                EditIssue.issueImageOneName = "";
+                EditIssue.issueImageTwoName = "";
+                EditIssue.issueImageThreeName = "";
+                EditIssue.issueImageFourName = "";
+                EditIssue.issueImageFiveName = "";
 
 
             }
@@ -1797,13 +1785,12 @@ public class EditIssue extends BaseFragment  {
         }
 
 
-
         protected void onPostExecute(String result) {
             super.onPostExecute(result);
             dismissProgressDialog();
             Util.hideKeyBoard(getActivity());
             //  Util.showSnackBar(rootLayout, getString(R.string.successfully_inserted));
-            Toast.makeText(getActivity(), ""+getString(R.string.successfully_inserted), Toast.LENGTH_LONG).show();
+            Toast.makeText(getActivity(), "" + getString(R.string.successfully_inserted), Toast.LENGTH_LONG).show();
             Fragment fragment = getFragmentManager().findFragmentByTag("project_detail");
             if (fragment instanceof ProjectDetailFragment) {
                 ((ProjectDetailFragment) fragment).notifyFr("hello");
@@ -1811,13 +1798,13 @@ public class EditIssue extends BaseFragment  {
             FragmentManager fm = getActivity().getSupportFragmentManager();
             if (fm != null) {
                 List<Fragment> fragments = fm.getFragments();
-                for(int i=0;i<fragments.size() - 1;i++){
+                for (int i = 0; i < fragments.size() - 1; i++) {
                     Fragment obj = fragments.get(i);
 
-                    if(obj != null) {
+                    if (obj != null) {
                         // found the current fragment
                         // if you want to check for specific fragment class
-                        if(obj instanceof FragmentIssue) {
+                        if (obj instanceof FragmentIssue) {
                             // do something
                             ((FragmentIssue) obj).getIssueInfoListFromDatabase();
 
@@ -1828,7 +1815,7 @@ public class EditIssue extends BaseFragment  {
                 }
             }
             issueInsert = "yes";
-            Util.hideSoftKeyBoard(getActivity(),getView());
+            Util.hideSoftKeyBoard(getActivity(), getView());
             deleteTempFile();
             if (getActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
                 getActivity().getSupportFragmentManager().popBackStackImmediate();
@@ -1837,12 +1824,12 @@ public class EditIssue extends BaseFragment  {
     }
 
     private void deleteOldImageFile(String file) {
-        try{
-            File f= new File(file);
-            if(f.exists()){
+        try {
+            File f = new File(file);
+            if (f.exists()) {
                 f.delete();
             }
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
 
@@ -1850,14 +1837,12 @@ public class EditIssue extends BaseFragment  {
 
 
     private void deleteTempFile() {
-        String tempUri=Util.getTempUri(getActivity());
+        String tempUri = Util.getTempUri(getActivity());
         try {
             File dir = new File(tempUri);
-            if (dir.isDirectory())
-            {
+            if (dir.isDirectory()) {
                 String[] children = dir.list();
-                for (int i = 0; i < children.length; i++)
-                {
+                for (int i = 0; i < children.length; i++) {
                     new File(dir, children[i]).delete();
                 }
             }
@@ -1865,9 +1850,6 @@ public class EditIssue extends BaseFragment  {
 
         }
     }
-
-
-
 
 
     private void storeImageOne(File dir) {
@@ -1878,10 +1860,10 @@ public class EditIssue extends BaseFragment  {
         try {
             float MAX_IMAGE_SIZE = 800;
             output = new FileOutputStream(file);
-            if(bitmapOne.getWidth()>800){
+            if (bitmapOne.getWidth() > 800) {
                 Bitmap scaledBitmap = Util.scaleDown(bitmapOne, MAX_IMAGE_SIZE, true);
                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
-            }else{
+            } else {
                 bitmapOne.compress(Bitmap.CompressFormat.JPEG, 50, output);
             }
             output.flush();
@@ -1902,10 +1884,10 @@ public class EditIssue extends BaseFragment  {
         try {
             float MAX_IMAGE_SIZE = 800;
             output = new FileOutputStream(file);
-            if(bitmapTwo.getWidth()>800){
+            if (bitmapTwo.getWidth() > 800) {
                 Bitmap scaledBitmap = Util.scaleDown(bitmapTwo, MAX_IMAGE_SIZE, true);
                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
-            }else{
+            } else {
                 bitmapTwo.compress(Bitmap.CompressFormat.JPEG, 50, output);
             }
             output.flush();
@@ -1925,10 +1907,10 @@ public class EditIssue extends BaseFragment  {
         try {
             float MAX_IMAGE_SIZE = 800;
             output = new FileOutputStream(file);
-            if(bitmapThree.getWidth()>800){
+            if (bitmapThree.getWidth() > 800) {
                 Bitmap scaledBitmap = Util.scaleDown(bitmapThree, MAX_IMAGE_SIZE, true);
                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
-            }else{
+            } else {
                 bitmapThree.compress(Bitmap.CompressFormat.JPEG, 50, output);
             }
             output.flush();
@@ -1948,10 +1930,10 @@ public class EditIssue extends BaseFragment  {
         try {
             float MAX_IMAGE_SIZE = 800;
             output = new FileOutputStream(file);
-            if(bitmapFour.getWidth()>800){
+            if (bitmapFour.getWidth() > 800) {
                 Bitmap scaledBitmap = Util.scaleDown(bitmapFour, MAX_IMAGE_SIZE, true);
                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
-            }else{
+            } else {
                 bitmapFour.compress(Bitmap.CompressFormat.JPEG, 50, output);
             }
             output.flush();
@@ -1971,10 +1953,10 @@ public class EditIssue extends BaseFragment  {
         try {
             float MAX_IMAGE_SIZE = 800;
             output = new FileOutputStream(file);
-            if(bitmapFive.getWidth()>800){
+            if (bitmapFive.getWidth() > 800) {
                 Bitmap scaledBitmap = Util.scaleDown(bitmapFive, MAX_IMAGE_SIZE, true);
                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
-            }else{
+            } else {
                 bitmapFive.compress(Bitmap.CompressFormat.JPEG, 50, output);
             }
             output.flush();
@@ -1997,6 +1979,41 @@ public class EditIssue extends BaseFragment  {
     public void onStop() {
         super.onStop();
         //  EventBus.getDefault().unregister(this);
+    }
+
+    //add by megha
+    private void issueReferenceNoChCount(final EditText editTextIssueTitle) {
+
+        editTextIssueReference.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCountRefrenceNumber)});
+        editTextIssueReference.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                int length = editTextIssueReference.length();
+                String charCount = String.valueOf(length);
+                Log.e("count", "" + charCount);
+                textViewCountIssueReferenceNo.setText(charCount);
+                if (s.length() > 0) {
+                    // position the text type in the left top corner
+                    editTextIssueTitle.setGravity(Gravity.LEFT | Gravity.TOP);
+                } else {
+                    // no text entered. Center the hint text.
+                    editTextIssueTitle.setGravity(Gravity.LEFT);
+                }
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCountRefrenceNumber) {
+                    textViewCountIssueReferenceNo.setTextColor(Color.parseColor("#FF0000"));
+                } else {
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
     }
 
 }

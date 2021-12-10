@@ -160,8 +160,13 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
             viewHolder.textViewIssueStatusVal.setText(issueInfoList.get(position).getIssueStatus());
 
 
-            if(issueInfoList.get(position).getIssueReference() != null && !issueInfoList.get(position).getIssueReference().equalsIgnoreCase("null")){
+            if(!issueInfoList.get(position).getIssueReference().isEmpty() && issueInfoList.get(position).getIssueReference() != null && !issueInfoList.get(position).getIssueReference().equalsIgnoreCase("null")){
                 viewHolder.textViewIssueReferenceNumberVal.setText(issueInfoList.get(position).getIssueReference());
+                viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.VISIBLE);
+                viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.VISIBLE);
+            }else{
+                viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.GONE);
+                viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.GONE);
             }
 
             //File file = new File(Environment.getExternalStorageDirectory()+"/Site Inspection/"+issueInfoList.get(position).getIssueImageOneName());
@@ -296,6 +301,9 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
 
         @BindView(R.id.textView_IssueReferenceNumberVal)
         TextView textViewIssueReferenceNumberVal;
+
+        @BindView(R.id.textViewLabelIssueListReferenceNumber)
+        TextView textViewLabelIssueListReferenceNumber;
 
 
         public ViewHolder(View itemView) {

@@ -312,6 +312,12 @@
     <string name="spanish">spagnolo</string>
     <string name="french">francese</string>
     <string name="italian">italiano</string>
+
+    <string name="dutch">olandese</string>
+    <string name="portuguese">portoghese</string>
+    <string name="polish">Polacco</string>
+    <string name="swedish">svedese</string>
+
     <string name="change_language">Cambia lingua</string>
     <string name="total">Totale</string>
     <string name="reference_no">N. rif.</string>

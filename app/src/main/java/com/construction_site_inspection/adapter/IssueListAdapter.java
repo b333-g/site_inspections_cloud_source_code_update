@@ -197,9 +197,11 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 viewHolder.textViewIssueAssignToVal.setText(issueList.get( position).getIssueAssignTo());
                 viewHolder.textViewIssueStatusVal.setText(issueList.get( position).getIssueStatus());
 
-
-                if(issueList.get(position).getIssueReference() != null && !issueList.get(position).getIssueReference().equals("null")){
+                if(!issueInfo.getIssueReference().isEmpty() && issueList.get(position).getIssueReference() != null && !issueList.get(position).getIssueReference().equals("null")){
                     viewHolder.textViewIssueReferenceNumberVal.setText(issueList.get(position).getIssueReference());
+                }else{
+                    viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.GONE);
+                    viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.GONE);
                 }
 
 //                String path = issueInfo.getIssueImagePathOne() + "/" + issueInfo.getIssueImageOneName();
@@ -398,6 +400,9 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         @BindView(R.id.textView_IssueReferenceNumberVal)
         TextView textViewIssueReferenceNumberVal;
+
+        @BindView(R.id.textViewLabelIssueListReferenceNumber)
+        TextView textViewLabelIssueListReferenceNumber;
 
 
         public ViewHolder(View itemView) {

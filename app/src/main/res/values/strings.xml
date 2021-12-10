@@ -50,7 +50,6 @@
 
     <!-- Navigation Drawer menu labels -->
     <string name="nav_home">Home</string>
-
     <string name="activity_title_about_us">About Us</string>
     <string name="activity_title_privacy_policy">Privacy Policy</string>
     <string name="action_clear_all">Clear All</string>
@@ -343,6 +342,10 @@
     <string name="spanish">Spanish</string>
     <string name="french">French</string>
     <string name="italian">Italian</string>
+    <string name="dutch">Dutch</string>
+    <string name="portuguese">Portuguese</string>
+    <string name="polish">Polish</string>
+    <string name="swedish">Swedish</string>
     <string name="change_language">Change Language</string>
     <string name="total">Total</string>
     <string name="reference_no">Ref No.</string>

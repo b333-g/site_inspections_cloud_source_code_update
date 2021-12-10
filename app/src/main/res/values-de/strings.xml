@@ -125,7 +125,7 @@
     <string name="Default_Description">Standardbeschreibung</string>
     <string name="Assign_to">Zuweisen an</string>
     <!--Allgemeine Konfigurationseinstellungen-->
-    <string name="Issue"> Label/Name für Snagging/Issue/Punch-Liste</string>
+    <string name="Issue">Label/Name für Snagging/Issue/Punch-Liste</string>
     <string name="IssuePlural"> Label/Name für Snagging/Issue/Punch-Liste</string>
     <string name="Prepared_for">Vorbereitet für</string>
     <string name="Assign_to_general">Zuweisen an</string>
@@ -279,7 +279,7 @@ Sie die Grundkonfiguration ab.</string>
     <string name="pdf_footer_text">PDF-Fußzeilentext (Copyright)</string>
     <string name="support">Support</string>
     <string name="draw_your_signature_here">Zeichne hier deine Unterschrift</string>
-    <string name="clear">clear</string>
+    <string name="clear">klar</string>
     <string name="there_is_no_project_backup">Es gibt keine Projektsicherung</string>
     <string name="other">Sonstiges</string>
     <string name="delete">Löschen</string>
@@ -292,7 +292,7 @@ Sie die Grundkonfiguration ab.</string>
     <string name="site_location">Standortstandort</string>
     <string name="project_code">Projektcode</string>
     <string name="project_date">Projektdatum</string>
-    <string name="identified_issues"> Identifizierte Probleme</string>
+    <string name="identified_issues">Identifizierte Probleme</string>
     <string name="description">Beschreibung</string>
     <string name="snag">Hänge</string>
     <string name="snags">Snags</string>
@@ -317,6 +317,12 @@ Sie die Grundkonfiguration ab.</string>
     <string name="spanish">Spanisch</string>
     <string name="french">Französisch</string>
     <string name="italian">Italienisch</string>
+
+    <string name="dutch">Niederländisch</string>
+    <string name="portuguese">Portugiesisch</string>
+    <string name="polish">Polieren</string>
+    <string name="swedish">Schwedisch</string>
+
     <string name="change_language">Sprache ändern</string>
     <string name="total">Gesamt</string>
     <string name="reference_no">Ref-Nr.</string>

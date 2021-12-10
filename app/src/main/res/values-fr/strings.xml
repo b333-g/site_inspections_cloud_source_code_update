@@ -315,6 +315,12 @@ conception</string>
     <string name="spanish">espagnol</string>
     <string name="french">français</string>
     <string name="italian">italien</string>
+
+    <string name="dutch">Néerlandais</string>
+    <string name="portuguese">Portugais</string>
+    <string name="polish">polonais</string>
+    <string name="swedish">Suédois</string>
+
     <string name="change_language">Changer la langue</string>
     <string name="total">Le total</string>
     <string name="reference_no">N° de référence</string>

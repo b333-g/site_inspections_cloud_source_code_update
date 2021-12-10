@@ -1,74 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_margin="10dp"
     app:cardCornerRadius="12dp"
     app:cardElevation="1dp">
+
     <RelativeLayout
+        android:layout_width="match_parent"
         android:padding="@dimen/_10dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:id="@+id/ll1"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        >
+
+        <LinearLayout
+            android:id="@+id/ll1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/btnOk"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvLableChooseLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/choose_language"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textColor="@color/black_de" />
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/recyclerSearchable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:scrollbars="vertical"
+                tools:listitem="@layout/layout_choose_language_item" />
+
+        </LinearLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textAlignment="textStart"
-            android:textColor="@color/black_de"
-            android:text="@string/choose_language"
-            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-
-      <!--  <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:padding="@dimen/_10dp"
-            android:textColor="@color/colorAccent"
-            android:text="Done"
-            android:background="?selectableItemBackground"
             android:id="@+id/btnOk"
-            android:textAlignment="center"
-            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />-->
-    </LinearLayout>
-
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_below="@+id/ll1"
-        android:layout_height="wrap_content"
-        android:padding="4dp">
-
-        <android.support.v7.widget.RecyclerView
-            android:id="@+id/recyclerSearchable"
-            android:layout_width="match_parent"
-            tools:listitem="@layout/layout_choose_language_item"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp" />
-
-
-        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:padding="@dimen/_10dp"
-            android:textColor="@color/colorAccent"
-            android:text="Done"
             android:layout_alignParentEnd="true"
-            android:layout_below="@id/recyclerSearchable"
+            android:layout_alignParentRight="true"
+            android:layout_gravity="right"
+            android:layout_alignParentBottom="true"
             android:background="?selectableItemBackground"
-            android:id="@+id/btnOk"
-            android:textAlignment="center"
-            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-    </RelativeLayout>
+            android:padding="@dimen/_10dp"
+            android:text="@string/done"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/colorAccent" />
     </RelativeLayout>
 </android.support.v7.widget.CardView>
