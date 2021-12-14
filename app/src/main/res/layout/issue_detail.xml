@@ -5,17 +5,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root_fragment_project_list"
     android:layout_width="match_parent"
+    android:layoutDirection="ltr"
     android:layout_height="match_parent"
     android:background="@color/white"
     android:clickable="true">
 
     <RelativeLayout
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white">
 
         <android.support.design.widget.AppBarLayout
             android:id="@+id/actionBarIssueDetail"
+            android:layoutDirection="ltr"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
@@ -25,6 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 android:background="@color/colorAccent"
+                android:layoutDirection="ltr"
                 app:layout_scrollFlags="scroll|enterAlways"
                 app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
 
@@ -52,21 +56,26 @@
                     android:layout_centerVertical="true"
                     android:layout_toRightOf="@+id/ll_BackIssueDetail"
                     android:text=""
+                    android:textDirection="ltr"
                     android:textColor="@color/white"
                     android:textSize="@dimen/text_large"
-                    android:textStyle="normal" />
+                    android:textStyle="normal"
+                    android:layout_toEndOf="@+id/ll_BackIssueDetail" />
 
                 <LinearLayout
                     android:id="@+id/ll_EditIssueFromDetail"
                     android:layout_width="50dp"
+                    android:layoutDirection="ltr"
                     android:layout_height="match_parent"
                     android:layout_alignParentRight="true"
                     android:padding="@dimen/pending_medium"
-                    android:visibility="visible">
+                    android:visibility="visible"
+                    android:layout_alignParentEnd="true">
 
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layoutDirection="ltr"
                         android:layout_gravity="left"
                         android:padding="@dimen/pending_medium"
                         android:src="@drawable/edit_white" />
@@ -79,6 +88,7 @@
         <android.support.v4.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layoutDirection="ltr"
             android:layout_below="@+id/actionBarIssueDetail"
             android:layout_marginBottom="@dimen/marginTop10dp"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -87,6 +97,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@android:color/white"
+                android:layoutDirection="ltr"
                 android:descendantFocusability="blocksDescendants"
                 android:fitsSystemWindows="true"
                 android:orientation="vertical">
@@ -97,6 +108,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="@dimen/margin_tiny"
+                    android:layoutDirection="ltr"
                     app:cardCornerRadius="3dp"
                     app:cardPreventCornerOverlap="true">
 
@@ -104,6 +116,7 @@
                         android:id="@+id/llMain"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layoutDirection="ltr"
                         android:layout_margin="@dimen/margin_very_tiny"
                         android:orientation="horizontal"
                         android:padding="@dimen/margin_left_right_10dp">
@@ -112,6 +125,7 @@
                         <LinearLayout
                             android:id="@+id/ll2"
                             android:layout_width="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_height="wrap_content"
                             android:layout_gravity="left"
                             android:orientation="vertical">
@@ -120,6 +134,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/margin_medium"
+                                android:layoutDirection="ltr"
                                 android:layout_weight="1"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
@@ -129,6 +144,7 @@
                                     android:id="@+id/ll_ProjectName"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="top|left"
                                     android:layout_weight="1"
                                     android:orientation="vertical">
@@ -139,6 +155,7 @@
                                         android:layout_height="wrap_content"
                                         android:gravity="top|left"
                                         android:text="@string/Project_name"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/colorPrimary"
                                         android:textSize="@dimen/text_small_medium"
                                         android:textStyle="bold" />
@@ -151,6 +168,7 @@
                                     android:id="@+id/ll_RefernceNo"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="top|left"
                                     android:layout_weight="1"
                                     android:orientation="vertical">
@@ -161,6 +179,7 @@
                                         android:layout_height="wrap_content"
                                         android:gravity="center_horizontal"
                                         android:text="@string/reference_no"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
                                         android:textStyle="normal"
@@ -172,6 +191,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginHorizontal="@dimen/_5dp"
                                         android:gravity="center"
+                                        android:textDirection="ltr"
                                         android:text=""
                                         android:textColor="@color/colorPrimary"
                                         android:textSize="@dimen/text_very_small"
@@ -184,6 +204,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
+                                    android:layoutDirection="ltr"
                                     android:gravity="top|left"
                                     android:orientation="vertical">
 
@@ -192,6 +213,7 @@
                                         android:layout_height="wrap_content"
                                         android:gravity="center_vertical|right"
                                         android:text="@string/status"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
                                         android:textStyle="normal" />
@@ -203,6 +225,7 @@
                                         android:layout_gravity="right"
                                         android:gravity="center_vertical|right"
                                         android:text="Open"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/colorAccent"
                                         android:textSize="@dimen/text_very_small"
                                         android:textStyle="bold" />
@@ -218,12 +241,14 @@
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="@dimen/margin_medium"
                                 android:layout_weight="1"
+                                android:layoutDirection="ltr"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
                                 android:weightSum="3">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="top|left"
                                     android:layout_weight="1"
@@ -236,6 +261,7 @@
                                         android:layout_weight="1"
                                         android:gravity="center_vertical"
                                         android:text="@string/issue_crite_date"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
                                         android:textStyle="normal" />
@@ -245,6 +271,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
+                                        android:textDirection="ltr"
                                         android:gravity="center_vertical"
                                         android:text="20-03-1995"
                                         android:textColor="@color/colorPrimary"
@@ -260,6 +287,7 @@
                                     android:layout_height="match_parent"
                                     android:layout_gravity="top|left"
                                     android:layout_weight="1"
+                                    android:layoutDirection="ltr"
                                     android:orientation="vertical">
 
                                     <TextView
@@ -269,6 +297,7 @@
                                         android:layout_weight="1"
                                         android:gravity="center_horizontal"
                                         android:text="@string/due_date"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
                                         android:textStyle="normal" />
@@ -278,6 +307,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
+                                        android:textDirection="ltr"
                                         android:gravity="center_horizontal"
                                         android:text="20-03-1995"
                                         android:textColor="@color/colorPrimary"
@@ -290,6 +320,7 @@
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:gravity="top|left"
                                     android:orientation="vertical">
@@ -300,7 +331,7 @@
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
                                         android:gravity="center_vertical|right"
-
+                                        android:textDirection="ltr"
                                         android:text="@string/issue_assign_to"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
@@ -313,6 +344,7 @@
                                         android:layout_weight="1"
                                         android:gravity="center_vertical|right"
                                         android:text="keshav"
+                                        android:textDirection="ltr"
                                         android:textColor="@color/colorPrimary"
                                         android:textSize="@dimen/text_very_small"
                                         android:textStyle="normal" />
@@ -326,6 +358,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layoutDirection="ltr"
                                 android:layout_marginTop="@dimen/margin_medium"
                                 android:orientation="vertical">
 
@@ -334,6 +367,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:text="@string/project_des"
+                                    android:textDirection="ltr"
                                     android:textColor="@color/label_color"
                                     android:textSize="@dimen/text_tiny"
                                     android:textStyle="normal" />
@@ -341,6 +375,7 @@
                                 <TextView
                                     android:id="@+id/textView_DtlIssueDes"
                                     android:layout_width="match_parent"
+                                    android:textDirection="ltr"
                                     android:layout_height="wrap_content"
                                     android:text="fkjaklfjjjfajdfjasdlfjlkasjdfljadslkfjklajdsfkdfkajdfkljadkflkflkdsfklasdfjjdsafjsdalfjlaskdjfljasdfjalskdjflkasjdflkjasdlkfjlaskdjflkjasdflkjasldkjflkasjdfljasdfjasdjfasjdfjasldjflkasdlkfjlasdjfljasdfljalsdjflkasjdfljasdlfjlasdjflasldflasdflkjasdlfajdfjaldsjflkajdflkjaldsjflkasfldklaksdflkajdflkajd"
                                     android:textColor="@color/colorPrimary"
@@ -356,6 +391,7 @@
                         <LinearLayout
                             android:layout_width="30dp"
                             android:layout_height="wrap_content"
+                            android:layoutDirection="ltr"
                             android:layout_alignParentRight="true"
                             android:gravity="right"
                             android:orientation="vertical"
@@ -366,6 +402,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_weight="1"
+                                android:layoutDirection="ltr"
                                 android:gravity="center_horizontal"
                                 android:orientation="vertical"
                                 android:weightSum="3">
@@ -373,6 +410,7 @@
                                 <LinearLayout
                                     android:id="@+id/ll_ContextMenu"
                                     android:layout_width="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
                                     android:gravity="center_horizontal"
@@ -384,6 +422,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_alignParentRight="true"
                                         android:layout_weight="1"
+                                        android:textDirection="ltr"
                                         android:gravity="top|center_horizontal"
                                         android:text="&#8942;"
                                         android:textAppearance="?android:textAppearanceLarge"
@@ -392,10 +431,10 @@
                                 </LinearLayout>
 
                                 <LinearLayout
-
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
+                                    android:layoutDirection="ltr"
                                     android:gravity="center_vertical|left"
                                     android:orientation="vertical"
                                     android:padding="@dimen/pending_medium">
@@ -404,6 +443,7 @@
                                     <ImageView
                                         android:id="@+id/imageView_RightArrow"
                                         android:layout_width="wrap_content"
+                                        android:layoutDirection="ltr"
                                         android:layout_height="match_parent"
                                         android:layout_marginRight="0dp"
                                         android:gravity="left"
@@ -414,6 +454,7 @@
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
                                     android:gravity="center_vertical"
@@ -426,6 +467,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_alignParentRight="true"
                                         android:layout_weight="1"
+                                        android:textDirection="ltr"
                                         android:gravity="top|center_horizontal"
                                         android:text="&#8942;"
                                         android:textAppearance="?android:textAppearanceLarge"
@@ -442,6 +484,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/cardview_IssueDetail"
+                    android:layoutDirection="ltr"
                     android:layout_marginTop="@dimen/margin_medium"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
@@ -450,6 +493,7 @@
                     <LinearLayout
                         android:id="@+id/ll_IssueDtlImage1"
                         android:layout_width="220dp"
+                        android:layoutDirection="ltr"
                         android:layout_height="220dp"
                         android:layout_weight="0"
                         android:visibility="gone">
@@ -457,6 +501,7 @@
                         <RelativeLayout
                             android:id="@+id/rl_IssueDtlImage1"
                             android:layout_width="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_gravity="top"
                             android:orientation="vertical">
@@ -467,6 +512,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
+                                android:textDirection="ltr"
                                 android:text="@string/issue_image_one"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
@@ -475,6 +521,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layoutDirection="ltr"
                                 android:layout_below="@+id/tvLablePhoto1"
                                 android:layout_marginTop="@dimen/margin_small">
 
@@ -485,6 +532,7 @@
                                     android:layout_gravity="center"
                                     android:adjustViewBounds="true"
                                     android:scaleType="centerCrop"
+                                    android:textDirection="ltr"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
                                     app:layout_collapseParallaxMultiplier="0.7" />
@@ -497,6 +545,7 @@
                                 android:layout_height="@dimen/height_30"
                                 android:layout_alignParentBottom="true"
                                 android:background="#9000"
+                                android:layoutDirection="ltr"
                                 android:focusable="true"
                                 android:focusableInTouchMode="true"
                                 android:orientation="horizontal"
@@ -509,15 +558,17 @@
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
+                                    android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:gravity="left|center_vertical"
-                                    android:orientation="horizontal"></LinearLayout>
+                                    android:orientation="horizontal" />
 
                                 <LinearLayout
                                     android:id="@+id/llZoomImage1"
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
                                     android:gravity="right|center_vertical"
@@ -525,13 +576,14 @@
 
                                     <ImageView
                                         android:id="@+id/imageView_DtlIssueZoomOne"
-
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
                                         android:layout_marginRight="@dimen/margin_tiny"
+                                        android:layoutDirection="ltr"
                                         android:padding="@dimen/pending_tiny"
-                                        android:src="@drawable/zoom" />
+                                        android:src="@drawable/zoom"
+                                        android:layout_marginEnd="@dimen/margin_tiny" />
 
 
                                 </LinearLayout>
@@ -542,6 +594,7 @@
                     <LinearLayout
                         android:id="@+id/ll_IssueDtlImage2"
                         android:layout_width="220dp"
+                        android:layoutDirection="ltr"
                         android:layout_height="220dp"
                         android:layout_marginLeft="@dimen/margin_very_tiny"
                         android:layout_weight="0"
@@ -550,6 +603,7 @@
                         <RelativeLayout
                             android:id="@+id/rl_IssueDtlImage2"
                             android:layout_width="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_gravity="top"
                             android:orientation="vertical">
@@ -560,6 +614,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
+                                android:textDirection="ltr"
                                 android:text="@string/issue_image_two"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
@@ -569,6 +624,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layoutDirection="ltr"
                                 android:layout_below="@+id/tvLablePhoto2"
                                 android:layout_marginTop="@dimen/margin_small">
 
@@ -578,6 +634,7 @@
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
                                     android:adjustViewBounds="true"
+                                    android:layoutDirection="ltr"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
@@ -590,15 +647,16 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="@dimen/height_30"
                                 android:layout_alignParentBottom="true"
+                                android:layoutDirection="ltr"
                                 android:background="#9000"
                                 android:orientation="horizontal"
                                 android:weightSum="2">
 
                                 <LinearLayout
-
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
                                     android:gravity="left|center_vertical"
@@ -614,6 +672,7 @@
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
+                                    android:layoutDirection="ltr"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
                                     android:gravity="right|center_vertical"
@@ -623,13 +682,14 @@
 
                                     <ImageView
                                         android:id="@+id/imageView_DtlIssueZoomTwo"
-
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
                                         android:layout_marginRight="@dimen/margin_tiny"
+                                        android:layoutDirection="ltr"
                                         android:padding="@dimen/pending_tiny"
-                                        android:src="@drawable/zoom" />
+                                        android:src="@drawable/zoom"
+                                        android:layout_marginEnd="@dimen/margin_tiny" />
 
 
                                 </LinearLayout>
@@ -644,6 +704,7 @@
                     <LinearLayout
                         android:id="@+id/ll_IssueDtlImage3"
                         android:layout_width="220dp"
+                        android:layoutDirection="ltr"
                         android:layout_height="220dp"
                         android:layout_marginLeft="@dimen/margin_very_tiny"
                         android:layout_weight="0"
@@ -652,6 +713,7 @@
                         <RelativeLayout
                             android:id="@+id/rl_IssueDtlImage3"
                             android:layout_width="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_gravity="top"
                             android:orientation="vertical">
@@ -662,6 +724,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
+                                android:textDirection="ltr"
                                 android:text="@string/issue_image_three"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
@@ -671,6 +734,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layoutDirection="ltr"
                                 android:layout_below="@+id/tvLablePhoto3"
                                 android:layout_marginTop="@dimen/margin_small">
 
@@ -680,6 +744,7 @@
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
                                     android:adjustViewBounds="true"
+                                    android:layoutDirection="ltr"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
@@ -692,17 +757,18 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="@dimen/height_30"
                                 android:layout_alignParentBottom="true"
+                                android:layoutDirection="ltr"
                                 android:background="#9000"
                                 android:orientation="horizontal"
                                 android:weightSum="2">
 
                                 <LinearLayout
-
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
+                                    android:layoutDirection="ltr"
                                     android:gravity="left|center_vertical"
                                     android:orientation="horizontal">
 
@@ -715,6 +781,7 @@
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
+                                    android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
@@ -725,9 +792,9 @@
 
                                     <ImageView
                                         android:id="@+id/imageView_DtlIssueZoomThree"
-
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
+                                        android:layoutDirection="ltr"
                                         android:layout_gravity="bottom"
                                         android:layout_marginRight="@dimen/margin_tiny"
                                         android:padding="@dimen/pending_tiny"
@@ -746,6 +813,7 @@
                     <LinearLayout
                         android:id="@+id/ll_IssueDtlImage4"
                         android:layout_width="220dp"
+                        android:layoutDirection="ltr"
                         android:layout_height="220dp"
                         android:layout_marginLeft="@dimen/margin_very_tiny"
                         android:layout_weight="0"
@@ -755,6 +823,7 @@
                             android:id="@+id/rl_IssueDtlImage4"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_gravity="top"
                             android:orientation="vertical">
 
@@ -764,6 +833,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
+                                android:textDirection="ltr"
                                 android:text="@string/issue_image_four"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
@@ -773,12 +843,14 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layoutDirection="ltr"
                                 android:layout_below="@+id/tvLablePhoto4"
                                 android:layout_marginTop="@dimen/margin_small">
 
                                 <ImageView
                                     android:id="@+id/imageView_DtlIssueImageFour"
                                     android:layout_width="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
                                     android:adjustViewBounds="true"
@@ -793,16 +865,17 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="@dimen/height_30"
+                                android:layoutDirection="ltr"
                                 android:layout_alignParentBottom="true"
                                 android:background="#9000"
                                 android:orientation="horizontal"
                                 android:weightSum="2">
 
                                 <LinearLayout
-
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
                                     android:gravity="left|center_vertical"
@@ -814,6 +887,7 @@
                                     android:id="@+id/llZoomImage4"
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
+                                    android:layoutDirection="ltr"
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
@@ -826,10 +900,10 @@
 
                                     <ImageView
                                         android:id="@+id/imageView_DtlIssueZoomFour"
-
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
+                                        android:layoutDirection="ltr"
                                         android:layout_marginRight="@dimen/margin_tiny"
                                         android:padding="@dimen/pending_tiny"
                                         android:src="@drawable/zoom" />
@@ -846,6 +920,7 @@
                     <LinearLayout
                         android:id="@+id/ll_IssueDtlImage5"
                         android:layout_width="220dp"
+                        android:layoutDirection="ltr"
                         android:layout_height="220dp"
                         android:layout_marginLeft="@dimen/margin_very_tiny"
                         android:layout_weight="0"
@@ -855,6 +930,7 @@
                             android:id="@+id/rl_IssueDtlImage5"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_gravity="top"
                             android:orientation="vertical">
 
@@ -865,6 +941,7 @@
                                 android:layout_weight="1"
                                 android:gravity="center"
                                 android:text="@string/issue_image_five"
+                                android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -873,6 +950,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layoutDirection="ltr"
                                 android:layout_below="@+id/tvLablePhoto5"
                                 android:layout_marginTop="@dimen/margin_small">
 
@@ -881,6 +959,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
+                                    android:layoutDirection="ltr"
                                     android:adjustViewBounds="true"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
@@ -894,6 +973,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="@dimen/height_30"
                                 android:layout_alignParentBottom="true"
+                                android:layoutDirection="ltr"
                                 android:background="#9000"
                                 android:orientation="horizontal"
                                 android:weightSum="2">
@@ -903,6 +983,7 @@
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
+                                    android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:gravity="left|center_vertical"
                                     android:orientation="horizontal">
@@ -915,6 +996,7 @@
                                     android:layout_height="@dimen/default_height"
                                     android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
+                                    android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
@@ -928,9 +1010,11 @@
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
+                                        android:layoutDirection="ltr"
                                         android:layout_marginRight="@dimen/margin_tiny"
                                         android:padding="@dimen/pending_tiny"
-                                        android:src="@drawable/zoom" />
+                                        android:src="@drawable/zoom"
+                                        android:layout_marginEnd="@dimen/margin_tiny" />
 
                                 </LinearLayout>
 

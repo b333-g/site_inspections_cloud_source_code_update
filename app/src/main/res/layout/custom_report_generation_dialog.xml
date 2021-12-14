@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:layoutDirection="ltr"
     android:layout_height="match_parent"
     android:layout_margin="@dimen/margin_left_right_10dp"
     android:orientation="vertical"
@@ -12,6 +14,7 @@
         android:id="@+id/rl_DialogDismiss"
         android:layout_width="match_parent"
         android:layout_height="@dimen/search_height"
+        android:layoutDirection="ltr"
         android:visibility="visible"
         android:layout_alignParentTop="true"
         android:background="@android:color/white"
@@ -21,10 +24,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
+            android:textDirection="ltr"
             android:text="@string/Text_Report"
             android:textColor="@color/colorPrimary"
             android:textSize="@dimen/text_large_medium"
-            android:textStyle="bold"></TextView>
+            android:textStyle="bold" />
 
 
         <LinearLayout
@@ -32,17 +36,21 @@
             android:layout_width="40dp"
             android:layout_height="match_parent"
             android:layout_alignParentRight="true"
+            android:layoutDirection="ltr"
             android:layout_weight="1"
             android:gravity="center"
-            android:padding="@dimen/pending_medium">
+            android:padding="@dimen/pending_medium"
+            android:layout_alignParentEnd="true">
 
 
             <ImageView
                 android:id="@+id/imageView_Logout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layoutDirection="ltr"
                 android:layout_alignParentRight="true"
-                android:src="@drawable/delete" />
+                android:src="@drawable/delete"
+                android:layout_alignParentEnd="true" />
         </LinearLayout>
 
 
@@ -53,11 +61,11 @@
         android:layout_width="match_parent"
         android:layout_height="520dp"
         android:layout_below="@+id/rl_DialogDismiss"
-
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="wrap_content"
             android:background="@android:color/white"
             android:orientation="vertical">
@@ -68,6 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/white"
+                android:layoutDirection="ltr"
                 android:gravity="center_vertical|left"
                 android:orientation="vertical">
 
@@ -75,6 +84,7 @@
                 <LinearLayout
                     android:id="@+id/ll11"
                     android:layout_width="match_parent"
+                    android:layoutDirection="ltr"
                     android:layout_height="@dimen/editText_height"
                     android:layout_marginTop="@dimen/margin_top_bottom"
                     android:orientation="horizontal">
@@ -82,12 +92,14 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:layoutDirection="ltr"
                         android:gravity="bottom|left"
                         android:orientation="horizontal">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
+                            android:layoutDirection="ltr"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon" />
 
@@ -95,7 +107,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
+                            android:layoutDirection="ltr"
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -105,6 +117,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/project_name"
+                                android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal"/>
@@ -112,6 +125,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layoutDirection="ltr"
                                 android:gravity="center_vertical|left"
                                 android:orientation="vertical"
                                 android:paddingBottom="@dimen/pending_5dp">
@@ -122,6 +136,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
+                                    android:layoutDirection="ltr"
                                     android:spinnerMode="dropdown"
                                     android:textAlignment="center" />
 
@@ -135,6 +150,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
+                                    android:textDirection="ltr"
                                     android:singleLine="true"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
@@ -153,12 +169,14 @@
                 <LinearLayout
                     android:id="@+id/ll1"
                     android:layout_width="match_parent"
+                    android:layoutDirection="ltr"
                     android:layout_height="@dimen/editText_height"
                     android:layout_marginTop="@dimen/margin_top_bottom"
                     android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="match_parent"
+                        android:layoutDirection="ltr"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
                         android:orientation="horizontal">
@@ -166,22 +184,26 @@
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
+                            android:layoutDirection="ltr"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon" />
 
 
                         <LinearLayout
                             android:layout_width="match_parent"
+                            android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/margin_medium">
 
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/Report_type"
+                                android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal"/>
@@ -190,8 +212,10 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="center_vertical|left"
+                                android:layoutDirection="ltr"
                                 android:orientation="vertical"
-                                android:paddingBottom="@dimen/pending_5dp">
+                                android:paddingBottom="@dimen/pending_5dp"
+                                tools:ignore="RtlHardcoded">
 
 
                                 <Spinner
@@ -212,6 +236,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
+                                    android:textDirection="ltr"
                                     android:singleLine="true"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
@@ -230,18 +255,21 @@
                 <LinearLayout
                     android:id="@+id/ll2"
                     android:layout_width="match_parent"
+                    android:layoutDirection="ltr"
                     android:layout_height="@dimen/editText_height"
                     android:layout_marginTop="@dimen/margin_top_bottom"
                     android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="match_parent"
+                        android:layoutDirection="ltr"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
                         android:orientation="horizontal">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
+                            android:layoutDirection="ltr"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon" />
@@ -250,7 +278,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
+                            android:layoutDirection="ltr"
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -260,6 +288,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/issue_status"
+                                android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal"/>
@@ -267,9 +296,11 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layoutDirection="ltr"
                                 android:gravity="center_vertical|left"
                                 android:orientation="vertical"
-                                android:paddingBottom="@dimen/pending_5dp">
+                                android:paddingBottom="@dimen/pending_5dp"
+                                tools:ignore="RtlHardcoded">
 
 
                                 <Spinner
@@ -290,6 +321,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
+                                    android:textDirection="ltr"
                                     android:singleLine="true"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
@@ -309,18 +341,21 @@
                     android:id="@+id/ll9"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/editText_height"
+                    android:layoutDirection="ltr"
                     android:layout_marginTop="@dimen/margin_top_bottom"
                     android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:layoutDirection="ltr"
                         android:gravity="bottom|left"
                         android:orientation="horizontal">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
+                            android:layoutDirection="ltr"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon" />
 
@@ -328,7 +363,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
+                            android:layoutDirection="ltr"
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -338,6 +373,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/Image"
+                                android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal"/>
@@ -346,6 +382,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="center_vertical|left"
+                                android:layoutDirection="ltr"
                                 android:orientation="vertical"
                                 android:paddingBottom="@dimen/pending_5dp">
 
@@ -354,6 +391,7 @@
                                     android:id="@+id/spinnerImage"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="center"
                                     android:spinnerMode="dropdown"
                                     android:textAlignment="center" />
@@ -369,6 +407,7 @@
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
                                     android:singleLine="true"
+                                    android:textDirection="ltr"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
 
@@ -388,18 +427,21 @@
                 <LinearLayout
                     android:id="@+id/ll7"
                     android:layout_width="match_parent"
+                    android:layoutDirection="ltr"
                     android:layout_height="@dimen/editText_height"
                     android:layout_marginTop="@dimen/margin_top_bottom"
                     android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="match_parent"
+                        android:layoutDirection="ltr"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
                         android:orientation="horizontal">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
+                            android:layoutDirection="ltr"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon" />
@@ -408,7 +450,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
+                            android:layoutDirection="ltr"
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -418,6 +460,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/Assign_to"
+                                android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal"/>
@@ -425,6 +468,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layoutDirection="ltr"
                                 android:gravity="center_vertical|left"
                                 android:orientation="vertical"
                                 android:paddingBottom="@dimen/pending_5dp">
@@ -433,6 +477,7 @@
                                     android:id="@+id/spinnerAssignTo"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
+                                    android:layoutDirection="ltr"
                                     android:layout_gravity="center"
                                     android:spinnerMode="dropdown"
                                     android:tag="@string/Assign_to"
@@ -448,6 +493,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
+                                    android:textDirection="ltr"
                                     android:singleLine="true"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
@@ -472,6 +518,7 @@
             <LinearLayout
                 android:id="@+id/llbutton"
                 android:layout_width="match_parent"
+                android:layoutDirection="ltr"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/height_35"
                 android:orientation="horizontal"
@@ -485,6 +532,7 @@
                     android:layout_height="@dimen/search_height"
                     android:layout_gravity="bottom"
                     android:layout_marginLeft="@dimen/margin_very_tiny"
+                    android:layoutDirection="ltr"
                     android:layout_weight="1"
                     android:background="@drawable/button_bg"
                     android:text="@string/Generate_Report"

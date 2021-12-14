@@ -244,7 +244,7 @@ permitirá capturar múltiples imágenes.</string>
     <string name="generate">Generar zip para compartir</string>
     <string name="link_to_google_map"> www.google.com</string>
     <string name="Modulename1">Proyectos</string>
-    <string name="Modulename2">Snags</string>
+    <string name="Modulename2">Enganches</string>
     <string name="Modulename3">Informe</string>
     <string name="Modulename4">Configuración</string>
     <string name="company_name"> Nombre de la empresa </string>
@@ -291,7 +291,7 @@ permitirá capturar múltiples imágenes.</string>
     <string name="identified_issues"> Problemas identificados </string>
     <string name="description"> Descripción </string>
     <string name="snag"> Enganche </string>
-    <string name="snags"> Snags </string>
+    <string name="snags"> Enganches </string>
     <string name="raised_date"> Fecha de aumento </string>
     <string name="option"> opción </string>
     <string name="options">opciones</string>
@@ -318,6 +318,7 @@ permitirá capturar múltiples imágenes.</string>
     <string name="portuguese">Portugués</string>
     <string name="polish">Polaco</string>
     <string name="swedish">Sueco</string>
+    <string name="arabic">Arábica</string>
 
     <string name="change_language"> Cambiar idioma </string>
     <string name="total"> Total </string>

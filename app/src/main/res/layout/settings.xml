@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root_fragment_setting"
+    android:layoutDirection="ltr"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
@@ -11,11 +12,13 @@
 
     <LinearLayout
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
         <android.support.design.widget.AppBarLayout
             android:id="@+id/actionBarProjectList"
+            android:layoutDirection="ltr"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
@@ -24,12 +27,14 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
+                android:layoutDirection="ltr"
                 android:background="@color/colorAccent"
                 app:layout_scrollFlags="scroll|enterAlways"
                 app:popupTheme="@style/ThemeOverlay.AppCompat.Light" >
 
                 <RelativeLayout
                     android:layout_width="match_parent"
+                    android:layoutDirection="ltr"
                     android:layout_height="match_parent">
 
 
@@ -39,6 +44,7 @@
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
                         android:text="@string/Modulename4"
+                        android:textDirection="ltr"
                         android:textColor="@color/white"
                         android:textSize="@dimen/text_large"
                         android:textStyle="normal" />
@@ -49,17 +55,21 @@
                         android:layout_width="50dp"
                         android:layout_height="match_parent"
                         android:layout_alignParentRight="true"
+                        android:layoutDirection="ltr"
                         android:gravity="right"
                         android:visibility="gone"
-                        android:padding="@dimen/pending_medium">
+                        android:padding="@dimen/pending_medium"
+                        android:layout_alignParentEnd="true">
 
 
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentRight="true"
+                            android:layoutDirection="ltr"
                             android:padding="@dimen/pending_medium"
-                            android:src="@drawable/search_menu" />
+                            android:src="@drawable/search_menu"
+                            android:layout_alignParentEnd="true" />
                     </LinearLayout>
                 </RelativeLayout>
             </android.support.v7.widget.Toolbar>
@@ -74,6 +84,7 @@
             android:id="@+id/expandableListView"
             android:layout_height="match_parent"
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:groupIndicator="@null"
             android:indicatorLeft="?android:attr/expandableListPreferredItemIndicatorLeft"
             android:divider="@android:color/transparent"
@@ -86,6 +97,7 @@
     <LinearLayout
         android:visibility="gone"
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
@@ -95,11 +107,13 @@
             android:padding="8dp"
             android:layout_margin="@dimen/margin_left_right_15dp"
             android:textSize="@dimen/text_medium"
+            android:textDirection="ltr"
             android:textColor="@color/colorAccent"
             android:text="@string/app_settings"/>
 
         <LinearLayout
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="match_parent"
             android:orientation="vertical">
 
@@ -109,6 +123,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:divider="@null"
+                android:textDirection="ltr"
                 android:nestedScrollingEnabled="false"
                 android:dividerHeight="0dp"
                 android:listSelector="@android:color/transparent"/>
@@ -120,11 +135,13 @@
             android:padding="8dp"
             android:layout_margin="@dimen/margin_left_right_15dp"
             android:textSize="@dimen/text_medium"
+            android:textDirection="ltr"
             android:textColor="@color/colorAccent"
             android:text="@string/support"/>
 
         <LinearLayout
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="match_parent"
             android:orientation="vertical">
 
@@ -134,6 +151,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:divider="@null"
+                android:textDirection="ltr"
                 android:nestedScrollingEnabled="false"
                 android:scrollbars="none"
                 android:dividerHeight="0dp"

@@ -2,8 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layoutDirection="ltr"
     android:id="@+id/popup"
-
     android:background="@drawable/border"
     android:orientation="vertical">
 
@@ -11,6 +11,7 @@
 
     <LinearLayout
         android:id="@+id/llOnePopup"
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:orientation="horizontal">
@@ -18,6 +19,7 @@
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
+            android:layoutDirection="ltr"
             android:layout_height="@dimen/menu_icon_wh"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/edit_new"
@@ -29,10 +31,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/popup_edit"
+            android:textDirection="ltr"
             android:textSize="@dimen/text_small"
             android:layout_marginLeft="@dimen/margin_medium"
             android:layout_gravity="center_vertical"
-            >
+            android:layout_marginStart="@dimen/margin_medium">
         </TextView>
 
     </LinearLayout>
@@ -46,6 +49,7 @@
     </View>
     <LinearLayout
         android:id="@+id/llTwoPopup"
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:orientation="horizontal">
@@ -54,10 +58,10 @@
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
             android:layout_height="@dimen/menu_icon_wh"
+            android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/delete"
             android:tint="@color/colorAccent"
-
             android:layout_gravity="center_vertical"
             />
         <TextView
@@ -65,9 +69,10 @@
             android:layout_height="wrap_content"
             android:text="@string/popup_delete"
             android:textSize="@dimen/text_small"
+            android:textDirection="ltr"
             android:layout_marginLeft="@dimen/margin_medium"
             android:layout_gravity="center_vertical"
-            >
+            android:layout_marginStart="@dimen/margin_medium">
         </TextView>
 
 
@@ -85,6 +90,7 @@
     <LinearLayout
         android:id="@+id/llThreePopup"
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="@dimen/default_height"
         android:orientation="horizontal"
         android:visibility="gone">
@@ -94,6 +100,7 @@
             android:layout_width="@dimen/menu_icon_wh"
             android:layout_height="@dimen/menu_icon_wh"
             android:padding="@dimen/pending_tiny"
+            android:layoutDirection="ltr"
             android:src="@drawable/share"
             android:tint="@color/colorPrimary"
             android:layout_gravity="center_vertical"
@@ -103,6 +110,7 @@
             android:layout_height="wrap_content"
             android:text="@string/share"
             android:textSize="@dimen/text_small"
+            android:textDirection="ltr"
             android:layout_gravity="center_vertical"
             >
         </TextView>

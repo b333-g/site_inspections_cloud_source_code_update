@@ -334,6 +334,7 @@ básica completa. </string>
     <string name="portuguese">português</string>
     <string name="polish">polonês</string>
     <string name="swedish">Sueco</string>
+    <string name="arabic">árabe</string>
 
     <string name="change_language"> Alterar idioma </string>
     <string name="total"> Total </string>
@@ -358,7 +359,7 @@ básica completa. </string>
     <string name="want_to_add_multiple_images_for"> Deseja adicionar várias imagens para </string>
     <string name="please_assign_someone"> Designe alguém </string>
     <string name="rate_us"> Avalie-nos </string>
-    <string name="feedback_or_support"> FeedBack / Suporte </string>
+    <string name="feedback_or_support"> Comentários / Suporte </string>
     <string name="settings"> Configurações </string>
     <string name="zip_file_point1"> 1. Baixe o arquivo zip anexado a este e-mail. </string>
     <string name="zip_file_point2"> 2. E, em seguida, toque no arquivo zip após o download, seja do centro de notificação ou do aplicativo de download. </string>

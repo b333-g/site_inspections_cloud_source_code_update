@@ -4,6 +4,7 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/drawable/ic_arrow_drop_down.xml" value="0.21458333333333332" />
+        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout-v21/setting_default_value_fragment.xml" value="0.14130434782608695" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_crop_image.xml" value="0.1984375" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_generate_report.xml" value="0.1984375" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_issue_image_edit.xml" value="0.1984375" />
@@ -51,7 +52,7 @@
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/menu_dot.xml" value="0.1984375" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/multi_select_item.xml" value="0.1984375" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/nav_header_main.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_detail.xml" value="0.1984375" />
+        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_detail.xml" value="0.25" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_info.xml" value="0.1984375" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_info_edit.xml" value="0.1984375" />
         <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_issue_info.xml" value="0.1984375" />

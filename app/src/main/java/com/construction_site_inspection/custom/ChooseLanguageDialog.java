@@ -81,36 +81,41 @@ public class ChooseLanguageDialog extends Dialog {
 
             if (UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE, false)) {
                 String countrycode = UserPreferences.getKeyLanguageCode();
-                if (countrycode.equalsIgnoreCase("nl")) {           // Dutch
+                 if (countrycode.equalsIgnoreCase("ar")) {    // Arabic
                     selectedLanguage = 0;
                     selectedIndex = 0;
-                } else if (countrycode.equalsIgnoreCase("en")) {    // English
+                }
+                else if (countrycode.equalsIgnoreCase("nl")) {      // Dutch
                     selectedLanguage = 1;
                     selectedIndex = 1;
-                } else if (countrycode.equalsIgnoreCase("fr")) {    // French
+                } else if (countrycode.equalsIgnoreCase("en")) {    // English
                     selectedLanguage = 2;
                     selectedIndex = 2;
-                } else if (countrycode.equalsIgnoreCase("de")) {    // German
+                } else if (countrycode.equalsIgnoreCase("fr")) {    // French
                     selectedLanguage = 3;
                     selectedIndex = 3;
-                } else if (countrycode.equalsIgnoreCase("it")) {    // Italian
+                } else if (countrycode.equalsIgnoreCase("de")) {    // German
                     selectedLanguage = 4;
                     selectedIndex = 4;
-                } else if (countrycode.equalsIgnoreCase("pl")) {    // Polish
+                } else if (countrycode.equalsIgnoreCase("it")) {    // Italian
                     selectedLanguage = 5;
                     selectedIndex = 5;
-                } else if (countrycode.equalsIgnoreCase("pt")) {    // Portuguese
+                } else if (countrycode.equalsIgnoreCase("pl")) {    // Polish
                     selectedLanguage = 6;
                     selectedIndex = 6;
-                } else if (countrycode.equalsIgnoreCase("es")) {    // Spanish
+                } else if (countrycode.equalsIgnoreCase("pt")) {    // Portuguese
                     selectedLanguage = 7;
                     selectedIndex = 7;
-                } else if (countrycode.equalsIgnoreCase("sv")) {    // Swedish
+                } else if (countrycode.equalsIgnoreCase("es")) {    // Spanish
                     selectedLanguage = 8;
                     selectedIndex = 8;
-                } else {
-                    selectedLanguage = 1;
-                    selectedIndex = 1;
+                } else if (countrycode.equalsIgnoreCase("sv")) {    // Swedish
+                    selectedLanguage = 9;
+                    selectedIndex = 9;
+                }
+              else {
+                    selectedLanguage = 2;
+                    selectedIndex = 2;
                 }
 
                 holder.tvSearchableValue.setChecked(position == selectedLanguage);
@@ -118,7 +123,7 @@ public class ChooseLanguageDialog extends Dialog {
 
 
             } else {
-                holder.tvSearchableValue.setChecked(position == 1);
+                holder.tvSearchableValue.setChecked(position == 2);
                 holder.tvSearchableValue.setTag(position);
             }
 

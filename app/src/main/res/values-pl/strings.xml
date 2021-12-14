@@ -327,6 +327,7 @@ dokończyć podstawową konfigurację.</string>
     <string name="portuguese">portugalski</string>
     <string name="polish">Polskie</string>
     <string name="swedish">szwedzki</string>
+    <string name="arabic">arabski</string>
 
     <string name="change_language">Zmień język</string>
     <string name="total">Łącznie</string>
@@ -351,7 +352,7 @@ dokończyć podstawową konfigurację.</string>
     <string name="want_to_add_multiple_images_for">Chcesz dodać wiele obrazów dla</string>
     <string name="please_assign_someone">Proszę przypisać kogoś</string>
     <string name="rate_us">Oceń nas</string>
-    <string name="feedback_or_support">FeedBack/Support</string>
+    <string name="feedback_or_support">Sprzężenie zwrotne/Wsparcie</string>
     <string name="settings">Ustawienia</string>
     <string name="zip_file_point1">1. Pobierz plik zip dołączony do tego e-maila.</string>
     <string name="zip_file_point2">2. A następnie dotknij pliku zip po pobraniu, z centrum powiadomień lub z aplikacji do pobrania.</string>

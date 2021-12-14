@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
+    android:layoutDirection="ltr"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:clickable="true">
@@ -8,6 +9,7 @@
     <RelativeLayout
         android:id="@+id/rl_toolbarAddnewIssue"
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorAccent"
 
@@ -19,13 +21,16 @@
             android:layout_width="50dp"
             android:layout_height="match_parent"
             android:gravity="left"
+            android:layoutDirection="ltr"
             android:layout_alignParentLeft="true"
             android:visibility="gone"
-            android:padding="@dimen/pending_tiny_large">
+            android:padding="@dimen/pending_tiny_large"
+            android:layout_alignParentStart="true">
 
 
             <ImageView
                 android:layout_width="wrap_content"
+                android:layoutDirection="ltr"
                 android:layout_height="wrap_content"
                 android:layout_gravity="left"
                 android:visibility="gone"
@@ -39,25 +44,29 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
+            android:textDirection="ltr"
             android:layout_marginLeft="@dimen/margin_medium_large"
             android:text="@string/report"
             android:textColor="@color/white"
             android:textSize="@dimen/text_large"
-            android:textStyle="normal" />
+            android:textStyle="normal"
+            android:layout_marginStart="@dimen/margin_medium_large" />
 
         <LinearLayout
             android:id="@+id/ll_AddNewIssueDb"
             android:layout_width="50dp"
-
+            android:layoutDirection="ltr"
             android:layout_height="match_parent"
             android:layout_alignParentRight="true"
             android:visibility="gone"
-            android:padding="@dimen/pending_medium">
+            android:padding="@dimen/pending_medium"
+            android:layout_alignParentEnd="true">
 
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layoutDirection="ltr"
                 android:layout_gravity="left"
                 android:padding="@dimen/pending_medium"
                 android:src="@drawable/right" />
@@ -70,6 +79,7 @@
 
 
     <FrameLayout
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
@@ -78,6 +88,7 @@
         <ListView
             android:id="@+id/listView"
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="match_parent"
             android:visibility="visible"
             />
@@ -85,9 +96,10 @@
 
         <RelativeLayout
             android:id="@+id/layout_empty"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:layoutDirection="ltr"
             android:layout_margin="0dp"
             android:visibility="gone">
 
@@ -95,6 +107,7 @@
                 android:id="@+id/image_empty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layoutDirection="ltr"
                 android:layout_centerHorizontal="true"
                 android:src="@drawable/empty_report"
                 android:visibility="visible"/>
@@ -103,6 +116,7 @@
                 android:id="@+id/text_empty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textDirection="ltr"
                 android:layout_below="@id/image_empty"
                 android:layout_centerHorizontal="true"
                 android:gravity="center"
@@ -114,6 +128,7 @@
 
             <TextView
                 android:id="@+id/text_empty_hints"
+                android:textDirection="ltr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/text_empty"
@@ -132,12 +147,15 @@
         <android.support.design.widget.FloatingActionButton
             android:id="@+id/fab_GenerateReport"
             android:layout_width="wrap_content"
+            android:textDirection="ltr"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
+            android:layoutDirection="ltr"
             android:layout_alignParentBottom="true"
             android:layout_alignParentRight="true"
-            android:src="@drawable/fab_add" />
+            android:src="@drawable/fab_add"
+            android:layout_alignParentEnd="true" />
 
     </FrameLayout>
 

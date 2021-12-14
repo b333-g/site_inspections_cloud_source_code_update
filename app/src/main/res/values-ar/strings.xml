@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name"> فحص الموقع </string>
+    <string name="start"> ابدأ </string>
+    <string name="skip"> تخطي </string>
+    <string name="start_app"> بدء التطبيق ---> </string>
+    <string name="addNewPro"> إضافة مشروع جديد </string>
+    <string name="slide_1_title"> مرحبًا بالغذاء! </string>
+    <string name="slide_1_desc"> أسهل طريقة لطلب الطعام من مطعمك المفضل! </string>
+    <string name="slide_2_title"> تذاكر الأفلام </string>
+    <string name="slide_2_desc"> احجز تذاكر السينما لعائلتك وأصدقائك! </string>
+    <string name="slide_3_title"> خصومات رائعة </string>
+    <string name="slide_3_desc"> أفضل الخصومات على كل خدمة نقدمها! </string>
+    <string name="slide_4_title"> السفر حول العالم </string>
+    <string name="slide_4_desc"> احجز تذاكر لأي وسيلة نقل وسافر حول العالم! </string>
+    <string name="play_again_desc"> لمشاهدة شريط تمرير الترحيب مرة أخرى ، انتقل إلى الإعدادات -> التطبيقات -> شريط تمرير الترحيب -> cleبيانات ar </string>
+    <string name="play_again"> العب مرة أخرى </string>
+    <string name="please_wait"> برجاء الانتظار ... </string>
+    <string name="project_name"> اسم المشروع </string>
+    <string name="project_location"> الموقع </string>
+    <string name="project_des"> الوصف </string>
+    <string name="project_id"> معرف المشروع </string>
+    <string name="save"> حفظ </string>
+    <string name="errorMsgProjectName"> أدخل اسم مشروعك </string>
+    <string name="errorMsgProjectLocation"> أدخل موقع المشروع </string>
+    <string name="nav_settings"> الإعدادات </string>
+    <string name="nav_about_us"> نبذة عنا </string>
+    <string name="delete_success_msg"> تم حذف السجل بنجاح </string>
+    <string name="successfully_inserted"> تم حفظ المعلومات بنجاح </string>
+    <string name="confirm_delete_msg"> هل أنت متأكد أنك تريد حذف </string>
+    <string name="confirm_copy_msg"> هل أنت متأكد أنك تريد النسخ </string>
+    <string name="add_new_project"> اضغط على زر + لإضافة مشروع جديد </string>
+    <string name="tap_add_new_issue"> اضغط على زر + لإضافة إصدار جديد </string>
+    <string name="tap_add_new_report"> اضغط على زر "+" لإعداد تقرير جديد </string>
+
+    <!-- Toolbar titles when navigation menu item is selected -->
+    <string-array name="nav_item_activity_titles">
+        <item> الصفحة الرئيسية </item>
+        <item> صور </item>
+        <item> أفلام </item>
+        <item> إشعارات </item>
+        <item> إعدادات </item>
+    </string-array>
+
+    <!-- Navigation Drawer menu labels -->
+    <string name="nav_home"> الصفحة الرئيسية </string>
+    <string name="activity_title_about_us"> نبذة عنا </string>
+    <string name="activity_title_privacy_policy"> سياسة الخصوصية </string>
+    <string name="action_clear_all"> مسح الكل </string>
+    <string name="action_logout"> تسجيل الخروج </string>
+    <string name="action_mark_all_read"> وضع علامة على الكل كمقروء </string>
+    <string name="privacy_policy"> سياسة الخصوصية </string>
+    <string name="confirm"> هل أنت متأكد؟ </string>
+    <string name="navigation_drawer_open"> فتح درج التنقل </string>
+    <string name="navigation_drawer_close"> إغلاق درج التنقل </string>
+    <string name="openDrawer"> open_drawer </string>
+    <string name="closeDrawer"> close_drawer </string>
+    <string name="tab_project"> المشاريع </string>
+    <string name="tab_observation"> المراقبة </string>
+    <string name="tab_setting"> الإعداد </string>
+    <string name="yes"> نعم </string>
+    <string name="no"> لا </string>
+    <string name="btn_yes"> نعم </string>
+    <string name="btn_no"> لا </string>
+    <string name="issue_title"> عنوان الإصدار </string>
+    <string name="issue_assign_to"> تعيين إلى </string>
+    <string name="date_raised"> تاريخ الرفع </string>
+    <string name="date_fix"> تاريخ الإصلاح </string>
+    <string name="issue_status"> حالة المشكلة </string>
+    <string name="project_site_id"> رمز المشروع</string>
+    <string name="crite_date"> تاريخ الإنشاء </string>
+    <string name="issue_crite_date"> تاريخ الإبلاغ </string>
+    <string name="due_date"> تاريخ الاستحقاق </string>
+    <string name="status"> الحالة </string>
+    <string name="total_issue"> إجمالي العدد </string>
+    <string name="open"> فتح </string>
+    <string name="close"> إغلاق </string>
+    <string name="in_progress"> قيد التقدم </string>
+    <string name="on_hold"> قيد الانتظار </string>
+    <string name="project_inserted"> تم حفظ المعلومات بنجاح </string>
+    <string name="edit"> تحرير </string>
+    <string name="issues"> المشكلات </string>
+    <string name="err_msg_select_project_name"> حدد اسم المشروع </string>
+    <string name="err_msg_project_name"> أدخل اسم المشروع </string>
+    <string name="err_msg_project_location"> أدخل موقع المشروع </string>
+    <string name="err_msg_project_code"> أدخل رمز المشروع </string>
+    <string name="err_msg_project_code_exist"> كود المشروع موجود بالفعل </string>
+    <string name="err_msg_project_des"> أدخل وصف المشروع </string>
+    <string name="err_msg_issue_title"> أدخل العنوان </string>
+    <string name="err_msg_issue_assign_tp"> أدخل تعيينًا للاسم </string>
+    <string name="err_msg_issue_des"> أدخل وصفًا </string>
+    <string name="popup_edit"> تحرير </string>
+    <string name="popup_delete"> حذف </string>
+    <string name="popup_report"> تقرير </string>
+    <string name="project_zip"> نسخة احتياطية للمشروع (مضغوط) </string>
+    <string name="zip_msg"> مشاركة ملف مضغوط إلى البريد الإلكتروني أو بصندوق الإسقاط ، محرك متصفح الجوجل. </string>
+    <string name="move_text"> ملاحظة: المس بإصبعك مع الاستمرار لتحريك النص على الموقع المطلوب </string>
+    <string name="issue_image_one"> الصورة 1 </string>
+    <string name="issue_image_two"> الصورة 2 </string>
+    <string name="issue_image_three"> الصورة 3 </string>
+    <string name="issue_image_four"> الصورة 4 </string>
+    <string name="issue_image_five"> الصورة 5 </string>
+    <string name="filterby"> تصفية حسب </string>
+    <string name="category"> الفئة </string>
+    <string name="search"> بحث </string>
+    <string name="select_status"> الرجاء تحديد </string>
+    <string name="please_select"> الرجاء تحديد </string>
+    <string name="select_category"> غير قابل للتطبيق </string>
+    <string name="select_project"> يرجى تحديد المشروع </string>
+    <string name="select_issue"> الرجاء تحديد </string>
+    <string name="issue_category"> الفئة </string>
+    <string name="cat_Electric"> العمل الكهربائي </string>
+    <string name="cat_Plumbing"> السباكة </string>
+    <string name="cat_Flouring"> طحين </string>
+    <string name="cat_Wall_finishing"> تشطيب الجدار </string>
+    <string name="cat_Furniture"> أثاث </string>
+    <string name="cat_AC_placement"> موضع التيار المتردد </string>
+    <string name="cat_Decoration"> زخرفة </string>
+    <string name="cat_Painting"> الرسم </string>
+    <string name="cat_colouring"> تلوين </string>
+    <string name="cat_other"> أخرى </string>
+    <string name="all"> الكل </string>
+
+    <!--DefaultValue Settings-->
+    <string name="Default_Title"> العنوان الافتراضي للمشكلة </string>
+    <string name="Default_Description"> الوصف الافتراضي </string>
+    <string name="Assign_to"> تعيين لـ </string>
+
+    <!--General Config Settings-->
+    <string name="Issue"> تسمية / اسم قائمة التمزق / المشكلة / قائمة التثقيب </string>
+    <string name="IssuePlural"> تسمية / اسم قائمة التمزق / المشكلة / قائمة التثقيب </string>
+    <string name="Prepared_for"> مُجهز لـ </string>
+    <string name="Assign_to_general"> تعيين لـ </string>
+    <string name="Date_Raised"> تاريخ الرفع </string>
+    <string name="Due_Date"> تاريخ الاستحقاق </string>
+    <string name="Date_Format"> تنسيق التاريخ </string>
+    <string name="select_report_type"> حدد نوع التقرير </string>
+    <string name="select_image_type"> حدد نوع الصورة </string>
+
+    <!--Setting Values-->
+    <string name="General_Customization"> تغيير الكلمات العامة </string>
+    <string name="Company_Info"> معلومات الشركة </string>
+    <string name="Report_Config"> تكوين التقرير </string>
+    <string name="Default_values"> القيم الافتراضية </string>
+    <string name="Manage_Tag"> إدارة العلامات </string>
+
+    <!--report generate Values-->
+    <string name="Project_name"> اسم المشروع </string>
+    <string name="Report_type"> نوع التقرير </string>
+    <string name="Issue_status"> حالة المشكلة </string>
+    <string name="Image"> اختر صورة </string>
+    <string name="Report_Assign_to"> تعيين إلى </string>
+
+
+    <!--ManageTag Values-->
+    <string name="Electric_work"> العمل الكهربائي </string>
+    <string name="Plumbing"> السباكة </string>
+    <string name="Flouring"> طحين </string>
+    <string name="Wall_finishing"> تشطيب الجدار </string>
+    <string name="Furniture"> أثاث </string>
+    <string name="AC_placement"> موضع التيار المتردد </string>
+    <string name="Decoration"> زخرفة </string>
+    <string name="Painting"> الرسم </string>
+    <string name="Colouring"> تلوين </string>
+    <string name="Tag"> بطاقة شعار </string>
+    <string name="enter_text"> أدخل النص الخاص بك </string>
+    <string name="select_text_size"> حدد حجم النص </string>
+    <string name="cancel"> إلغاء </string>
+    <string name="anotation"> علق على الصور لتمييزها </string>
+    <string name="add_new_issue"> إضافة جديد </string>
+    <string name="default_image_storage_setting"> سيتم تخزين الصور داخليًا في التطبيق إذا احتفظنا بهذا الخيارON ، وإلا فإنه سينتقل إلى مكتبة الصور. </string>
+    <string name="multiple_img_msg"> سيتم إيقاف تشغيل هذا الإعداد افتراضيًا. ولكن إذا قمت بتشغيل هذا ، فسيسمح التطبيقلالتقاط صور متعددة. </string>
+    <string name="internal"> التخزين الداخلي </string>
+    <string name="note"> ملاحظة: </string>
+    <string name="note_paint"> ملاحظة: بعد وضع النص يمكنك السحب والانتقال إلى منطقة التصميم </string>
+    <string name="all_the_issue"> ملاحظة: سيتم حذف جميع المشكلات المتعلقة بهذا المشروع. </string>
+    <string name="successfully_deleted"> تم حذف السجل بنجاح </string>
+    <string name="Other"> غير قابل للتطبيق </string>
+    <string-array name="mobile_manufacturers">
+        <item> حدد عنصرًا واحدًا </item>
+        <item> سامسونج </item>
+        <item> فوكسكون </item>
+        <item> تفاح </item>
+        <item> أوبو </item>
+        <item> نوكيا </item>
+        <item> ليف </item>
+        <item> شاومى </item>
+        <item> هواوي </item>
+        <item> أسوس </item>
+        <item> لينوفو </item>
+    </string-array>
+
+    <!--Report parameter-->
+    <string name="pdf"> بي دي إف </string>
+    <string name="excel"> اكسل </string>
+    <string name="with_image"> بالصورة </string>
+    <string name="without_image"> بدون صورة </string>
+    <string name="status_open"> فتح </string>
+    <string name="status_inPro"> قيد التقدم </string>
+    <string name="status_OnHold"> قيد الانتظار </string>
+    <string name="status_Close"> إغلاق </string>
+
+    <!--Report Settings-->
+    <string name="Title"> ستكون هذه الخيارات في وضع إيقاف تشغيل القيم في صفحة غلاف التقرير </string>
+    <string name="prepare"> سيظهر هذا الخيار في صفحة غلاف التقرير </string>
+
+    <string name="title_show_cover_page"> يعمل هذا الخيار على تشغيل / إيقاف تشغيل صفحة غلاف التقرير. إذا استمررت عندها فقطتظهر صفحة غلاف التقرير. </string>
+    <string name="title_show_page_no_footer"> إذا كنت تريد إظهار رقم الصفحة في صفحات التقرير ، فاحتفظ بهذا الخيارقيد التشغيل. </string>
+    <string name="title_show_on_copy_write_text"> الرجاء إضافة نص مناسب سيتم عرضه في تذييل قالب التقرير. </string>
+    <string name="title_show_on_prepare_for"> اكتب اسم الشركة / الفرد الذي أرسل إليه التقرير. </string>
+
+    <!--Resize Image-->
+    <string name="selectimagesize"> افتراضي </string>
+    <string name="imagesize1"> منخفض </string>
+    <string name="imagesize2"> متوسط ​​</string>
+    <string name="imagesize3"> عالية </string>
+    <string name="cover_page"> إظهار صفحة الغلاف في التقرير </string>
+    <string name="address"> إظهار العنوان في التقرير </string>
+    <string name="page_number"> إظهار رقم الصفحة في التقرير </string>
+    <string name="timestamp"> إظهار الطابع الزمني على صور التقرير </string>
+    <string name="pdf_footer"> نص تذييل صفحة تقرير بي دي إف </string>
+    <string name="write_pdf_footer"> اكتب نص تذييل صفحة تقرير بي دي إف </string>
+    <string name="Generate_Report"> إنشاء </string>
+    <string name="Text_Report"> إنشاء تقرير </string>
+    <string name="notApplicable"> غير قابل للتطبيق </string>
+    <string name="successfully_updated"> تم حفظ المعلومات بنجاح </string>
+    <string name="there_are_no_project"> لم تتم إضافة أي مشاريع بعد. من فضلك </string>
+    <string name="there_are_no_issue"> لم تتم إضافة أية مشكلات إلى هذا المشروع حتى الآن. من فضلك </string>
+    <string name="dialog_title"> تأكيد </string>
+    <string name="there_no_issue"> لم تتم إضافة أية مشكلات حتى الآن. من فضلك </string>
+    <string name="there_no_report"> لم يتم إعداد تقرير بعد. من فضلك </string>
+    <string name="All"> الكل </string>
+    <string name="enter_text_note"> أدخل الملاحظة </string>
+    <string name="share"> مشاركة </string>
+    <string name="copy"> ينسخ </string>
+    <string name="zip"> إنشاء ملف أزيز </string>
+    <string name="confirm_delete_msg_report"> هل أنت متأكد أنك تريد حذف هذا التقرير </string>
+    <string name="report"> تقرير </string>
+    <string name="imageresizeTo"> حجم الصورة </string>
+    <string name="report_setting_msg"> يرجى ملء معلومات الشركة إذا كنت تريد إظهارها في خليج التقريرصفحة ص. تم تصميم صفحة غلاف التقرير لإظهار الشخص المفوض والتوقيع والشعار وما إلى ذلك. \ n الرجاء الانتقال إلى علامة التبويب "الإعداد" أو التكوين الأساسي الكامل. </string>
+    <string name="go_to_report"> تم إنشاء التقرير بنجاح. يرجى الذهاب إلى علامة التبويب تقرير للتحقق منه. </string>
+    <string name="singular"> المفرد </string>
+    <string name="plural"> جمع </string>
+    <string name="Ok"> موافق </string>
+    <string name="add_multiple_image"> تريد إضافة صور متعددة لـ </string>
+    <string name="Manage_Status"> إدارة الحالة </string>
+    <string name="first"> الرجاء إضافة الصورة 1 أولاً </string>
+    <string name="second"> الرجاء إضافة الصورة 2 أولاً </string>
+    <string name="third"> الرجاء إضافة الصورة رقم 3 أولاً </string>
+    <string name="fourth"> الرجاء إضافة الصورة رقم 4 أولاً </string>
+    <string name="start_date"> تاريخ البدء </string>
+    <string name="end_date"> تاريخ الانتهاء </string>
+    <string name="generate"> إنشاء ملف مضغوط للمشاركة </string>
+    <string name="link_to_google_map"> www.google.com </string>
+    <string name="Modulename1"> المشاريع </string>
+    <string name="Modulename2"> عقبات </string>
+    <string name="Modulename3"> تقرير </string>
+    <string name="Modulename4"> الإعدادات </string>
+    <string name="company_name"> اسم الشركة </string>
+    <string name="auditor_name"> اسم المدقق </string>
+    <string name="contact_number_with_country_code"> رقم جهة الاتصال برمز البلد </string>
+    <string name="logo"> شعار </string>
+    <string name="signature"> التوقيع </string>
+    <string name="person_signature"> توقيع الشخص </string>
+    <string name="edit_tag"> تحرير العلامة </string>
+    <string name="edit_project"> تحرير المشروع </string>
+    <string name="project"> مشروع </string>
+    <string name="undo"> تراجع </string>
+    <string name="redo"> إعادة </string>
+    <string name="camera"> الكاميرا </string>
+    <string name="color"> اللون </string>
+    <string name="size"> الحجم </string>
+    <string name="text"> نص </string>
+    <string name="arrow"> سهم </string>
+    <string name="line"> خط </string>
+    <string name="pen"> القلم </string>
+    <string name="circle"> دائرة </string>
+    <string name="rect"> المستقيم"</string>
+    <string name="crop">محصول</string>
+    <string name="write_status_name_here"> اكتب اسم الحالة هنا </string>
+    <string name="write_tag_name_here"> اكتب اسم العلامة هنا </string>
+    <string name="project_detail"> تفاصيل المشروع </string>
+    <string name="app_settings"> إعدادات التطبيق </string>
+    <string name="pdf_footer_text"> نص تذييل بي دي إف (حقوق النشر) </string>
+    <string name="support"> الدعم </string>
+    <string name="draw_your_signature_here"> ارسم توقيعك هنا </string>
+    <string name="clear"> صافي </string>
+    <string name="there_is_no_project_backup"> لا يوجد نسخ احتياطي للمشروع </string>
+    <string name="other"> أخرى </string>
+    <string name="delete"> حذف </string>
+    <string name="open_camera"> افتح الكاميرا </string>
+    <string name="gallery"> المعرض </string>
+    <string name="pick_color"> انتقاء اللون </string>
+    <string name="add"> يضيف </string>
+    <string name="advance_search"> بحث متقدم </string>
+    <string name="title"> العنوان </string>
+    <string name="site_location"> موقع الموقع </string>
+    <string name="project_code"> كود المشروع </string>
+    <string name="project_date"> تاريخ المشروع </string>
+    <string name="identified_issues"> المشكلات التي تم تحديدها </string>
+    <string name="description"> الوصف </string>
+    <string name="snag"> عقبة </string>
+    <string name="snags"> عقبات </string>
+    <string name="raised_date"> التاريخ المُثار </string>
+    <string name="option"> خيار </string>
+    <string name="options"> خيارات </string>
+    <string name="please_select_atleast">رجاء إختر وأتلست</string>
+    <string name="you_can_only_select_upto"> يمكنك الاختيار حتى </string>
+    <string name="done"> تم </string>
+    <string name="tag"> بطاقة شعار </string>
+    <string name="ok"> حسنًا </string>
+    <string name="there_is_no"> لا يوجد </string>تم تسجيل
+    <string name="recorded_for_this_project"> لهذا المشروع </string>
+    <string name="_issue_assign_to"> تعيين المشكلة إلى </string>
+    <string name="select_assign_to"> حدد تعيين إلى </string>
+    <string name="please_enter_few_words"> الرجاء إدخال كلمات قليلة </string>
+    <string name="exit_application"> هل تريد الخروج من التطبيق؟ </string>
+    <string name="click_yes_to_exit"> انقر فوق "نعم" للخروج! </string>
+    <string name="choose_language"> اختر اللغة </string>
+    <string name="english"> الإنجليزية </string>
+    <string name="german"> الألمانية </string>
+    <string name="spanish"> الإسبانية </string>
+    <string name="french"> الفرنسية </string>
+    <string name="italian"> إيطالي </string>
+    <string name="dutch">هولندي</string>
+    <string name="portuguese">البرتغالية</string>
+    <string name="polish">تلميع</string>
+    <string name="swedish">السويدية</string>
+    <string name="arabic">عربى</string>
+    <string name="change_language"> تغيير اللغة </string>
+    <string name="total"> الإجمالي </string>
+    <string name="reference_no"> رقم المرجع </string>
+    <string name="reference_number"> الرقم المرجعي </string>
+    <string name="title..."> العنوان ... </string>
+    <string name="add_new"> إضافة جديد </string>
+    <string name="no_image_available"> لا توجد صورة متاحة </string>
+    <string name="select_file"> حدد ملفًا </string>
+    <string name="select_image_from_gallery"> حدد صورة من المعرض </string>
+    <string name="send_mail"> إرسال بريد ... </string>
+    <string name="there_are_no"> لا يوجد </string>تمت إضافة
+    <string name="added_yet_please_tap_on_button_to_add_new"> حتى الآن. الرجاء الضغط على زر + لإضافة جديد </string>
+    <string name="no_match_found"> ​​لم يتم العثور على تطابق </string>
+    <string name="detail"> التفاصيل </string>
+    <string name="title_dialog_fragment_tutorial"> البرنامج التعليمي لشريحة الحوار </string>
+    <string name="please_enter_company_name"> الرجاء إدخال اسم الشركة </string>
+    <string name="please_enter_issue_title"> الرجاء إدخال عنوان المشكلة </string>
+    <string name="please_enter_description_of_issue"> الرجاء إدخال اسم الشخص المعتمد </string>
+    <string name="observation"> ملاحظة </string>
+    <string name="observations"> ملاحظات </string>
+    <string name="want_to_add_multiple_images_for"> تريد إضافة صور متعددة لـ </string>
+    <string name="please_assign_someone"> الرجاء تعيين شخص ما </string>
+    <string name="rate_us"> قيمنا </string>
+    <string name="feedback_or_support"> تعليق / يدعم </string>
+    <string name="settings"> الإعدادات </string>
+    <string name="zip_file_point1"> 1. قم بتنزيل الملف المضغوط المرفق مع هذا البريد الإلكتروني. </string>
+    <string name="zip_file_point2"> 2. ثم اضغط على الملف المضغوط بعد التنزيل ، إما من مركز الإشعارات أوتحميل التطبيق. </string>
+<!--    <string name="zip_file_point3"> 3. سيُظهر لك رمز فحص الموقع والنقر على الرمز البريديmport إلى تطبيق فحص الموقع. </string>-->
+    <string name="zip_file_point3"> 3.سيُظهر لك "أيقونة فحص الموقع" والنقر على الرمز المضغوط سوف يتم استيراده إلى تطبيق فحص الموقع. </string>
+    <string name="for_more_help"> لمزيد من المساعدة ، يرجى زيارة الرابط التالي. </string>
+    <string name="share_with"> مشاركة مع </string>
+    <string name="share_file_using"> مشاركة الملف باستخدام </string>
+    <string name="hello"> مرحبًا </string>
+    <string name="permission_is_required_for_import_the_project"> الإذن مطلوب لاستيراد المشروع </string>
+    <string name="device_have_no_application_to_open_this_file._please_download_from_playstore."> يحتوي الجهازلا يوجد تطبيق لفتح هذا الملف. يرجى التنزيل من playstore. </string>
+</resources>

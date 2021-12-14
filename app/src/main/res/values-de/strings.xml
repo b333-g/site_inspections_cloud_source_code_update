@@ -125,8 +125,8 @@
     <string name="Default_Description">Standardbeschreibung</string>
     <string name="Assign_to">Zuweisen an</string>
     <!--Allgemeine Konfigurationseinstellungen-->
-    <string name="Issue">Label/Name für Snagging/Issue/Punch-Liste</string>
-    <string name="IssuePlural"> Label/Name für Snagging/Issue/Punch-Liste</string>
+    <string name="Issue">Label/Name für Hängenbleiben/Issue/Punch-Liste</string>
+    <string name="IssuePlural"> Label/Name für Hängenbleiben/Issue/Punch-Liste</string>
     <string name="Prepared_for">Vorbereitet für</string>
     <string name="Assign_to_general">Zuweisen an</string>
     <string name="Date_Raised">Erhobenes Datum</string>
@@ -234,7 +234,7 @@ angezeigt wird.</string>
 des Berichts ist so gestaltet, dass es eine autorisierte Person , eine Unterschrift, ein Logo usw. anzeigt. \nBitte gehen Sie zur Registerkarte "Einstellungen" und schließen
 Sie die Grundkonfiguration ab.</string>
     <string name="go_to_report">Bericht wurde erfolgreich erstellt. Bitte gehen Sie zur Registerkarte Bericht, um dies zu überprüfen.</string>
-    <string name="singular">Singuler</string>
+    <string name="singular">Einzelperson</string>
     <string name="plural">Plural</string>
     <string name="Ok">OK</string>
     <string name="add_multiple_image">Möchten Sie mehrere Bilder hinzufügen für</string>
@@ -295,7 +295,7 @@ Sie die Grundkonfiguration ab.</string>
     <string name="identified_issues">Identifizierte Probleme</string>
     <string name="description">Beschreibung</string>
     <string name="snag">Hänge</string>
-    <string name="snags">Snags</string>
+    <string name="snags">Haken</string>
     <string name="raised_date">Erhobenes Datum</string>
     <string name="option"> Option</string>
     <string name="options">Optionen</string>
@@ -322,6 +322,8 @@ Sie die Grundkonfiguration ab.</string>
     <string name="portuguese">Portugiesisch</string>
     <string name="polish">Polieren</string>
     <string name="swedish">Schwedisch</string>
+    <string name="arabic">Arabisch</string>
+
 
     <string name="change_language">Sprache ändern</string>
     <string name="total">Gesamt</string>
@@ -346,7 +348,7 @@ Sie die Grundkonfiguration ab.</string>
     <string name="want_to_add_multiple_images_for">Möchten Sie mehrere Bilder hinzufügen für</string>
     <string name="please_assign_someone">Bitte weisen Sie jemanden zu</string>
     <string name="rate_us">Bewerte uns</string>
-    <string name="feedback_or_support">FeedBack/Support</string>
+    <string name="feedback_or_support">Rückmeldung/Unterstützung</string>
     <string name="settings">Einstellungen</string>
     <string name="zip_file_point1">1. Laden Sie die mit dieser E-Mail angehängte ZIP-Datei herunter.</string>
     <string name="zip_file_point2">2. Tippen Sie dann nach dem Download auf die ZIP-Datei, entweder über das Benachrichtigungscenter oder die Download-App.</string>

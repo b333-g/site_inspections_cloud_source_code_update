@@ -291,7 +291,7 @@ voltooi de basisconfiguratie.</string>
     <string name="project_date">Projectdatum</string>
     <string name="identified_issues"> Geïdentificeerde problemen</string>
     <string name="description">Beschrijving</string>
-    <string name="snag">Snag</string>
+    <string name="snag">intoppo</string>
     <string name="snags">Haakpunten</string>
     <string name="raised_date">Verhoogde datum</string>
     <string name="option"> optie</string>
@@ -319,6 +319,7 @@ voltooi de basisconfiguratie.</string>
     <string name="portuguese">Portuguese</string>
     <string name="polish">Portugees</string>
     <string name="swedish">Zweeds</string>
+    <string name="arabic">Arabisch</string>
 
     <string name="change_language">Taal wijzigen</string>
     <string name="total">Totaal</string>

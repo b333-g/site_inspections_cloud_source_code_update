@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:layoutDirection="ltr"
     android:fitsSystemWindows="true"
     android:clickable="true"
     android:orientation="vertical">
@@ -11,6 +12,7 @@
     <RelativeLayout
         android:id="@+id/rl_toolbar"
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorAccent"
         app:layout_scrollFlags="scroll|enterAlways"
@@ -22,13 +24,16 @@
             android:layout_width="50dp"
             android:layout_height="match_parent"
             android:gravity="left"
+            android:layoutDirection="ltr"
             android:layout_alignParentLeft="true"
             android:visibility="visible"
-            android:padding="@dimen/pending_tiny_large">
+            android:padding="@dimen/pending_tiny_large"
+            android:layout_alignParentStart="true">
 
 
             <ImageView
                 android:layout_width="wrap_content"
+                android:layoutDirection="ltr"
                 android:layout_height="wrap_content"
                 android:layout_gravity="left"
                 android:padding="@dimen/pending_medium"
@@ -44,7 +49,9 @@
             android:text="@string/Manage_Status"
             android:textColor="@color/white"
             android:textSize="@dimen/text_large"
-            android:textStyle="normal" />
+            android:textDirection="ltr"
+            android:textStyle="normal"
+            android:layout_toEndOf="@+id/ll_BackSettingManageTag" />
 
         <LinearLayout
             android:id="@+id/ll_AddGenSetting"
@@ -52,13 +59,16 @@
             android:layout_height="match_parent"
             android:layout_alignParentRight="true"
             android:visibility="gone"
-            android:padding="@dimen/pending_medium">
+            android:layoutDirection="ltr"
+            android:padding="@dimen/pending_medium"
+            android:layout_alignParentEnd="true">
 
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="left"
+                android:layoutDirection="ltr"
                 android:padding="@dimen/pending_medium"
                 android:src="@drawable/right" />
         </LinearLayout>
@@ -70,6 +80,7 @@
 
     <FrameLayout
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
@@ -86,10 +97,11 @@
             android:layout_alignParentRight="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layoutDirection="ltr"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
             android:src="@drawable/fab_add"
-            />
+            android:layout_alignParentEnd="true" />
 
     </FrameLayout>
 

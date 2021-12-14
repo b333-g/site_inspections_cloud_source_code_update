@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:fab="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_fragment_issue_list"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginBottom="0dp"
     android:background="@android:color/white"
-    android:gravity="center_horizontal"
     android:clickable="true"
-    android:id="@+id/root_fragment_issue_list"
+    android:gravity="center_horizontal"
+    android:layoutDirection="ltr"
     android:orientation="vertical">
-
-
 
 
     <RelativeLayout
@@ -22,96 +20,100 @@
         android:layout_marginBottom="0dp"
         android:background="@android:color/white"
         android:gravity="center_horizontal"
+        android:layoutDirection="ltr"
         android:orientation="vertical">
-
-
-
 
 
         <LinearLayout
-        android:id="@+id/root_layout_issue"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="0dp"
-        android:background="@android:color/white"
-        android:gravity="center_horizontal"
-        android:orientation="vertical">
-
-        <android.support.design.widget.AppBarLayout
-            android:id="@+id/actionBarProjectList"
+            android:id="@+id/root_layout_issue"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+            android:layout_height="match_parent"
+            android:layout_marginBottom="0dp"
+            android:background="@android:color/white"
+            android:gravity="center_horizontal"
+            android:layoutDirection="ltr"
+            android:orientation="vertical">
 
-            <android.support.v7.widget.Toolbar
-                android:id="@+id/toolbar"
+            <android.support.design.widget.AppBarLayout
+                android:id="@+id/actionBarProjectList"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@color/colorAccent"
-                app:layout_scrollFlags="scroll|enterAlways"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light" >
+                android:layoutDirection="ltr"
+                android:layout_height="wrap_content"
+                android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-                <RelativeLayout
+                <android.support.v7.widget.Toolbar
+                    android:id="@+id/toolbar"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layoutDirection="ltr"
+                    android:layout_height="?attr/actionBarSize"
+                    android:background="@color/colorAccent"
+                    app:layout_scrollFlags="scroll|enterAlways"
+                    app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+                    <RelativeLayout
+                        android:layoutDirection="ltr"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
 
 
-                    <TextView
-                        android:id="@+id/textViewIssueListTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/issues"
-                        android:textColor="@color/white"
-                        android:textStyle="normal"
-                        android:textSize="@dimen/text_large"
-                        android:layout_centerVertical="true"/>
-
-
-                    <LinearLayout
-                        android:id="@+id/ll_SearchIssueList"
-                        android:layout_width="50dp"
-                        android:layout_height="match_parent"
-                        android:layout_alignParentRight="true"
-                        android:gravity="right"
-                        android:padding="@dimen/pending_medium">
-
-
-                        <ImageView
+                        <TextView
+                            android:id="@+id/textViewIssueListTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:text="@string/issues"
+                            android:textDirection="ltr"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_large"
+                            android:textStyle="normal" />
+
+
+                        <LinearLayout
+                            android:id="@+id/ll_SearchIssueList"
+                            android:layoutDirection="ltr"
+                            android:layout_width="50dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
                             android:layout_alignParentRight="true"
-                            android:padding="@dimen/pending_medium"
-                            android:src="@drawable/search_menu" />
-                    </LinearLayout>
-                </RelativeLayout>
-            </android.support.v7.widget.Toolbar>
+                            android:gravity="right"
+                            android:padding="@dimen/pending_medium">
 
 
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layoutDirection="ltr"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentRight="true"
+                                android:padding="@dimen/pending_medium"
+                                android:src="@drawable/search_menu" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </android.support.v7.widget.Toolbar>
 
-        </android.support.design.widget.AppBarLayout>
 
-
+            </android.support.design.widget.AppBarLayout>
 
 
             <LinearLayout
                 android:id="@+id/root_layout"
                 android:layout_width="match_parent"
+                android:layoutDirection="ltr"
                 android:layout_height="match_parent"
                 android:background="@color/white"
                 android:gravity="center_horizontal|center_vertical"
                 android:orientation="vertical">
 
                 <com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView
-
                     android:id="@+id/issuelist_RecyclerIssue"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    app:fastScrollThumbColor="@color/colorAccent"
+                    android:layoutDirection="ltr"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="visible"
                     app:fastScrollPopupBgColor="@color/colorAccent"
                     app:fastScrollPopupTextColor="@android:color/primary_text_dark"
-                    android:nestedScrollingEnabled="false"
-                    android:visibility="visible"/>
-
+                    app:fastScrollThumbColor="@color/colorAccent" />
 
 
                 <RelativeLayout
@@ -119,6 +121,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
+                    android:layoutDirection="ltr"
                     android:layout_margin="0dp"
                     android:visibility="gone">
 
@@ -126,9 +129,10 @@
                         android:id="@+id/image_empty"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layoutDirection="ltr"
                         android:layout_centerHorizontal="true"
                         android:src="@drawable/empty_issue"
-                        android:visibility="visible"/>
+                        android:visibility="visible" />
 
                     <TextView
                         android:id="@+id/text_empty"
@@ -137,17 +141,19 @@
                         android:layout_below="@id/image_empty"
                         android:layout_centerHorizontal="true"
                         android:gravity="center"
+                        android:textDirection="ltr"
                         android:text="string/there_no_issue"
                         android:textColor="@color/light_grey"
                         android:textSize="@dimen/text_medium"
                         android:textStyle="normal"
-                        android:visibility="visible"/>
+                        android:visibility="visible" />
 
                     <TextView
                         android:id="@+id/text_empty_hints"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/text_empty"
+                        android:textDirection="ltr"
                         android:layout_centerHorizontal="true"
                         android:layout_marginTop="@dimen/margin_tiny"
                         android:gravity="center"
@@ -159,38 +165,34 @@
                 </RelativeLayout>
 
 
-
-
             </LinearLayout>
 
 
-
-    </LinearLayout>
+        </LinearLayout>
 
         <android.support.design.widget.FloatingActionButton
             android:id="@+id/fab_AddNewIssue_IssueList"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-
-            android:layout_margin="@dimen/fab_margin"
-            android:layout_alignParentBottom="true"
             android:layout_alignParentRight="true"
-            android:src="@drawable/fab_add"
-            />
+            android:layoutDirection="ltr"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/fab_margin"
+            android:src="@drawable/fab_add" />
 
 
         <android.support.design.widget.FloatingActionButton
             android:id="@+id/fab_BackToIssueList"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-
-            android:layout_margin="@dimen/fab_margin"
-            android:layout_alignParentBottom="true"
             android:layout_alignParentRight="true"
+            android:layoutDirection="ltr"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/fab_margin"
             android:src="@drawable/backarrow"
-            android:visibility="gone"/>
+            android:visibility="gone" />
 
     </RelativeLayout>
 

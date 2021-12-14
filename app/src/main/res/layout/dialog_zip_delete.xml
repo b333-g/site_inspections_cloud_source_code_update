@@ -3,18 +3,20 @@
     android:id="@+id/popup"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-
+    android:layoutDirection="ltr"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/removediaolg"
         android:layout_width="wrap_content"
+        android:layoutDirection="ltr"
         android:layout_height="wrap_content"
         android:layout_gravity="right">
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh2"
             android:layout_height="@dimen/menu_icon_wh2"
+            android:layoutDirection="ltr"
             android:layout_gravity="center_vertical"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/delete"
@@ -25,6 +27,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/pending_medium">
@@ -33,6 +36,7 @@
         <LinearLayout
             android:id="@+id/llDeleteZip"
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="@dimen/default_height"
             android:orientation="horizontal">
 
@@ -40,6 +44,7 @@
             <ImageView
                 android:layout_width="@dimen/menu_icon_wh"
                 android:layout_height="@dimen/menu_icon_wh"
+                android:layoutDirection="ltr"
                 android:layout_gravity="center_vertical"
                 android:padding="@dimen/pending_tiny"
                 android:src="@drawable/delete"
@@ -52,8 +57,9 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginLeft="@dimen/margin_medium_large"
                 android:text="@string/popup_delete"
-
-                android:textSize="@dimen/text_small"></TextView>
+                android:textDirection="ltr"
+                android:textSize="@dimen/text_small"
+                android:layout_marginStart="@dimen/margin_medium_large" />
 
 
         </LinearLayout>
@@ -69,6 +75,7 @@
         <LinearLayout
             android:id="@+id/llShareZip"
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="@dimen/default_height"
             android:orientation="horizontal">
 
@@ -76,6 +83,7 @@
             <ImageView
                 android:layout_width="@dimen/menu_icon_wh"
                 android:layout_height="@dimen/menu_icon_wh"
+                android:layoutDirection="ltr"
                 android:layout_gravity="center_vertical"
                 android:padding="@dimen/pending_tiny"
                 android:src="@drawable/share"
@@ -84,11 +92,12 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textDirection="ltr"
                 android:layout_gravity="center_vertical"
                 android:layout_marginLeft="@dimen/margin_medium_large"
                 android:text="@string/share"
-
-                android:textSize="@dimen/text_small"></TextView>
+                android:textSize="@dimen/text_small"
+                android:layout_marginStart="@dimen/margin_medium_large" />
 
         </LinearLayout>
 

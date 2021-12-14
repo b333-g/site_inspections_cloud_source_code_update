@@ -3,10 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:fab="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
+    android:layoutDirection="ltr"
     android:layout_height="match_parent"
     android:clickable="true">
 
     <RelativeLayout
+        android:layoutDirection="ltr"
         android:id="@+id/fabFrame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -16,12 +18,14 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layoutDirection="ltr"
             android:background="@color/white"
             android:fitsSystemWindows="true"
             android:orientation="vertical">
 
             <android.support.design.widget.AppBarLayout
                 android:id="@+id/actionBarProjectList"
+                android:layoutDirection="ltr"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
@@ -30,6 +34,7 @@
                     android:id="@+id/toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
+                    android:layoutDirection="ltr"
                     android:background="@color/colorAccent"
                     app:layout_scrollFlags="scroll|enterAlways"
                     app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
@@ -38,6 +43,7 @@
                         android:id="@+id/ll_BackProjectBackupZip"
                         android:layout_width="50dp"
                         android:layout_height="match_parent"
+                        android:layoutDirection="ltr"
                         android:layout_alignParentLeft="true"
                         android:gravity="left"
                         android:padding="@dimen/pending_tiny_large"
@@ -45,6 +51,7 @@
 
                         <ImageView
                             android:layout_width="wrap_content"
+                            android:layoutDirection="ltr"
                             android:layout_height="wrap_content"
                             android:layout_gravity="left"
                             android:padding="@dimen/pending_medium"
@@ -55,6 +62,7 @@
                         android:id="@+id/textViewProjectDetailTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:textDirection="ltr"
                         android:layout_centerVertical="true"
                         android:layout_toRightOf="@+id/ll_BackProjectBackupZip"
                         android:text="@string/project_zip"
@@ -70,6 +78,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/margin_tiny"
+                android:layoutDirection="ltr"
                 android:layout_alignParentLeft="true"
                 android:gravity="left|center_vertical"
                 android:background="@color/light_grey"
@@ -81,6 +90,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
+                    android:textDirection="ltr"
                     android:layout_toRightOf="@+id/ll_BackProjectBackupZip"
                     android:text="@string/zip_msg"
                     android:textColor="@color/white"
@@ -95,6 +105,7 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:layout_margin="@dimen/margin_tiny"
+                android:layoutDirection="ltr"
                 android:layout_below="@+id/ll_msg"
                 android:layout_marginTop="@dimen/margin_medium">
 
@@ -117,6 +128,7 @@
                             <RelativeLayout
                                 android:id="@+id/layout_empty"
                                 android:layout_width="wrap_content"
+                                android:layoutDirection="ltr"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:layout_margin="0dp"
@@ -127,6 +139,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_centerHorizontal="true"
+                                    android:layoutDirection="ltr"
                                     android:src="@drawable/zip_icon_light_gray"
                                     android:visibility="visible" />
 
@@ -137,6 +150,7 @@
                                     android:layout_below="@id/image_empty"
                                     android:layout_centerHorizontal="true"
                                     android:gravity="center"
+                                    android:textDirection="ltr"
                                     android:text="There is no project backup"
                                     android:textColor="@color/light_grey"
                                     android:textSize="@dimen/text_medium"
@@ -148,6 +162,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_below="@id/text_empty"
+                                    android:textDirection="ltr"
                                     android:layout_centerHorizontal="true"
                                     android:layout_marginTop="@dimen/margin_tiny"
                                     android:gravity="center"

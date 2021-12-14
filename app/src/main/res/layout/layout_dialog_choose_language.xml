@@ -5,11 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="10dp"
+    android:layoutDirection="ltr"
     app:cardCornerRadius="12dp"
     app:cardElevation="1dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:padding="@dimen/_10dp"
         android:layout_height="wrap_content"
         >
@@ -17,6 +19,7 @@
         <LinearLayout
             android:id="@+id/ll1"
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="wrap_content"
             android:layout_above="@+id/btnOk"
             android:layout_alignParentTop="true"
@@ -26,6 +29,7 @@
                 android:id="@+id/tvLableChooseLanguage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textDirection="ltr"
                 android:text="@string/choose_language"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:textColor="@color/black_de" />
@@ -47,6 +51,7 @@
             android:layout_alignParentEnd="true"
             android:layout_alignParentRight="true"
             android:layout_gravity="right"
+            android:textDirection="ltr"
             android:layout_alignParentBottom="true"
             android:background="?selectableItemBackground"
             android:padding="@dimen/_10dp"

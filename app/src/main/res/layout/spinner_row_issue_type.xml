@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="@dimen/default_height"
+    android:layoutDirection="ltr"
     android:orientation="horizontal">
 
     <TextView
@@ -9,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:text=""
+        android:textDirection="ltr"
         android:paddingLeft="@dimen/pending_medium"
         android:textColor="@color/colorPrimary"
         android:textSize="@dimen/text_small"

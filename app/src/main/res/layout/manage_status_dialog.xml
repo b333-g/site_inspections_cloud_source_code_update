@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
+    android:layoutDirection="ltr"
     android:layout_height="@dimen/dialog_box_height"
     android:background="@color/white"
     android:padding="@dimen/pending_medium">
 
     <LinearLayout
         android:layout_width="match_parent"
+        android:layoutDirection="ltr"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:layout_marginTop="@dimen/margin_medium"
@@ -14,6 +16,7 @@
 
         <ImageView
             android:layout_width="@dimen/default_box_height"
+            android:layoutDirection="ltr"
             android:layout_height="@dimen/default_box_height"
             android:visibility="gone"
             android:src="@drawable/delete" />
@@ -24,6 +27,7 @@
             android:text="@string/confirm"
             android:textColor="@color/colorAccent"
             android:textSize="@dimen/text_large_medium"
+            android:textDirection="ltr"
             android:visibility="gone"
             android:textStyle="bold" />
 
@@ -32,7 +36,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="@dimen/text_large"
-            android:textColorHint="@color/colorAccent">
+            android:textDirection="ltr"
+            android:textColorHint="@color/colorAccent"
+            android:layout_alignParentStart="true">
 
 
             <android.support.design.widget.TextInputEditText
@@ -42,6 +48,7 @@
                 android:fontFamily="@font/roboto_regular"
                 android:hint="@string/write_status_name_here"
                 android:singleLine="true"
+                android:textDirection="ltr"
                 android:inputType="textCapSentences"
                 android:textColorHint="@color/colorAccent"
                 android:textSize="@dimen/text_small" />
@@ -54,7 +61,9 @@
             android:gravity="bottom"
             android:layout_toLeftOf="@+id/llcountIssueTitle"
             style="@style/errorTextColor"
-            android:textSize="@dimen/text_small"/>
+            android:textDirection="ltr"
+            android:textSize="@dimen/text_small"
+            android:layout_toStartOf="@+id/llcountIssueTitle" />
 
     </LinearLayout>
 
@@ -62,6 +71,7 @@
         android:id="@+id/ll_bottom"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/height_30"
+        android:layoutDirection="ltr"
         android:layout_alignParentBottom="true"
         android:orientation="horizontal"
         android:layout_centerHorizontal="true"
@@ -75,12 +85,14 @@
             android:textStyle="normal"
             android:background="@drawable/button_bg"
             android:text="@string/cancel"
+            android:layoutDirection="ltr"
             android:textAllCaps="false"
             android:layout_weight="1"
             android:layout_marginTop="0dp"
             android:layout_marginRight="@dimen/margin_large"
             android:textColor="@android:color/white"
-            android:textSize="@dimen/text_medium" />
+            android:textSize="@dimen/text_medium"
+            android:layout_marginEnd="@dimen/margin_large" />
 
         <Button
             android:id="@+id/save"
@@ -88,13 +100,15 @@
             android:layout_height="match_parent"
             android:layout_marginTop="0dp"
             android:textStyle="normal"
+            android:layoutDirection="ltr"
             android:background="@drawable/button_bg"
             android:text="@string/save"
             android:textAllCaps="false"
             android:layout_weight="1"
             android:layout_marginLeft="@dimen/margin_large"
             android:textColor="@android:color/white"
-            android:textSize="@dimen/text_medium" />
+            android:textSize="@dimen/text_medium"
+            android:layout_marginStart="@dimen/margin_large" />
 
     </LinearLayout>
 </RelativeLayout>

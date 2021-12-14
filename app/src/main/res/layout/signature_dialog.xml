@@ -4,52 +4,56 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fitsSystemWindows="true"
+    android:layoutDirection="ltr"
     android:orientation="vertical">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layoutDirection="ltr"
         android:orientation="horizontal">
 
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/pending_5dp"
-        android:textColor="@color/colorAccent"
-        android:layout_centerInParent="true"
-        android:gravity="center"
-        android:text="@string/draw_your_signature_here"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:padding="@dimen/pending_5dp"
+            android:text="@string/draw_your_signature_here"
+            android:textColor="@color/colorAccent"
+            android:textDirection="ltr" />
 
 
-    <ImageView
-        android:id="@+id/imgCancel"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_alignParentRight="true"
-        android:layout_margin="@dimen/margin_left_right_10dp"
-        android:src="@drawable/cancel"/>
+        <ImageView
+            android:id="@+id/imgCancel"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_margin="@dimen/margin_left_right_10dp"
+            android:layoutDirection="ltr"
+            android:src="@drawable/cancel" />
 
     </RelativeLayout>
 
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layoutDirection="ltr">
 
 
-
-    <com.kyanogen.signatureview.SignatureView
-        xmlns:sign="http://schemas.android.com/apk/res-auto"
-        android:id="@+id/signature_view"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_weight="1"
-        sign:penSize="5dp"
-        sign:backgroundColor="#fff"
-        sign:penColor="#000"
-        sign:enableSignature="true"/>
-
+        <com.kyanogen.signatureview.SignatureView xmlns:sign="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/signature_view"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_weight="1"
+            android:layoutDirection="ltr"
+            sign:backgroundColor="#fff"
+            sign:enableSignature="true"
+            sign:penColor="#000"
+            sign:penSize="5dp" />
 
 
     </FrameLayout>
@@ -57,35 +61,37 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:weightSum="2"
-        android:orientation="horizontal">
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        android:weightSum="2">
 
 
         <Button
-            android:layout_weight="1"
+            android:id="@+id/clear"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/clear"
+            android:layout_weight="1"
             android:background="@color/colorAccent"
-            android:textColor="@color/white"
-            android:text="@string/clear"/>
+            android:layoutDirection="ltr"
+            android:text="@string/clear"
+            android:textColor="@color/white" />
 
         <android.support.v4.widget.Space
             android:layout_width="5dp"
             android:layout_height="wrap_content" />
+
         <Button
-            android:layout_weight="1"
+            android:id="@+id/save"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/save"
+            android:layout_weight="1"
             android:background="@color/colorAccent"
-            android:textColor="@color/white"
-            android:text="@string/save"/>
-
+            android:layoutDirection="ltr"
+            android:text="@string/save"
+            android:textColor="@color/white" />
 
 
     </LinearLayout>
-
 
 
 </LinearLayout>

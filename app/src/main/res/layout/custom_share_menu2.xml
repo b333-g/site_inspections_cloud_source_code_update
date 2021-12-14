@@ -3,12 +3,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:id="@+id/popup"
-
+    android:layoutDirection="ltr"
     android:background="@drawable/border"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="wrap_content"
+        android:layoutDirection="ltr"
         android:layout_height="wrap_content"
         android:layout_gravity="right"
         android:id="@+id/removediaolg">
@@ -16,6 +17,7 @@
         <ImageView
             android:layout_width="@dimen/menu_icon_wh2"
             android:layout_height="@dimen/menu_icon_wh2"
+            android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/delete"
             android:tint="@color/colorAccent"
@@ -29,6 +31,7 @@
 
     <LinearLayout
         android:id="@+id/llOnePopup"
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:orientation="horizontal">
@@ -36,6 +39,7 @@
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
+            android:layoutDirection="ltr"
             android:layout_height="@dimen/menu_icon_wh"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/share"
@@ -48,9 +52,10 @@
             android:layout_height="wrap_content"
             android:text="@string/share"
             android:textSize="@dimen/text_small"
+            android:textDirection="ltr"
             android:layout_marginLeft="@dimen/margin_medium_large"
             android:layout_gravity="center_vertical"
-            >
+            android:layout_marginStart="@dimen/margin_medium_large">
         </TextView>
 
     </LinearLayout>
@@ -64,6 +69,7 @@
     </View>
     <LinearLayout
         android:id="@+id/llTwoPopup"
+        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:orientation="horizontal">
@@ -75,7 +81,7 @@
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/delete"
             android:tint="@color/colorAccent"
-
+            android:layoutDirection="ltr"
             android:layout_gravity="center_vertical"
             />
         <TextView
@@ -83,9 +89,10 @@
             android:layout_height="wrap_content"
             android:text="@string/popup_delete"
             android:textSize="@dimen/text_small"
+            android:textDirection="ltr"
             android:layout_marginLeft="@dimen/margin_medium_large"
             android:layout_gravity="center_vertical"
-            >
+            android:layout_marginStart="@dimen/margin_medium_large">
         </TextView>
 
 

@@ -4,36 +4,40 @@
     xmlns:fab="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root_fragment_project_list"
     android:layout_width="match_parent"
+    android:layoutDirection="ltr"
     android:layout_height="match_parent"
-    android:clickable="true">
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
         android:id="@+id/root_layout_myanimal"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="0dp"
+        android:layoutDirection="ltr"
         android:background="@android:color/white"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:clickable="true">
+        android:clickable="true"
+        android:focusable="true">
 
 
         <RelativeLayout
             android:layout_width="match_parent"
+            android:layoutDirection="ltr"
             android:layout_height="match_parent">
-
-
-
 
             <android.support.design.widget.AppBarLayout
                 android:id="@+id/actionBarProjectList"
                 android:layout_width="match_parent"
+                android:layoutDirection="ltr"
                 android:layout_height="wrap_content"
                 android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
 
                 <FrameLayout
                     android:id="@+id/toolbar_container"
+                    android:layoutDirection="ltr"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
@@ -41,12 +45,14 @@
                     android:id="@+id/toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
+                    android:layoutDirection="ltr"
                     android:background="@color/colorAccent"
                     app:layout_scrollFlags="scroll|enterAlways"
                     app:popupTheme="@style/ThemeOverlay.AppCompat.Light" >
 
                     <RelativeLayout
                         android:layout_width="match_parent"
+                        android:layoutDirection="ltr"
                         android:layout_height="match_parent">
 
 
@@ -57,7 +63,7 @@
                             android:text="@string/tab_project"
                             android:textColor="@color/white"
                             android:textSize="@dimen/text_large"
-
+                            android:textDirection="ltr"
                             android:textStyle="normal" />
 
 
@@ -67,15 +73,19 @@
                         android:layout_height="match_parent"
                         android:layout_alignParentRight="true"
                         android:visibility="gone"
+                        android:layoutDirection="ltr"
                         android:gravity="right"
-                        android:padding="@dimen/pending_medium">
+                        android:padding="@dimen/pending_medium"
+                        android:layout_alignParentEnd="true">
 
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layoutDirection="ltr"
                             android:layout_alignParentRight="true"
                             android:padding="@dimen/pending_medium"
-                            android:src="@drawable/search_menu" />
+                            android:src="@drawable/search_menu"
+                            android:layout_alignParentEnd="true" />
                     </LinearLayout>
                     </RelativeLayout>
                 </android.support.v7.widget.Toolbar>
@@ -101,16 +111,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_below="@+id/actionBarProjectList"
+                android:layoutDirection="ltr"
                 android:background="@color/white"
                 android:gravity="center_horizontal|center_vertical"
                 android:orientation="vertical">
 
                 <com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView
-
                     android:id="@+id/projectlist_Recycler"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     app:fastScrollThumbColor="@color/colorAccent"
+                    android:layoutDirection="ltr"
                     app:fastScrollPopupBgColor="@color/colorAccent"
                     app:fastScrollPopupTextColor="@android:color/primary_text_dark"
                     android:nestedScrollingEnabled="false"
@@ -120,6 +131,7 @@
                 <RelativeLayout
                     android:id="@+id/layout_empty"
                     android:layout_width="wrap_content"
+                    android:layoutDirection="ltr"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_margin="0dp"
@@ -128,6 +140,7 @@
                     <ImageView
                         android:id="@+id/image_empty"
                         android:layout_width="wrap_content"
+                        android:layoutDirection="ltr"
                         android:layout_height="wrap_content"
                         android:layout_centerHorizontal="true"
                         android:src="@drawable/empty_icon"
@@ -140,6 +153,7 @@
                         android:layout_below="@id/image_empty"
                         android:layout_centerHorizontal="true"
                         android:gravity="center"
+                        android:textDirection="ltr"
                         android:text="@string/there_are_no_project"
                         android:textColor="@color/light_grey"
                         android:textSize="@dimen/text_medium"
@@ -153,6 +167,7 @@
                         android:layout_below="@id/text_empty"
                         android:layout_centerHorizontal="true"
                         android:layout_marginTop="@dimen/margin_tiny"
+                        android:textDirection="ltr"
                         android:gravity="center"
                         android:text="@string/add_new_project"
                         android:textColor="@color/light_grey"
@@ -169,10 +184,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"
+                android:layoutDirection="ltr"
                 android:layout_margin="@dimen/fab_margin"
                 android:layout_alignParentBottom="true"
                 android:layout_alignParentRight="true"
-                android:src="@drawable/fab_add" />
+                android:src="@drawable/fab_add"
+                android:layout_alignParentEnd="true" />
 
         </RelativeLayout>
     </LinearLayout>
