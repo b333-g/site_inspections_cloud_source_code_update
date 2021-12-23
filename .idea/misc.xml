@@ -3,7 +3,11 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/add_new_project.xml" value="0.1" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/custom_multi_select.xml" value="0.18795289855072464" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/dialog_fragment.xml" value="0.18795289855072464" />
         <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_detail.xml" value="0.1" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_info.xml" value="0.18795289855072464" />
         <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_list.xml" value="0.1" />
         <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/search_view.xml" value="0.1984375" />
         <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/suggest_item.xml" value="0.1984375" />
