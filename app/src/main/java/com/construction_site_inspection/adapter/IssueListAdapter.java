@@ -1,12 +1,11 @@
 package com.construction_site_inspection.adapter;
 
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.support.v7.widget.RecyclerView;
-import android.support.v7.widget.helper.ItemTouchHelper;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.DragEvent;
@@ -116,7 +115,7 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 headerViewHolder.textViewProjectLocationVal.setText(projectInfo.getProjectLocation());
 
                 String pathProjectImage = projectInfo.getProjectImagePath() + "/" + projectInfo.getProjectImageName();
-               // Log.d("data", "image path " + pathProjectImage);
+                // Log.d("data", "image path " + pathProjectImage);
 
                 Bitmap bitmapProjectImage = getImageFileFromSDCard(pathProjectImage);
                 if (!(bitmapProjectImage == null)) {
@@ -153,11 +152,11 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                         viewHolder.strip.setImageResource(R.drawable.red);
                     }
 
-                  else if (issueInfo.getIssueStatus().equals("Close")) {
+                    else if (issueInfo.getIssueStatus().equals("Close")) {
                         viewHolder.strip.setImageResource(R.drawable.green);
                     }
 
-                   else if (issueInfo.getIssueStatus().equals("In Progress")) {
+                    else if (issueInfo.getIssueStatus().equals("In Progress")) {
                         viewHolder.strip.setImageResource(R.drawable.blue);
                     }
 
@@ -197,11 +196,15 @@ public class IssueListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 viewHolder.textViewIssueAssignToVal.setText(issueList.get( position).getIssueAssignTo());
                 viewHolder.textViewIssueStatusVal.setText(issueList.get( position).getIssueStatus());
 
-                if(!issueInfo.getIssueReference().isEmpty() && issueList.get(position).getIssueReference() != null && !issueList.get(position).getIssueReference().equals("null")){
-                    viewHolder.textViewIssueReferenceNumberVal.setText(issueList.get(position).getIssueReference());
-                }else{
-                    viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.GONE);
-                    viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.GONE);
+                try {
+                    if(Util.isEmptyString(issueInfo.getIssueReference())){
+                        viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.GONE);
+                        viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.GONE);
+                    }else {
+                        viewHolder.textViewIssueReferenceNumberVal.setText(issueList.get(position).getIssueReference());
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
 
 //                String path = issueInfo.getIssueImagePathOne() + "/" + issueInfo.getIssueImageOneName();

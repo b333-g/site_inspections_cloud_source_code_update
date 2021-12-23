@@ -8,10 +8,10 @@ import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Environment;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.content.FileProvider;
-import android.support.v7.app.AlertDialog;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.FileProvider;
+import androidx.appcompat.app.AlertDialog;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
@@ -154,7 +154,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
     private void getFileFromSDCard(String filename,String reportType, PdfReportInfo pdfReportInfo){
         file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+filename);
 
-      //  file = new File(pdfReportInfo.getFilePath()+"/"+filename);
+        //  file = new File(pdfReportInfo.getFilePath()+"/"+filename);
         Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".provider", file);
         Intent pdfOpenintent = new Intent(Intent.ACTION_VIEW);
         pdfOpenintent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -301,8 +301,8 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
         popup = new PopupWindow(this.context);
         popup.setContentView(layout);
         popup.setWidth(popupWidth);
-       // popup.setHeight(popupHeight);
-       // popup.setFocusable(true);
+        // popup.setHeight(popupHeight);
+        // popup.setFocusable(true);
         popup.setOutsideTouchable(true);
 
 
@@ -323,7 +323,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
             @Override
             public void onClick(View view) {
                 popup.dismiss();
-               // Util.hideSoftKeyBoard((FragmentActivity) context,view);
+                // Util.hideSoftKeyBoard((FragmentActivity) context,view);
                 file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
                 shareFile(file);
                 //Util.hideSoftKeyBoard((FragmentActivity) context,view);
@@ -334,7 +334,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
             @Override
             public void onClick(final View view) {
                 popup.dismiss();
-               // Util.hideSoftKeyBoard((FragmentActivity) context,view);
+                // Util.hideSoftKeyBoard((FragmentActivity) context,view);
                 AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.MyDialogTheme);
                 builder.setTitle(context.getString(R.string.dialog_title));
                 builder.setMessage(context.getString(R.string.confirm_delete_msg_report));
@@ -344,7 +344,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
                         new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                               // Util.hideSoftKeyBoard((FragmentActivity) context,view);
+                                // Util.hideSoftKeyBoard((FragmentActivity) context,view);
 
                                 // positive button logic
                                 deleteFile = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
@@ -366,10 +366,10 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
                                 // negative button logic
-                               // Util.hideSoftKeyBoard((FragmentActivity) context,view);
+                                // Util.hideSoftKeyBoard((FragmentActivity) context,view);
 
                                 dialog.dismiss();
-                             }
+                            }
                         });
 
                 AlertDialog dialog = builder.create();

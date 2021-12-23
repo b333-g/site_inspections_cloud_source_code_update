@@ -3,7 +3,7 @@ package com.construction_site_inspection.app;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.support.multidex.MultiDex;
+import androidx.multidex.MultiDex;
 
 import com.construction_site_inspection.db.LocalDatabase;
 import com.construction_site_inspection.util.UserPreferences;

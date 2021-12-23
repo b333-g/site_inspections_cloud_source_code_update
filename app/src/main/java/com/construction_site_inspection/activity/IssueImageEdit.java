@@ -16,12 +16,12 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.support.media.ExifInterface;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
-import android.support.v4.content.FileProvider;
-import android.support.v4.widget.ImageViewCompat;
-import android.support.v7.app.AppCompatActivity;
+import androidx.exifinterface.media.ExifInterface;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
+import androidx.core.widget.ImageViewCompat;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
@@ -77,7 +77,6 @@ import static com.construction_site_inspection.fragment.AddNewIssueFragment.imag
 import static com.construction_site_inspection.fragment.EditIssue.imageViewIssueImageFiveEdit;
 import static com.construction_site_inspection.fragment.EditIssue.imageViewIssueImageFourEdit;
 import static com.construction_site_inspection.fragment.EditIssue.imageViewIssueImageOneEdit;
-import static com.construction_site_inspection.fragment.EditIssue.imageViewIssueImageOneOneEdit;
 import static com.construction_site_inspection.fragment.EditIssue.imageViewIssueImageThreeEdit;
 import static com.construction_site_inspection.fragment.EditIssue.imageViewIssueImageTwoEdit;
 
@@ -315,10 +314,10 @@ public class IssueImageEdit extends AppCompatActivity {
             setImageOnCanvas(imageUri);
         }*/
 
-       if(from.equalsIgnoreCase("AddNewissueFragment")){
-           imageUri = Uri.parse(intent.getStringExtra("image_path"));
-           setImageOnCanvas(imageUri);
-       }
+        if(from.equalsIgnoreCase("AddNewissueFragment")){
+            imageUri = Uri.parse(intent.getStringExtra("image_path"));
+            setImageOnCanvas(imageUri);
+        }
     }
 
 
@@ -796,8 +795,8 @@ public class IssueImageEdit extends AppCompatActivity {
                         }
 
                         if(EditIssue.captureType.equalsIgnoreCase("NoCaptureType")){
-                           Log.d("data","capture type"+EditIssue.captureType);
-                             if(image.equalsIgnoreCase("image1")){
+                            Log.d("data","capture type"+EditIssue.captureType);
+                            if(image.equalsIgnoreCase("image1")){
                                 imageViewIssueImageOneEdit.setImageBitmap(bitmap);
                                 updateImageOne(imageFilePathOne,bitmap);
                             }

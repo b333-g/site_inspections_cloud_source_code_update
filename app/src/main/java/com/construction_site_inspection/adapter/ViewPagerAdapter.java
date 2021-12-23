@@ -1,8 +1,8 @@
 package com.construction_site_inspection.adapter;
 
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
 
 import com.construction_site_inspection.fragment.FragmentIssue;
 import com.construction_site_inspection.fragment.ProjectList;

@@ -48,7 +48,7 @@
             android:value="AIzaSyCD6cOXvrsbREzCa0DenmDN4Y5u4mRc-8g" />
 
         <provider
-            android:name="android.support.v4.content.FileProvider"
+            android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
             android:exported="false"
             android:grantUriPermissions="true"

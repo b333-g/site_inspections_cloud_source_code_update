@@ -1,17 +1,16 @@
 package com.construction_site_inspection.activity;
 
 import android.content.DialogInterface;
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Environment;
-import android.support.design.widget.TabLayout;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.widget.Toolbar;
+import com.google.android.material.tabs.TabLayout;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.Toolbar;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,9 +34,7 @@ import com.construction_site_inspection.util.Util;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 import butterknife.ButterKnife;
 
@@ -138,14 +135,18 @@ public class MainActivity extends BaseActivity {
 
 
     private void setupViewPager(ViewPager viewPager) {
-        ViewPagerAdapter adapter = new ViewPagerAdapter(getSupportFragmentManager());
-        adapter.addFrag(new ProjectList(), getString(R.string.Modulename1));
-        adapter.addFrag(new FragmentIssue(), getString(R.string.Modulename2));
-        adapter.addFrag(new ReportFragment(), getString(R.string.Modulename3));
-        adapter.addFrag(new SettingsFragment(), getString(R.string.Modulename4));
-        viewPager.setAdapter(adapter);
-        viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
-        viewPager.setOffscreenPageLimit(4);
+        try {
+            ViewPagerAdapter adapter = new ViewPagerAdapter(getSupportFragmentManager());
+            adapter.addFrag(new ProjectList(), getString(R.string.Modulename1));
+            adapter.addFrag(new FragmentIssue(), getString(R.string.Modulename2));
+            adapter.addFrag(new ReportFragment(), getString(R.string.Modulename3));
+            adapter.addFrag(new SettingsFragment(), getString(R.string.Modulename4));
+            viewPager.setAdapter(adapter);
+            viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
+            viewPager.setOffscreenPageLimit(4);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void setActionBarTitle(String title) {

@@ -6,8 +6,8 @@ import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Environment;
-import android.support.annotation.NonNull;
-import android.support.v7.widget.RecyclerView;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -64,7 +64,7 @@ public class ProjectListAdaptercopy extends RecyclerView.Adapter<RecyclerView.Vi
         View view = null;
         Configuration config = context.getResources().getConfiguration();
         if (viewType == TYPE_BOOK) {
-           view= LayoutInflater.from(parent.getContext())
+            view= LayoutInflater.from(parent.getContext())
                     .inflate(R.layout.project_list_row_copy, parent, false);
 
 
@@ -93,11 +93,11 @@ public class ProjectListAdaptercopy extends RecyclerView.Adapter<RecyclerView.Vi
 
 
             // byte[] bitmapdata = projectInfoList.get(position).getProjectImage();
-           // Bitmap bitmap = BitmapFactory.decodeByteArray(bitmapdata, 0, bitmapdata.length);
+            // Bitmap bitmap = BitmapFactory.decodeByteArray(bitmapdata, 0, bitmapdata.length);
 
-          // Bitmap bitmap=getImageFileFromSDCard(projectInfoList.get(position).getProjectImageName());
-          //  viewHolder.projctImage.setImageBitmap(bitmap);
-           // File file = new File(Environment.getExternalStorageDirectory()+"/Site Inspection/"+projectInfoList.get(position).getProjectImageName());
+            // Bitmap bitmap=getImageFileFromSDCard(projectInfoList.get(position).getProjectImageName());
+            //  viewHolder.projctImage.setImageBitmap(bitmap);
+            // File file = new File(Environment.getExternalStorageDirectory()+"/Site Inspection/"+projectInfoList.get(position).getProjectImageName());
 
 //            Glide.with(context)// Download image from server set into categoryImage view
 //                    .load(0)
@@ -279,7 +279,7 @@ public class ProjectListAdaptercopy extends RecyclerView.Adapter<RecyclerView.Vi
     private Bitmap getImageFileFromSDCard(String filename){
         Bitmap bitmap = null;
         File file = new File(Environment.getExternalStorageDirectory()+"/Site Inspection/"+filename);
-       try {
+        try {
             FileInputStream fis = new FileInputStream(file);
             bitmap = BitmapFactory.decodeStream(fis);
         } catch (FileNotFoundException e) {

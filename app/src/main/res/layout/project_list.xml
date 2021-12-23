@@ -27,7 +27,7 @@
             android:layoutDirection="ltr"
             android:layout_height="match_parent">
 
-            <android.support.design.widget.AppBarLayout
+            <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/actionBarProjectList"
                 android:layout_width="match_parent"
                 android:layoutDirection="ltr"
@@ -41,7 +41,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
-                <android.support.v7.widget.Toolbar
+                <androidx.appcompat.widget.Toolbar
                     android:id="@+id/toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
@@ -88,10 +88,10 @@
                             android:layout_alignParentEnd="true" />
                     </LinearLayout>
                     </RelativeLayout>
-                </android.support.v7.widget.Toolbar>
+                </androidx.appcompat.widget.Toolbar>
 
 
-                    <com.miguelcatalan.materialsearchview.MaterialSearchView
+                    <com.construction_site_inspection.searchview.MaterialSearchView
                         android:id="@+id/search_view"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -103,7 +103,7 @@
 
 
 
-            </android.support.design.widget.AppBarLayout>
+            </com.google.android.material.appbar.AppBarLayout>
 
 
             <LinearLayout
@@ -179,7 +179,7 @@
 
             </LinearLayout>
 
-            <android.support.design.widget.FloatingActionButton
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_AddNewProject"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

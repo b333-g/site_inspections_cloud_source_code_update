@@ -141,7 +141,7 @@
                         android:layout_marginStart="@dimen/margin_medium">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputType_IssueTitle"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_height"
@@ -163,7 +163,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -263,7 +263,7 @@
                         android:layout_marginStart="@dimen/margin_medium">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputType_IssueAssignTo"
                             android:textDirection="ltr"
                             android:layout_width="match_parent"
@@ -285,7 +285,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
 
                         <View
@@ -354,7 +354,7 @@
                             android:textStyle="normal" />
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeIssueDateRaised"
                             android:textDirection="ltr"
                             android:layout_width="match_parent"
@@ -375,7 +375,7 @@
                                 android:textSize="@dimen/text_small" />
 
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -424,7 +424,7 @@
                             android:textStyle="normal" />
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeIssueDateFix"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_height">
@@ -446,7 +446,7 @@
                                 android:paddingStart="@dimen/pending_medium" />
 
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -664,7 +664,7 @@
                         android:layout_marginStart="@dimen/margin_medium_large">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeIssueDes"
                             android:layout_width="match_parent"
                             android:textDirection="ltr"
@@ -690,7 +690,7 @@
                                 android:textSize="@dimen/text_small" />
 
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
 
                         <View
@@ -791,7 +791,7 @@
                         android:orientation="vertical">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeIssueReference"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -818,7 +818,7 @@
                                 app:ignore="UnusedAttribute" />
 
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
 
                         <View

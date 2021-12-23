@@ -64,7 +64,7 @@
             android:orientation="vertical">
 
 
-            <android.support.design.widget.TextInputLayout
+            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/inputType_EnterText"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/default_height"
@@ -86,7 +86,7 @@
                     android:textDirection="ltr"
                     android:textSize="@dimen/text_small" />
 
-            </android.support.design.widget.TextInputLayout>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <View
                 android:layout_width="match_parent"

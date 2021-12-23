@@ -2,10 +2,12 @@ package com.construction_site_inspection.fragment;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.design.widget.TextInputEditText;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
+import androidx.annotation.Nullable;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.View;
@@ -41,7 +43,7 @@ public class SettingManageTagFragment extends BaseFragment implements View.OnCli
     ManageTagAdapter manageTagAdapter;
 
     @BindView(R.id.manageTag)
-    android.support.design.widget.FloatingActionButton manageTag;
+    FloatingActionButton manageTag;
 
     List<ManageTag> manageTagList;
     List<ManageTag> manageTagNewList;
@@ -198,7 +200,7 @@ public class SettingManageTagFragment extends BaseFragment implements View.OnCli
         //initializing objects
         manageTagList = new ArrayList<ManageTag>();
         listView = (ListView)view.findViewById(R.id.listView);
-        manageTag = (android.support.design.widget.FloatingActionButton) view.findViewById(R.id.manageTag);
+        manageTag = (FloatingActionButton) view.findViewById(R.id.manageTag);
         manageTagNewList= LocalDatabase.getInstance().getTag();
         manageTagAdapter = new ManageTagAdapter(getActivity(), R.layout.manage_tag_adapter, manageTagNewList);
             //attaching adapter to the listview

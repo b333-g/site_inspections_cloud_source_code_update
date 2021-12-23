@@ -9,8 +9,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
@@ -20,25 +18,26 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.TabLayout;
-import android.support.design.widget.TextInputLayout;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.content.FileProvider;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.construction_site_inspection.searchview.MaterialSearchView;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.textfield.TextInputLayout;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.core.content.FileProvider;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.appcompat.widget.Toolbar;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.TextWatcher;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -66,7 +65,6 @@ import com.construction_site_inspection.util.UserPreferences;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
-import com.miguelcatalan.materialsearchview.MaterialSearchView;
 import com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView;
 import com.construction_site_inspection.R;
 import com.construction_site_inspection.activity.GenerateReport;
@@ -96,7 +94,6 @@ import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -108,7 +105,6 @@ import java.util.zip.ZipOutputStream;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-
 
 
 public class ProjectList extends BaseFragment {
@@ -188,9 +184,9 @@ public class ProjectList extends BaseFragment {
         editor.putString(Constant.TAP_TARGET, "status");
         editor.commit();
         Util.hideKeyBoard(getActivity());
-        is_language_choose = UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE,false);
-        if(is_language_choose){
-            Util.setAppLocale(UserPreferences.getKeyLanguageCode(),getActivity());
+        is_language_choose = UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE, false);
+        if (is_language_choose) {
+            Util.setAppLocale(UserPreferences.getKeyLanguageCode(), getActivity());
         }
         //showProgressDialog();
     }
@@ -209,7 +205,7 @@ public class ProjectList extends BaseFragment {
         boolean isSingleTapFinished = sharedPref.getBoolean("isFinished", false);
         ((AppCompatActivity) getActivity()).setSupportActionBar(toolbar);
 
-        searchView = (MaterialSearchView) view.findViewById(R.id.search_view);
+        searchView = view.findViewById(R.id.search_view);
 
         setupSearch();
         return view;
@@ -254,7 +250,6 @@ public class ProjectList extends BaseFragment {
                 }
             }, 3000);
         }
-
 
    /*     if (getActivity().getIntent().getData() != null) {
             showProgressDialog();
@@ -318,7 +313,6 @@ public class ProjectList extends BaseFragment {
             dismissProgressDialog();
         }
     }
-
 
     private void unzipFile(String path, String name) {
         String zipFilePath = path;
@@ -388,7 +382,7 @@ public class ProjectList extends BaseFragment {
                 Log.d("data", "file " + entry.getName() + " " + filePath);
                 extractFile(zipIn, filePath, entry.getName());
                 if (entry.getName().toString().equalsIgnoreCase("project.json")) {
-                    Log.d("nameoffilejson", "file " + entry.getName() );
+                    Log.d("nameoffilejson", "file " + entry.getName());
 
                     try {
                         JSONArray jArray = new JSONArray(readJsonProject(entry.getName(), filePath));
@@ -422,15 +416,14 @@ public class ProjectList extends BaseFragment {
                                 }
                                 zipProjectLastId = LocalDatabase.getInstance().checkProjectCodeAndReturnId(siteId);
                                 Log.d("data", "no exist zipProjectLastId = " + zipProjectLastId);
-                                Log.d("AllIdInfo", "" + zipProjectLastId +"projectId" +projectId +"siteId" +siteId);
+                                Log.d("AllIdInfo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
 
                             } else {
                                 zipProjectLastId = projectId;
                                 Log.d("data", "exist zipProjectLastId = " + zipProjectLastId);
-                                Log.d("AllIdInfoooo", "" + zipProjectLastId +"projectId" +projectId +"siteId" +siteId);
+                                Log.d("AllIdInfoooo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
 
                             }
-
 
 
                             try {
@@ -445,7 +438,7 @@ public class ProjectList extends BaseFragment {
                         e.printStackTrace();
                     }
 
-                    if(value == 1) {
+                    if (value == 1) {
 
                         Log.d("datatest1", "" + zipProjectLastId);
 
@@ -466,15 +459,15 @@ public class ProjectList extends BaseFragment {
                                 // String issueImagePathOne = jArray.getJSONObject(i).getString("issueImagePathOne");
                                 String issueImageTwoName = jArray.getJSONObject(i).getString("issueImageTwoName");
                                 // String issueImagePathTwo = jArray.getJSONObject(i).getString("issueImagePathTwo");
-                                if(jArray.getJSONObject(i).has("issueImageThreeName")) {
+                                if (jArray.getJSONObject(i).has("issueImageThreeName")) {
                                     issueImageThreeName = jArray.getJSONObject(i).getString("issueImageThreeName");
                                 }
 //                            // String issueImagePathThree = jArray.getJSONObject(i).getString("issueImagePathThree");
-                                if(jArray.getJSONObject(i).has("issueImageFourName")) {
+                                if (jArray.getJSONObject(i).has("issueImageFourName")) {
                                     issueImageFourName = jArray.getJSONObject(i).getString("issueImageFourName");
                                 }
 //                            // String issueImagePathFour = jArray.getJSONObject(i).getString("issueImagePathFour");
-                                if(jArray.getJSONObject(i).has("issueImageFiveName")) {
+                                if (jArray.getJSONObject(i).has("issueImageFiveName")) {
                                     issueImageFiveName = jArray.getJSONObject(i).getString("issueImageFiveName");
                                 }
 //                            // String issueImagePathFive = jArray.getJSONObject(i).getString("issueImagePathFive");
@@ -523,11 +516,10 @@ public class ProjectList extends BaseFragment {
                 }
 
                 if (entry.getName().toString().equalsIgnoreCase("issue.json")) {
-                    Log.d("nameoffilejson", "file " + entry.getName() );
-                    if(zipProjectLastId == 123) {
+                    Log.d("nameoffilejson", "file " + entry.getName());
+                    if (zipProjectLastId == 123) {
                         value = 1;
-                    }
-                    else {
+                    } else {
                         try {
                             String issueImageThreeName = "issueImageThree";
                             String issueImageFourName = "issueImageFour";
@@ -545,16 +537,16 @@ public class ProjectList extends BaseFragment {
                                 // String issueImagePathOne = jArray.getJSONObject(i).getString("issueImagePathOne");
                                 String issueImageTwoName = jArray.getJSONObject(i).getString("issueImageTwoName");
                                 // String issueImagePathTwo = jArray.getJSONObject(i).getString("issueImagePathTwo");
-                                if(jArray.getJSONObject(i).has("issueImageThreeName")) {
-                                     issueImageThreeName = jArray.getJSONObject(i).getString("issueImageThreeName");
+                                if (jArray.getJSONObject(i).has("issueImageThreeName")) {
+                                    issueImageThreeName = jArray.getJSONObject(i).getString("issueImageThreeName");
                                 }
 //                            // String issueImagePathThree = jArray.getJSONObject(i).getString("issueImagePathThree");
-                                if(jArray.getJSONObject(i).has("issueImageFourName")) {
-                                     issueImageFourName = jArray.getJSONObject(i).getString("issueImageFourName");
+                                if (jArray.getJSONObject(i).has("issueImageFourName")) {
+                                    issueImageFourName = jArray.getJSONObject(i).getString("issueImageFourName");
                                 }
 //                            // String issueImagePathFour = jArray.getJSONObject(i).getString("issueImagePathFour");
-                                if(jArray.getJSONObject(i).has("issueImageFiveName")) {
-                                     issueImageFiveName = jArray.getJSONObject(i).getString("issueImageFiveName");
+                                if (jArray.getJSONObject(i).has("issueImageFiveName")) {
+                                    issueImageFiveName = jArray.getJSONObject(i).getString("issueImageFiveName");
                                 }
 //                            // String issueImagePathFive = jArray.getJSONObject(i).getString("issueImagePathFive");
                                 String issueStatus = jArray.getJSONObject(i).getString("issueStatus");
@@ -601,12 +593,12 @@ public class ProjectList extends BaseFragment {
                         }
 
                     }
-                   // continue;
+                    // continue;
                 }
 
 
                 if (entry.getName().toString().endsWith(".jpg")) {
-                    Log.d("nameoffilejson", "file " + entry.getName() );
+                    Log.d("nameoffilejson", "file " + entry.getName());
 
                     Log.d("data", "end with jpg" + entry.getName().toString());
 
@@ -1142,7 +1134,7 @@ public class ProjectList extends BaseFragment {
         final TextView textViewEndDate = (TextView) dialog.findViewById(R.id.textView_EndDate);
         TextView textViewLabelStatus = (TextView) dialog.findViewById(R.id.textViewLabelAdvanceSearchIssueStatus);
         //  textViewLabelIssue.setText(obj.getLabelIssueLabel());
-        textViewLabelStatus.setText(generalCustomization.getLabelIssueLabel() + " "+getString(R.string.status));
+        textViewLabelStatus.setText(generalCustomization.getLabelIssueLabel() + " " + getString(R.string.status));
         TextView textViewLabelAssignTo = (TextView) dialog.findViewById(R.id.textViewLabelAdvanceSearchAssignTo);
         textViewLabelAssignTo.setText(generalCustomization.getLabelAssignTo());
         Spinner spinnerIssueStatus = (Spinner) dialog.findViewById(R.id.spinner_ZipProjectStatus);
@@ -1928,7 +1920,6 @@ public class ProjectList extends BaseFragment {
     }
 
 
-
     private void copyImage(File sourceFile, File destFile) throws IOException {
         try {
 
@@ -2121,19 +2112,23 @@ public class ProjectList extends BaseFragment {
 
 
     public void getProjectListFromDatabase() {
-        projectInfoList = LocalDatabase.getInstance().getProject();
-        if (projectInfoList != null && !projectInfoList.isEmpty()) {
-            projectListRecycler.setVisibility(View.VISIBLE);
-            rlEmpty.setVisibility(View.GONE);
-            projectListAdapter.setProjectInfoList(projectInfoList, generalCustomization);
-            projectListAdapter.notifyDataSetChanged();
+        try {
+            projectInfoList = LocalDatabase.getInstance().getProject();
+            if (projectInfoList != null && !projectInfoList.isEmpty()) {
+                projectListAdapter.setProjectInfoList(projectInfoList, generalCustomization);
+                projectListRecycler.setVisibility(View.VISIBLE);
+                rlEmpty.setVisibility(View.GONE);
+                projectListAdapter.notifyDataSetChanged();
 
-        } else {
-            rlEmpty.setVisibility(View.VISIBLE);
-            projectListRecycler.setVisibility(View.GONE);
+            } else {
+                rlEmpty.setVisibility(View.VISIBLE);
+                projectListRecycler.setVisibility(View.GONE);
+            }
+            //new ProjectInfoListTask().execute();
+            dismissProgressDialog();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        //new ProjectInfoListTask().execute();
-        dismissProgressDialog();
     }
 
     public void getProjectTotalIssueCount(int projectId) {
@@ -2623,14 +2618,13 @@ public class ProjectList extends BaseFragment {
                         PERMISSION_REQUEST_CODE);
 
 
-            }
-            else {
+            } else {
                 addShareProject();
             }
 
-            }
-
         }
+
+    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
@@ -2638,8 +2632,8 @@ public class ProjectList extends BaseFragment {
         switch (requestCode) {
             case PERMISSION_REQUEST_CODE:
                 if (grantResults.length > 0 &&
-                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1]== PackageManager.PERMISSION_GRANTED ){
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED) {
                     addShareProject();
 
                 } else {
@@ -2648,5 +2642,6 @@ public class ProjectList extends BaseFragment {
                 break;
         }
     }
+}
 
-    }
+

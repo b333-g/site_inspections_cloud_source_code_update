@@ -55,7 +55,7 @@
                         android:orientation="vertical">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeProjectName"
                             android:textDirection="ltr"
                             android:layout_width="match_parent"
@@ -73,7 +73,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -180,7 +180,7 @@
                         android:orientation="vertical">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeSiteId"
                             android:layout_width="match_parent"
                             android:textDirection="ltr"
@@ -198,7 +198,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -303,7 +303,7 @@
                         android:gravity="bottom"
                         android:orientation="vertical">
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/location"
                             android:textDirection="ltr"
                             android:layout_width="match_parent"
@@ -321,7 +321,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <AutoCompleteTextView
                             android:id="@+id/autoCompleteTextViewProjectLocation"
@@ -403,7 +403,7 @@
                             android:textStyle="normal" />
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:textDirection="ltr"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_box_height">
@@ -420,7 +420,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -477,7 +477,7 @@
                         android:orientation="vertical">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:textDirection="ltr"
                             android:id="@+id/inputTypeProjectDes"
                             android:layout_width="match_parent"
@@ -502,7 +502,7 @@
                                 android:textSize="@dimen/text_small" />
 
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
 
                         <View

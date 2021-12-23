@@ -50,7 +50,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     public View getChildView(int groupPosition, final int childPosition,
                              boolean isLastChild, View convertView, ViewGroup parent) {
 
-         Setting childText = (Setting) getChild(groupPosition, childPosition);
+        Setting childText = (Setting) getChild(groupPosition, childPosition);
         //Setting setting = (Setting) _listDataChild.get(childPosition);
 
         if (convertView == null) {

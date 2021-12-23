@@ -1,14 +1,13 @@
 package com.construction_site_inspection.adapter;
 
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.support.annotation.NonNull;
-import android.support.v7.widget.RecyclerView;
-import android.support.v7.widget.helper.ItemTouchHelper;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -35,7 +34,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 
 public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerView.ViewHolder>implements FastScrollRecyclerView.SectionedAdapter
-        {
+{
     private final int TYPE_BOOK = 1;
     private final int TYPE_LOAD = 0;
     private IssueListListener issueListListener;
@@ -160,26 +159,36 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
             viewHolder.textViewIssueStatusVal.setText(issueInfoList.get(position).getIssueStatus());
 
 
-            if(!issueInfoList.get(position).getIssueReference().isEmpty() && issueInfoList.get(position).getIssueReference() != null && !issueInfoList.get(position).getIssueReference().equalsIgnoreCase("null")){
-                viewHolder.textViewIssueReferenceNumberVal.setText(issueInfoList.get(position).getIssueReference());
-                viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.VISIBLE);
-                viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.VISIBLE);
-            }else{
-                viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.GONE);
-                viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.GONE);
+            try {
+                if(Util.isEmptyString(issueInfoList.get(position).getIssueReference())){
+                    viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.GONE);
+                    viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.GONE);
+
+                }else {
+                    viewHolder.textViewIssueReferenceNumberVal.setText(issueInfoList.get(position).getIssueReference());
+                    viewHolder.textViewLabelIssueListReferenceNumber.setVisibility(View.VISIBLE);
+                    viewHolder.textViewIssueReferenceNumberVal.setVisibility(View.VISIBLE);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
 
             //File file = new File(Environment.getExternalStorageDirectory()+"/Site Inspection/"+issueInfoList.get(position).getIssueImageOneName());
 
 
-          //  Log.d("data ","image path "+path+" "+position);
+            //  Log.d("data ","image path "+path+" "+position);
             if(issueInfoList.get(position).getIssueImageOneName().equalsIgnoreCase("issueImageOne")) {
 
                 viewHolder.projctImage.setImageResource(R.drawable.no_image);
 
             }else{
                 String path=issueInfoList.get(position).getIssueImagePathOne()+"/"+issueInfoList.get(position).getIssueImageOneName();
-                Bitmap bitmap=getImageFileFromSDCard(path);
+                Bitmap bitmap= null;
+                try {
+                    bitmap = getImageFileFromSDCard(path);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
                 if(!(bitmap ==null)){
                     viewHolder.projctImage.setImageBitmap(bitmap);
                 }else{
@@ -354,12 +363,13 @@ public class IssueListAdapterForAllIssue extends RecyclerView.Adapter<RecyclerVi
     private Bitmap getImageFileFromSDCard(String filename) {
         Bitmap bitmap = null;
         File file = new File(String.valueOf(filename));
+        FileInputStream fis = null;
         try {
-            FileInputStream fis = new FileInputStream(file);
-            bitmap = BitmapFactory.decodeStream(fis);
+            fis = new FileInputStream(file);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }
+        bitmap = BitmapFactory.decodeStream(fis);
         return bitmap;
     }
 }

@@ -3,100 +3,14 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/drawable/ic_arrow_drop_down.xml" value="0.21458333333333332" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout-v21/setting_default_value_fragment.xml" value="0.14130434782608695" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_crop_image.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_generate_report.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_issue_image_edit.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_main.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/activity_setting_configuration.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/add_new_issue.xml" value="0.1" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/add_new_project.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/copy_project_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_dialog_for_issue_img_edit.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_edit_manage_tag_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_multi_select.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_pop_up_menu_project.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_pop_up_menu_project2.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_popup_menu.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_popup_menu2.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_popup_menu_zip.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_report_generation_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_share_menu.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_share_menu2.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_tab_layout.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/custom_tab_title.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/delete_confirm_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/dialog_fragment.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/dialog_zip_delete.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/edit_issue.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/edit_project.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/filter_dialog_for_gen_project_zip.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/issue_advance_search_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/issue_detail.xml" value="0.25" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/issue_image_edit.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/issue_list.xml" value="0.1" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/issue_list_row.xml" value="0.25" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/layout_choose_language_item.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/layout_dialog_choose_language.xml" value="0.22" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/layout_header.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/layout_line_stroke.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/main_activity.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_status_adapter.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_status_context_menu.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_status_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_tag_adapter.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_tag_context_menu.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_tag_context_menu2.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/manage_tag_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/menu_dot.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/multi_select_item.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/nav_header_main.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_detail.xml" value="0.25" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_info.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_info_edit.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_issue_info.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_list.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_list_row.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/project_list_row_copy.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/report.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/report_list.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/setting_default_value_fragment.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/setting_general_customization_fragment.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/setting_list_title.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/setting_manage_tag_fragment.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/setting_report_fragment.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/settings.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/settings_item_list.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/settings_manage_status_fragment.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/signature_dialog.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/spinner_row.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/spinner_row_issue_type.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/spinner_row_manage_tag.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/splash.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/toolbar_search_view.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/zip_file.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/zip_file_row.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/layout/zoom_image.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/activity_main_drawer.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/context_menu.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/image_editer_menu.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/main.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_add_new_issue.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_add_new_project.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_crop_image.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_default_value.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_edit_project.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_report.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_search_issue.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_search_project.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_setting_company_info.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/menu_setting_gen_cus.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/notifications.xml" value="0.1984375" />
-        <entry key="..\:/Megha/Site Inspections/site_inspection_offline/app/src/main/res/menu/pop_menu.xml" value="0.1984375" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_detail.xml" value="0.1" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_list.xml" value="0.1" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/search_view.xml" value="0.1984375" />
+        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/suggest_item.xml" value="0.1984375" />
       </map>
     </option>
   </component>
-  <component name="ExternalStorageConfigurationManager" enabled="true" />
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
 </project>

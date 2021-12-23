@@ -4,8 +4,8 @@ package com.construction_site_inspection.adapter;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.support.annotation.NonNull;
-import android.support.v7.widget.RecyclerView;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -58,7 +58,7 @@ public class ProjectListAdapter extends RecyclerView.Adapter<ProjectListAdapter.
     public void setProjectInfoList(List<Project> projectInfoList, GeneralCustomization obj) {
         this.projectInfoList = projectInfoList;
         this.mFilteredList =  projectInfoList;
-       this.obj= obj;
+        this.obj= obj;
     }
 
     // Create new views (invoked by the layout manager)
@@ -86,9 +86,9 @@ public class ProjectListAdapter extends RecyclerView.Adapter<ProjectListAdapter.
         viewHolder.textViewLabelProjectListTotalIssue.setEllipsize(TextUtils.TruncateAt.END);
         viewHolder.textViewLabelProjectListTotalIssue.setSingleLine(true);
 
-       // viewHolder.createDateLabel.setText(obj.getLabelRasidDate());
+        // viewHolder.createDateLabel.setText(obj.getLabelRasidDate());
 
-       // Log.d("data","projct dta "+obj.getLabelDateFormat()+" date-- "+projectInfoList.get(position).getDate());
+        // Log.d("data","projct dta "+obj.getLabelDateFormat()+" date-- "+projectInfoList.get(position).getDate());
         viewHolder.textViewLabelProjectListTotalIssue.setText(context.getString(R.string.total)+" " +obj.getLabelIssueLabelPlural());
         int count= LocalDatabase.getInstance().getIssueCount(projectInfoList.get(position).getProjectId());
 
@@ -103,7 +103,7 @@ public class ProjectListAdapter extends RecyclerView.Adapter<ProjectListAdapter.
         viewHolder.textViewProjectDate.setText(createDate);
         String path=projectInfoList.get(position).getProjectImagePath()+"/"+projectInfoList.get(position).getProjectImageName();
         File file = new File(path);
-       Log.d("data","project image "+projectInfoList.get(position).getProjectImageName());
+        Log.d("data","project image "+projectInfoList.get(position).getProjectImageName());
         if(!projectInfoList.get(position).getProjectImageName().equalsIgnoreCase("projectImage")){
             Bitmap bitmap=getImageFileFromSDCard(path);
             viewHolder.projctImage.setImageBitmap(bitmap);
@@ -151,7 +151,7 @@ public class ProjectListAdapter extends RecyclerView.Adapter<ProjectListAdapter.
     // Return the size of your categoryInfoList (invoked by the layout manager)
     @Override
     public int getItemCount() {
-       return mFilteredList.size();
+        return mFilteredList.size();
 
     }
 

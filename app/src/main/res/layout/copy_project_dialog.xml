@@ -49,7 +49,7 @@
                         android:orientation="vertical">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeProjectName"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_height"
@@ -72,7 +72,7 @@
                                 android:textSize="@dimen/text_small"
                                 app:ignore="RtlHardcoded" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -168,7 +168,7 @@
                         android:orientation="vertical">
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeSiteId"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_height">
@@ -184,7 +184,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"
@@ -290,7 +290,7 @@
                             android:visibility="gone"></TextView>
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_box_height">
 
@@ -305,7 +305,7 @@
                                 android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
                             android:layout_width="match_parent"

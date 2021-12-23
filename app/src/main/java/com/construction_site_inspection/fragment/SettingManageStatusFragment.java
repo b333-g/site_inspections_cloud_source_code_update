@@ -2,10 +2,12 @@ package com.construction_site_inspection.fragment;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.design.widget.TextInputEditText;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
+import androidx.annotation.Nullable;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.View;
@@ -43,7 +45,7 @@ public class SettingManageStatusFragment extends BaseFragment implements View.On
     ManageStatusAdapter manageStatusAdapter;
 
     @BindView(R.id.manageStatus)
-    android.support.design.widget.FloatingActionButton manageStatus;
+    FloatingActionButton manageStatus;
 
     List<ManageStatus> manageStatusList;
     List<ManageStatus> manageStatusNewList;
@@ -206,7 +208,7 @@ public class SettingManageStatusFragment extends BaseFragment implements View.On
         //initializing objects
         manageStatusList = new ArrayList<ManageStatus>();
         listView = (ListView)view.findViewById(R.id.listView);
-        manageStatus = (android.support.design.widget.FloatingActionButton) view.findViewById(R.id.manageStatus);
+        manageStatus = (FloatingActionButton) view.findViewById(R.id.manageStatus);
         manageStatusNewList= LocalDatabase.getInstance().getStatus();
         manageStatusAdapter = new ManageStatusAdapter(getActivity(), R.layout.manage_status_adapter, manageStatusNewList);
         //attaching adapter to the listview

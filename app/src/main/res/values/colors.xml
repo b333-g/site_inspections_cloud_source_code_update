@@ -62,5 +62,6 @@
 
 
     <color name="color_line">#d4d5d5</color>
+    <color name="search_layover_bg">#50000000</color>
 
 </resources>

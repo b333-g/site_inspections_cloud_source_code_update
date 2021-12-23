@@ -2,10 +2,10 @@ package com.construction_site_inspection.custom.multiselectiondialog;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v7.app.AppCompatDialogFragment;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.SearchView;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDialogFragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.appcompat.widget.SearchView;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -117,26 +117,26 @@ public class MultiSelectDialog extends AppCompatDialogFragment implements Search
             maxSelectionLimit = list.size();
         return this;
     }
-	
+
     public MultiSelectDialog setMaxSelectionLimit(int limit){
         this.maxSelectionLimit = limit;
         return this;
     }
-	
-	public MultiSelectDialog setMaxSelectionMessage(String message) {
-		this.maxSelectionMessage = message;
-		return this;
-	}
-	
+
+    public MultiSelectDialog setMaxSelectionMessage(String message) {
+        this.maxSelectionMessage = message;
+        return this;
+    }
+
     public MultiSelectDialog setMinSelectionLimit(int limit){
         this.minSelectionLimit = limit;
         return this;
     }
-	
-	public MultiSelectDialog setMinSelectionMessage(String message) {
-		this.minSelectionMessage = message;
-		return this;
-	}
+
+    public MultiSelectDialog setMinSelectionMessage(String message) {
+        this.minSelectionMessage = message;
+        return this;
+    }
 
     public MultiSelectDialog onSubmit(@NonNull SubmitCallbackListener callback) {
         this.submitCallbackListener = callback;

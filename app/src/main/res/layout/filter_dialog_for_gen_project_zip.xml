@@ -359,7 +359,7 @@
 
 
 
-                            <android.support.design.widget.TextInputLayout
+                            <com.google.android.material.textfield.TextInputLayout
                                 android:id="@+id/inputTypeIssueDateRaised"
                                 android:layout_width="match_parent"
                                 android:textDirection="ltr"
@@ -381,7 +381,7 @@
                                     />
 
 
-                            </android.support.design.widget.TextInputLayout>
+                            </com.google.android.material.textfield.TextInputLayout>
 
                             <View
                                 android:layout_width="match_parent"
@@ -433,7 +433,7 @@
                                 android:textStyle="normal"></TextView>
 
 
-                            <android.support.design.widget.TextInputLayout
+                            <com.google.android.material.textfield.TextInputLayout
                                 android:id="@+id/inputTypeIssueDateFix"
                                 android:layout_width="match_parent"
                                 android:textDirection="ltr"
@@ -456,7 +456,7 @@
                                     />
 
 
-                            </android.support.design.widget.TextInputLayout>
+                            </com.google.android.material.textfield.TextInputLayout>
 
                             <View
                                 android:layout_width="match_parent"

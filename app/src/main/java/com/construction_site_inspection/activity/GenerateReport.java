@@ -3425,7 +3425,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                         generateReportParameters.setAssignTo(assignToGloablList.get(j));
 
                         filteredIssueInfoList = LocalDatabase.getInstance().getIssueListForReport(GenerateReport.this, generateReportParameters);
-                       Log.d(TAG, "filtered list with image pdf = " + filteredIssueInfoList.size());
+                        Log.d(TAG, "filtered list with image pdf = " + filteredIssueInfoList.size());
 
                         if (filteredIssueInfoList.size() == 0) {
                             isValid = false;

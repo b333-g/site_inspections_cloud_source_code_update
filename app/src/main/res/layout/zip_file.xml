@@ -23,7 +23,7 @@
             android:fitsSystemWindows="true"
             android:orientation="vertical">
 
-            <android.support.design.widget.AppBarLayout
+            <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/actionBarProjectList"
                 android:layoutDirection="ltr"
                 android:layout_width="match_parent"
@@ -70,7 +70,7 @@
                         android:textSize="@dimen/text_large"
                         android:textStyle="normal" />
                 </RelativeLayout>
-            </android.support.design.widget.AppBarLayout>
+            </com.google.android.material.appbar.AppBarLayout>
 
 
             <LinearLayout
@@ -114,7 +114,7 @@
 
 
 
-                            <android.support.v7.widget.RecyclerView
+                            <androidx.recyclerview.widget.RecyclerView
 
                                 android:id="@+id/recyclerView_ZipFile"
                                 android:layout_width="match_parent"

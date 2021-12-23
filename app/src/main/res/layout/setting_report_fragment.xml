@@ -199,7 +199,7 @@
                 android:padding="5dp" />
 
 
-            <android.support.design.widget.TextInputLayout
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentLeft="true"
@@ -209,7 +209,7 @@
                 android:layout_alignParentStart="true">
 
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/textCopyWrite"
                     android:layout_width="match_parent"
                     android:textDirection="ltr"
@@ -219,7 +219,7 @@
                     android:textColor="@color/colorBlack"
                     android:textColorHint="@color/gray_text"
                     android:textSize="@dimen/text_small" />
-            </android.support.design.widget.TextInputLayout>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:layout_width="match_parent"
@@ -229,7 +229,7 @@
                 android:padding="5dp" />
 
 
-            <android.support.design.widget.TextInputLayout
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentLeft="true"
@@ -239,7 +239,7 @@
                 android:layout_alignParentStart="true">
 
 
-                <android.support.design.widget.TextInputEditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/textPreparedForVal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -249,7 +249,7 @@
                     android:textColor="@color/colorBlack"
                     android:textColorHint="@color/gray_text"
                     android:textSize="@dimen/text_small" />
-            </android.support.design.widget.TextInputLayout>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"

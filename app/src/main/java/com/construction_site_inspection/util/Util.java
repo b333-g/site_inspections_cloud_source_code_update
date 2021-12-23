@@ -22,18 +22,18 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.support.annotation.NonNull;
-import android.support.annotation.RequiresApi;
-import android.support.design.widget.Snackbar;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentTransaction;
-import android.support.v4.content.ContextCompat;
-import android.support.v4.content.FileProvider;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.core.app.ActivityCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -127,7 +127,7 @@ public class Util extends AppCompatActivity {
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
+   /* @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
     public static void showSnackBar(@NonNull View view, @NonNull String msg) {
         Snackbar snackbar = Snackbar.make(view, msg, Snackbar.LENGTH_LONG);
         TextView textView = (TextView) snackbar.getView().findViewById(android.support.design.R.id.snackbar_text);
@@ -137,7 +137,7 @@ public class Util extends AppCompatActivity {
         textView.setTypeface(null, Typeface.NORMAL);
         snackbar.show();
 
-    }
+    }*/
 
     public static void addFragmentScreenWithBackState(FragmentManager manager, int containerId, Fragment fragment, String tag) {
         FragmentManager fragmentManager = manager;
@@ -730,4 +730,9 @@ public class Util extends AppCompatActivity {
         config.locale = locale;
         activity.getResources().updateConfiguration(config, activity.getResources().getDisplayMetrics());
     }
+
+    public static boolean isEmptyString(String inputStr) {
+        return (inputStr == null) || (inputStr.equals("")) || (inputStr.trim().length() <= 0) || (inputStr.equals("Null") || (inputStr.equals("null")));
+    }
+
 }

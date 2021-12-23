@@ -6,12 +6,12 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
-import android.support.v4.app.FragmentManager;
-import android.support.v7.app.AlertDialog;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.appcompat.app.AlertDialog;
 import android.text.Editable;
 import android.text.Selection;
 import android.util.Log;
@@ -96,7 +96,7 @@ public class ManageTagAdapter extends ArrayAdapter<ManageTag> {
         ll_ContextMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-              //  showContextMenu(ll_ContextMenu, manageTag,position);
+                //  showContextMenu(ll_ContextMenu, manageTag,position);
                 showdialog(ll_ContextMenu, manageTag,position);
             }
         });
@@ -252,8 +252,8 @@ public class ManageTagAdapter extends ArrayAdapter<ManageTag> {
         popup = new PopupWindow(this.context);
         popup.setContentView(layout);
         popup.setWidth(popupWidth);
-       // popup.setHeight(popupHeight);
-       // popup.setFocusable(true);
+        // popup.setHeight(popupHeight);
+        // popup.setFocusable(true);
         popup.setOutsideTouchable(true);
 
 

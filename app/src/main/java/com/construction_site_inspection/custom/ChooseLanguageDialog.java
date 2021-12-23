@@ -4,10 +4,10 @@ import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
-import android.util.Log;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,8 +29,8 @@ public class ChooseLanguageDialog extends Dialog {
     OnItemSelectedListener mListener;
 
     SearchableAdapter searchableAdapter;
-    int selectedIndex = 0;
-    int selectedLanguage = 0;
+    int selectedIndex = 2;
+    int selectedLanguage = 2;
     boolean isFinal = false;
 
     TextView btnOk;
@@ -81,7 +81,7 @@ public class ChooseLanguageDialog extends Dialog {
 
             if (UserPreferences.getBooleanValue(Constant.IS_LANGUAGE_CHOOSE, false)) {
                 String countrycode = UserPreferences.getKeyLanguageCode();
-                 if (countrycode.equalsIgnoreCase("ar")) {    // Arabic
+                if (countrycode.equalsIgnoreCase("ar")) {    // Arabic
                     selectedLanguage = 0;
                     selectedIndex = 0;
                 }
@@ -113,7 +113,7 @@ public class ChooseLanguageDialog extends Dialog {
                     selectedLanguage = 9;
                     selectedIndex = 9;
                 }
-              else {
+                else {
                     selectedLanguage = 2;
                     selectedIndex = 2;
                 }

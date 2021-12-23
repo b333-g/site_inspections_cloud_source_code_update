@@ -2,7 +2,7 @@ package com.construction_site_inspection.activity;
 
 import android.content.Intent;
 import android.os.Handler;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.WindowManager;
 
@@ -25,9 +25,9 @@ public class  Splash extends AppCompatActivity {
             @Override
             public void run() {
 
-                    startActivity(new Intent(Splash.this, MainActivity.class));
-                    finish();
-                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                startActivity(new Intent(Splash.this, MainActivity.class));
+                finish();
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
 
 
 
