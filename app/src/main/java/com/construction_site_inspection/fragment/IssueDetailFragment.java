@@ -230,12 +230,12 @@ public class IssueDetailFragment extends BaseFragment implements View.OnClickLis
         textViewDtlIssueStatus.setText(issueInfo.getIssueStatus());
 
         // add by megha
-        if (!issueInfo.getIssueReference().isEmpty() && issueInfo.getIssueReference() != null && !issueInfo.getIssueReference().equalsIgnoreCase("null")) {
-            textViewDtlIssueReference.setText(issueInfo.getIssueReference());
-        } else {
+        if(Util.isEmptyString(issueInfo.getIssueReference())){
             llRefernceNo.setVisibility(View.GONE);
             ((LinearLayout.LayoutParams) llProjectName.getLayoutParams()).weight = 2.3f;
             ((LinearLayout.LayoutParams) llStatus.getLayoutParams()).weight = 0.7f;
+        }else{
+            textViewDtlIssueReference.setText(issueInfo.getIssueReference());
         }
 
         if (!issueInfo.getIssueImageOneName().equalsIgnoreCase("issueImageOne")) {
