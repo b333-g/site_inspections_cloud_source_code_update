@@ -4,9 +4,10 @@ apply plugin: 'maven'
 archivesBaseName = 'android-crop'
 
 android {
-    compileSdkVersion 27
+    compileSdkVersion 30
     defaultConfig {
         minSdkVersion 16
+        targetSdkVersion 30
 
     }
 }
