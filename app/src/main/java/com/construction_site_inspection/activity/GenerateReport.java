@@ -1,16 +1,21 @@
 package com.construction_site_inspection.activity;
 
+import android.Manifest;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -22,6 +27,8 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 
 import com.construction_site_inspection.adapter.GeneralAdapter;
 import com.construction_site_inspection.custom.multiselectiondialog.MultiSelectDialog;
@@ -219,6 +226,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     private Dialog loadingDialog;
     String setProjectNameOnSpinner = "";
 
+    private static final int PERMISSION_REQUEST_CODE = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -634,7 +642,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
         if (view == llGenerateReport) {
             if (!isValidate()) {
-                generateReportBtnClicked();
+                requestPermission();
+//                generateReportBtnClicked();
             }
         }
 
@@ -3546,6 +3555,78 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                     }
                 }
             }
+        }
+    }
+
+    private void requestPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                if (!Environment.isExternalStorageManager()) {
+                    Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+                    intent.addCategory("android.intent.category.DEFAULT");
+                    intent.setData(Uri.parse(String.format("package:%s", getApplicationContext().getPackageName())));
+                    startActivityForResult(intent, 2296);
+                } else if (checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                    requestPermissions(new String[]
+                                    {
+                                            Manifest.permission.CAMERA,
+                                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                                    },
+                            PERMISSION_REQUEST_CODE);
+
+
+                    // loadProjectImage();
+                } else {
+                    generateReportBtnClicked();
+                }
+
+            } catch (Exception e) {
+                Intent intent = new Intent();
+                intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                startActivityForResult(intent, 2296);
+                e.printStackTrace();
+            }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                    || checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                requestPermissions(new String[]
+                                {
+                                        Manifest.permission.CAMERA,
+                                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                        Manifest.permission.READ_EXTERNAL_STORAGE,
+                                },
+                        PERMISSION_REQUEST_CODE);
+
+
+                // loadProjectImage();
+            } else {
+                generateReportBtnClicked();
+            }
+        }
+    }
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+
+        switch (requestCode) {
+            case PERMISSION_REQUEST_CODE:
+                if (grantResults.length > 0 &&
+                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1]== PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2]== PackageManager.PERMISSION_GRANTED) {
+                    generateReportBtnClicked();
+
+                } else {
+                }
+                break;
+            case 2296:
+                requestPermission();
+                break;
         }
     }
 }
