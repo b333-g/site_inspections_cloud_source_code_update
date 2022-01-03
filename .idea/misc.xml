@@ -1,19 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="DesignSurface">
-    <option name="filePathToZoomLevelMap">
-      <map>
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/add_new_project.xml" value="0.1" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/custom_multi_select.xml" value="0.18795289855072464" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/dialog_fragment.xml" value="0.18795289855072464" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_detail.xml" value="0.1" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_info.xml" value="0.18795289855072464" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/project_list.xml" value="0.1" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/search_view.xml" value="0.1984375" />
-        <entry key="..\:/Megha/New Clone/site_inspection_offline/app/src/main/res/layout/suggest_item.xml" value="0.1984375" />
-      </map>
-    </option>
-  </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
