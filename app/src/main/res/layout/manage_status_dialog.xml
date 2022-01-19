@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layoutDirection="ltr"
     android:layout_height="@dimen/dialog_box_height"
@@ -19,7 +20,8 @@
             android:layoutDirection="ltr"
             android:layout_height="@dimen/default_box_height"
             android:visibility="gone"
-            android:src="@drawable/delete" />
+            android:src="@drawable/delete"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -32,13 +34,11 @@
             android:textStyle="bold" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_alignParentLeft="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="@dimen/text_large"
             android:textDirection="ltr"
-            android:textColorHint="@color/colorAccent"
-            android:layout_alignParentStart="true">
+            android:textColorHint="@color/colorAccent">
 
 
             <com.google.android.material.textfield.TextInputEditText
@@ -59,11 +59,9 @@
             android:layout_height="match_parent"
             android:singleLine="true"
             android:gravity="bottom"
-            android:layout_toLeftOf="@+id/llcountIssueTitle"
             style="@style/errorTextColor"
             android:textDirection="ltr"
-            android:textSize="@dimen/text_small"
-            android:layout_toStartOf="@+id/llcountIssueTitle" />
+            android:textSize="@dimen/text_small" />
 
     </LinearLayout>
 
@@ -89,10 +87,10 @@
             android:textAllCaps="false"
             android:layout_weight="1"
             android:layout_marginTop="0dp"
-            android:layout_marginRight="@dimen/margin_large"
             android:textColor="@android:color/white"
             android:textSize="@dimen/text_medium"
-            android:layout_marginEnd="@dimen/margin_large" />
+            android:layout_marginEnd="@dimen/margin_large"
+            tools:ignore="ButtonStyle" />
 
         <Button
             android:id="@+id/save"
@@ -105,10 +103,10 @@
             android:text="@string/save"
             android:textAllCaps="false"
             android:layout_weight="1"
-            android:layout_marginLeft="@dimen/margin_large"
             android:textColor="@android:color/white"
             android:textSize="@dimen/text_medium"
-            android:layout_marginStart="@dimen/margin_large" />
+            android:layout_marginStart="@dimen/margin_large"
+            tools:ignore="ButtonStyle" />
 
     </LinearLayout>
 </RelativeLayout>

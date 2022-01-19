@@ -52,7 +52,8 @@
                     android:layoutDirection="ltr"
                     android:padding="@dimen/pending_medium"
                     android:src="@drawable/back_arrow"
-                    android:textDirection="ltr" />
+                    android:textDirection="ltr"
+                    android:contentDescription="@string/todo" />
             </LinearLayout>
 
 
@@ -62,19 +63,18 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toEndOf="@+id/ll_BackAddNewIssue"
-                android:layout_toRightOf="@+id/ll_BackAddNewIssue"
                 android:text="@string/add_new_issue"
                 android:textColor="@color/white"
                 android:textDirection="ltr"
                 android:textSize="@dimen/text_large"
-                android:textStyle="normal" />
+                android:textStyle="normal"
+                tools:ignore="RelativeOverlap" />
 
             <LinearLayout
                 android:id="@+id/ll_AddNewIssueDb"
                 android:layout_width="50dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentEnd="true"
-                android:layout_alignParentRight="true"
                 android:layoutDirection="ltr"
                 android:padding="@dimen/pending_medium"
                 android:visibility="visible">
@@ -85,6 +85,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="left"
                     android:layoutDirection="ltr"
+                    android:contentDescription="@string/todo"
                     android:padding="@dimen/pending_medium"
                     android:src="@drawable/right"
                     tools:ignore="RtlHardcoded" />
@@ -156,13 +157,15 @@
                                     android:layout_height="match_parent"
                                     android:gravity="center_horizontal"
                                     android:layoutDirection="ltr"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="UselessParent">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_gravity="center_horizontal"
-                                        android:layoutDirection="ltr">
+                                        android:layoutDirection="ltr"
+                                        tools:ignore="TooDeepLayout">
 
                                         <ImageView
                                             android:id="@+id/imageView_IssueImageOne"
@@ -171,6 +174,7 @@
                                             android:layout_gravity="center"
                                             android:adjustViewBounds="true"
                                             android:layoutDirection="ltr"
+                                            android:contentDescription="@string/todo"
                                             android:scaleType="centerCrop"
                                             android:src="@drawable/no_image"
                                             app:layout_collapseMode="parallax"
@@ -195,7 +199,8 @@
                                             android:layout_alignParentBottom="true"
                                             android:layoutDirection="ltr"
                                             android:orientation="horizontal"
-                                            android:weightSum="3">
+                                            android:weightSum="3"
+                                            android:baselineAligned="false">
 
                                             <LinearLayout
                                                 android:id="@+id/imageView_CaptureIssueOneImgeByCamera"
@@ -210,9 +215,9 @@
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
                                                     android:layout_marginStart="@dimen/margin_tiny"
-                                                    android:layout_marginLeft="@dimen/margin_tiny"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
+                                                    android:contentDescription="@string/todo"
                                                     android:src="@drawable/camera" />
                                             </LinearLayout>
 
@@ -230,6 +235,7 @@
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_gravity="bottom"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
@@ -248,6 +254,7 @@
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_gravity="bottom"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_top_bottom"
@@ -268,6 +275,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:contentDescription="@string/todo"
                                                     android:gravity="bottom|right"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
@@ -291,7 +299,6 @@
                             android:layout_width="170dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/pending_4dp"
-                            android:layout_marginRight="@dimen/pending_4dp"
                             android:layoutDirection="ltr"
                             android:orientation="vertical"
                             android:visibility="visible">
@@ -310,9 +317,8 @@
                             <LinearLayout
                                 android:id="@+id/llIssue_image2"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="0dp"
                                 android:layout_marginStart="@dimen/margin_very_tiny"
-                                android:layout_marginLeft="@dimen/margin_very_tiny"
                                 android:layout_marginTop="@dimen/pending_4dp"
                                 android:layout_weight="1"
                                 android:layoutDirection="ltr"
@@ -323,7 +329,8 @@
                                     android:layout_height="match_parent"
                                     android:layout_gravity="bottom"
                                     android:layoutDirection="ltr"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="UselessParent">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
@@ -334,6 +341,7 @@
                                             android:id="@+id/imageView_IssueImageTwo"
                                             android:layout_width="match_parent"
                                             android:layout_height="@dimen/issue_image_height"
+                                            android:contentDescription="@string/todo"
                                             android:layout_gravity="center"
                                             android:adjustViewBounds="true"
                                             android:layoutDirection="ltr"
@@ -360,7 +368,8 @@
                                             android:layout_alignParentBottom="true"
                                             android:layoutDirection="ltr"
                                             android:orientation="horizontal"
-                                            android:weightSum="3">
+                                            android:weightSum="3"
+                                            android:baselineAligned="false">
 
                                             <LinearLayout
                                                 android:id="@+id/imageView_CaptureIssueTwoImageByCamera"
@@ -373,9 +382,9 @@
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_gravity="bottom"
                                                     android:layout_marginStart="@dimen/margin_tiny"
-                                                    android:layout_marginLeft="@dimen/margin_tiny"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
                                                     android:src="@drawable/camera" />
@@ -394,6 +403,7 @@
 
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
                                                     android:layoutDirection="ltr"
@@ -405,7 +415,6 @@
                                                 android:id="@+id/imageView_ZoomIssueTwoImage"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:gravity="center_horizontal"
                                                 android:layoutDirection="ltr"
@@ -415,6 +424,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_top_bottom"
                                                     android:src="@drawable/zoom_new" />
@@ -432,6 +442,7 @@
 
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_marginRight="@dimen/margin_tiny"
                                                     android:gravity="bottom|right"
@@ -456,7 +467,7 @@
                             android:id="@+id/linearimageupload3"
                             android:layout_width="170dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:layout_marginEnd="@dimen/pending_4dp"
                             android:layoutDirection="ltr"
                             android:orientation="vertical"
                             android:visibility="visible">
@@ -475,7 +486,7 @@
                             <LinearLayout
                                 android:id="@+id/llIssue_image3"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="0dp"
                                 android:layout_gravity="center_horizontal"
                                 android:layout_marginTop="@dimen/pending_4dp"
                                 android:layout_weight="1"
@@ -486,19 +497,21 @@
                                     android:layout_height="match_parent"
                                     android:gravity="center_horizontal"
                                     android:layoutDirection="ltr"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="UselessParent">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_gravity="center_horizontal"
-                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:layout_marginEnd="@dimen/margin_very_tiny"
                                         android:layoutDirection="ltr">
 
                                         <ImageView
                                             android:id="@+id/imageView_IssueImageThree"
                                             android:layout_width="match_parent"
                                             android:layout_height="@dimen/issue_image_height"
+                                            android:contentDescription="@string/todo"
                                             android:layout_gravity="center"
                                             android:adjustViewBounds="true"
                                             android:layoutDirection="ltr"
@@ -526,13 +539,13 @@
                                             android:layout_alignParentBottom="true"
                                             android:layoutDirection="ltr"
                                             android:orientation="horizontal"
-                                            android:weightSum="3">
+                                            android:weightSum="3"
+                                            tools:ignore="DisableBaselineAlignment">
 
                                             <LinearLayout
                                                 android:id="@+id/imageView_CaptureIssueThreeImgeByCamera"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:layoutDirection="ltr"
                                                 android:orientation="horizontal">
@@ -540,9 +553,9 @@
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_gravity="bottom"
                                                     android:layout_marginStart="@dimen/margin_tiny"
-                                                    android:layout_marginLeft="@dimen/margin_tiny"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
                                                     android:src="@drawable/camera" />
@@ -562,6 +575,7 @@
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_gravity="bottom"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
@@ -572,7 +586,6 @@
                                                 android:id="@+id/imageView_ZoomIssueThreeImage"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:gravity="center_horizontal"
                                                 android:layoutDirection="ltr"
@@ -582,6 +595,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_top_bottom"
                                                     android:src="@drawable/zoom_new" />
@@ -599,6 +613,7 @@
 
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_marginRight="@dimen/margin_tiny"
                                                     android:gravity="bottom|right"
@@ -623,7 +638,7 @@
                             android:id="@+id/linearimageupload4"
                             android:layout_width="170dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:layout_marginEnd="@dimen/pending_4dp"
                             android:layoutDirection="ltr"
                             android:orientation="vertical"
                             android:visibility="visible">
@@ -642,7 +657,7 @@
                             <LinearLayout
                                 android:id="@+id/llIssue_image4"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="0dp"
                                 android:layout_gravity="center_horizontal"
                                 android:layout_marginTop="@dimen/pending_4dp"
                                 android:layout_weight="1"
@@ -653,13 +668,14 @@
                                     android:layout_height="match_parent"
                                     android:gravity="center_horizontal"
                                     android:layoutDirection="ltr"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="UselessParent">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_gravity="center_horizontal"
-                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:layout_marginEnd="@dimen/margin_very_tiny"
                                         android:layoutDirection="ltr">
 
                                         <ImageView
@@ -667,6 +683,7 @@
                                             android:layout_width="match_parent"
                                             android:layout_height="@dimen/issue_image_height"
                                             android:layout_gravity="center"
+                                            android:contentDescription="@string/todo"
                                             android:adjustViewBounds="true"
                                             android:layoutDirection="ltr"
                                             android:scaleType="centerCrop"
@@ -693,13 +710,13 @@
                                             android:layout_alignParentBottom="true"
                                             android:layoutDirection="ltr"
                                             android:orientation="horizontal"
-                                            android:weightSum="3">
+                                            android:weightSum="3"
+                                            android:baselineAligned="false">
 
                                             <LinearLayout
                                                 android:id="@+id/imageView_CaptureIssueFourImgeByCamera"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:layoutDirection="ltr"
                                                 android:orientation="horizontal">
@@ -708,7 +725,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
-                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
                                                     android:src="@drawable/camera" />
@@ -728,6 +745,7 @@
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
+                                                    android:contentDescription="@string/todo"
                                                     android:layout_gravity="bottom"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
@@ -738,7 +756,6 @@
                                                 android:id="@+id/imageView_ZoomIssueFourImage"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:gravity="center_horizontal"
                                                 android:layoutDirection="ltr"
@@ -748,6 +765,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_top_bottom"
                                                     android:src="@drawable/zoom_new" />
@@ -760,12 +778,13 @@
                                                 android:layout_weight="1"
                                                 android:gravity="bottom|right"
                                                 android:layoutDirection="ltr"
-                                                android:orientation="horizontal">
+                                                android:orientation="horizontal"
+                                                tools:ignore="RtlHardcoded">
 
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
-                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:contentDescription="@string/todo"
                                                     android:gravity="bottom|right"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
@@ -788,7 +807,7 @@
                             android:id="@+id/linearimageupload5"
                             android:layout_width="170dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:layout_marginEnd="@dimen/pending_4dp"
                             android:layoutDirection="ltr"
                             android:orientation="vertical"
                             android:visibility="visible">
@@ -807,7 +826,7 @@
                             <LinearLayout
                                 android:id="@+id/llIssue_image5"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="0dp"
                                 android:layout_gravity="center_horizontal"
                                 android:layout_marginTop="@dimen/pending_4dp"
                                 android:layout_weight="1"
@@ -818,13 +837,14 @@
                                     android:layout_height="match_parent"
                                     android:gravity="center_horizontal"
                                     android:layoutDirection="ltr"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="TooManyViews,UselessParent">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_gravity="center_horizontal"
-                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:layout_marginEnd="@dimen/margin_very_tiny"
                                         android:layoutDirection="ltr">
 
                                         <ImageView
@@ -834,6 +854,7 @@
                                             android:layout_gravity="center"
                                             android:adjustViewBounds="true"
                                             android:layoutDirection="ltr"
+                                            android:contentDescription="@string/todo"
                                             android:scaleType="centerCrop"
                                             android:src="@drawable/no_image"
                                             app:layout_collapseMode="parallax"
@@ -858,13 +879,13 @@
                                             android:layout_alignParentBottom="true"
                                             android:layoutDirection="ltr"
                                             android:orientation="horizontal"
-                                            android:weightSum="3">
+                                            android:weightSum="3"
+                                            android:baselineAligned="false">
 
                                             <LinearLayout
                                                 android:id="@+id/imageView_CaptureIssueFiveImgeByCamera"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:layoutDirection="ltr"
                                                 android:orientation="horizontal">
@@ -873,7 +894,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
-                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
                                                     android:src="@drawable/camera" />
@@ -894,6 +915,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_tiny"
                                                     android:src="@drawable/edit_white" />
@@ -903,7 +925,6 @@
                                                 android:id="@+id/imageView_ZoomIssueFiveImage"
                                                 android:layout_width="match_parent"
                                                 android:layout_height="@dimen/default_height"
-                                                android:layout_alignParentBottom="true"
                                                 android:layout_weight="1"
                                                 android:gravity="center_horizontal"
                                                 android:layoutDirection="ltr"
@@ -913,6 +934,7 @@
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
                                                     android:layout_gravity="bottom"
+                                                    android:contentDescription="@string/todo"
                                                     android:layoutDirection="ltr"
                                                     android:padding="@dimen/pending_top_bottom"
                                                     android:src="@drawable/zoom_new" />
@@ -925,12 +947,13 @@
                                                 android:layout_weight="1"
                                                 android:gravity="bottom|right"
                                                 android:layoutDirection="ltr"
-                                                android:orientation="horizontal">
+                                                android:orientation="horizontal"
+                                                tools:ignore="RtlHardcoded">
 
                                                 <ImageView
                                                     android:layout_width="@dimen/camera_gallery"
                                                     android:layout_height="@dimen/camera_gallery"
-                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:contentDescription="@string/todo"
                                                     android:gravity="bottom|right"
                                                     android:padding="@dimen/pending_tiny"
                                                     android:src="@drawable/gallery" />
@@ -982,7 +1005,6 @@
                 android:id="@+id/buttonAddProjectDB"
                 android:layout_width="@dimen/button_width"
                 android:layout_height="@dimen/button_height"
-                android:layout_centerInParent="true"
                 android:background="@drawable/button_with_radious"
                 android:text="@string/save"
                 android:textAlignment="center"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root_fragment_project_list"
     android:layout_width="match_parent"
     android:layoutDirection="ltr"
@@ -19,7 +19,8 @@
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:clickable="true"
-        android:focusable="true">
+        android:focusable="true"
+        tools:ignore="UselessParent">
 
 
         <RelativeLayout
@@ -71,10 +72,9 @@
                         android:id="@+id/ll_SearchProjectList"
                         android:layout_width="50dp"
                         android:layout_height="match_parent"
-                        android:layout_alignParentRight="true"
                         android:visibility="gone"
                         android:layoutDirection="ltr"
-                        android:gravity="right"
+                        android:gravity="end"
                         android:padding="@dimen/pending_medium"
                         android:layout_alignParentEnd="true">
 
@@ -82,10 +82,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layoutDirection="ltr"
-                            android:layout_alignParentRight="true"
                             android:padding="@dimen/pending_medium"
                             android:src="@drawable/search_menu"
-                            android:layout_alignParentEnd="true" />
+                            android:contentDescription="@string/todo" />
                     </LinearLayout>
                     </RelativeLayout>
                 </androidx.appcompat.widget.Toolbar>
@@ -125,7 +124,8 @@
                     app:fastScrollPopupBgColor="@color/colorAccent"
                     app:fastScrollPopupTextColor="@android:color/primary_text_dark"
                     android:nestedScrollingEnabled="false"
-                    android:visibility="visible"/>
+                    android:visibility="visible"
+                    tools:ignore="UnusedAttribute" />
 
 
                 <RelativeLayout
@@ -144,7 +144,8 @@
                         android:layout_height="wrap_content"
                         android:layout_centerHorizontal="true"
                         android:src="@drawable/empty_icon"
-                        android:visibility="visible"/>
+                        android:visibility="visible"
+                        android:contentDescription="@string/todo" />
 
                     <TextView
                         android:id="@+id/text_empty"
@@ -187,9 +188,9 @@
                 android:layoutDirection="ltr"
                 android:layout_margin="@dimen/fab_margin"
                 android:layout_alignParentBottom="true"
-                android:layout_alignParentRight="true"
                 android:src="@drawable/fab_add"
-                android:layout_alignParentEnd="true" />
+                android:layout_alignParentEnd="true"
+                android:contentDescription="@string/todo" />
 
         </RelativeLayout>
     </LinearLayout>

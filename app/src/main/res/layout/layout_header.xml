@@ -18,7 +18,8 @@
         android:layoutDirection="ltr"
         android:background="@android:color/white"
         android:orientation="vertical"
-        android:visibility="visible">
+        android:visibility="visible"
+        tools:ignore="UselessParent">
 
         <LinearLayout
             android:id="@+id/app_bar"
@@ -43,6 +44,7 @@
                     android:layout_width="240dp"
                     android:layout_height="210dp"
                     android:layout_gravity="center"
+                    android:contentDescription="@string/todo"
                     android:scaleType="centerCrop"
                     android:layoutDirection="ltr"
                     android:src="@drawable/no_image"
@@ -68,8 +70,7 @@
                         android:layout_height="@dimen/default_height"
                         android:layoutDirection="ltr"
                         android:layout_gravity="bottom"
-                        android:layout_weight="1"
-                        android:gravity="right|center_vertical"
+                        android:gravity="end|center_vertical"
                         android:orientation="horizontal">
 
                         <ImageView
@@ -78,7 +79,7 @@
                             android:layout_height="32dp"
                             android:layoutDirection="ltr"
                             android:layout_gravity="bottom"
-                            android:layout_marginRight="@dimen/margin_tiny"
+                            android:contentDescription="@string/todo"   android:layout_marginRight="@dimen/margin_tiny"
                             android:padding="@dimen/pending_tiny"
                             android:src="@drawable/zoom" />
                     </LinearLayout>
@@ -114,17 +115,15 @@
                     android:orientation="horizontal"
                     android:paddingBottom="@dimen/pending_small"
                     android:paddingLeft="@dimen/pending_small"
-                    android:paddingRight="@dimen/pending_small">
+                    android:paddingRight="@dimen/pending_small"
+                    android:focusable="true">
 
 
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_toLeftOf="@+id/rl3"
-                        android:layout_toRightOf="@+id/ll_projectImage"
                         android:layoutDirection="ltr"
-                        android:layout_toStartOf="@+id/rl3"
-                        android:layout_toEndOf="@+id/ll_projectImage">
+                       >
 
 
                         <LinearLayout
@@ -137,7 +136,6 @@
                             android:layout_marginEnd="@dimen/margin_small"
                             android:layout_marginRight="@dimen/margin_small"
                             android:layout_marginBottom="@dimen/margin_small"
-                            android:layout_weight="1"
                             android:gravity="center_vertical"
                             android:orientation="vertical">
 
@@ -145,11 +143,11 @@
                             <TextView
                                 android:id="@+id/textView_ProjectNameVal"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
+                                android:layout_height="0dp"
                                 android:layout_gravity="top"
                                 android:layout_weight="0"
                                 android:ellipsize="end"
-                                android:gravity="top|left"
+                                android:gravity="top|start"
                                 android:lines="2"
                                 android:textDirection="ltr"
                                 android:maxLines="2"
@@ -167,12 +165,13 @@
                                 android:layoutDirection="ltr"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
-                                android:weightSum="3">
+                                android:weightSum="3"
+                                android:baselineAligned="false">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-                                    android:layout_gravity="top|left"
+                                    android:layout_gravity="top|start"
                                     android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:orientation="vertical">
@@ -181,13 +180,13 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
-                                        android:capitalize="sentences"
                                         android:textDirection="ltr"
                                         android:gravity="center_vertical"
                                         android:text="@string/project_site_id"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
-                                        android:textStyle="normal" />
+                                        android:textStyle="normal"
+                                        tools:ignore="NestedWeights,TooDeepLayout" />
 
                                     <TextView
                                         android:id="@+id/textView_ProjectId"
@@ -195,7 +194,6 @@
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
                                         android:textDirection="ltr"
-                                        android:capitalize="sentences"
                                         android:gravity="center_vertical"
                                         android:text="MR9959-20"
                                         android:textColor="@color/colorPrimary"
@@ -210,7 +208,7 @@
                                     android:layout_height="match_parent"
                                     android:layoutDirection="ltr"
                                     android:layout_weight="1"
-                                    android:gravity="top|left"
+                                    android:gravity="top|start"
                                     android:orientation="vertical">
 
                                     <TextView
@@ -223,14 +221,14 @@
                                         android:text="@string/total_issue"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
-                                        android:textStyle="normal" />
+                                        android:textStyle="normal"
+                                        tools:ignore="NestedWeights" />
 
                                     <TextView
                                         android:id="@+id/textView_TotalIssue"
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
-                                        android:capitalize="sentences"
                                         android:gravity="top|center"
                                         android:text="15"
                                         android:textDirection="ltr"
@@ -245,7 +243,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:layoutDirection="ltr"
-                                    android:layout_gravity="top|right"
+                                    android:layout_gravity="top|end"
                                     android:layout_weight="1"
                                     android:orientation="vertical">
 
@@ -254,12 +252,13 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
-                                        android:gravity="top|right"
+                                        android:gravity="top|end"
                                         android:textDirection="ltr"
                                         android:text="@string/crite_date"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
-                                        android:textStyle="normal" />
+                                        android:textStyle="normal"
+                                        tools:ignore="NestedWeights" />
 
                                     <TextView
                                         android:id="@+id/textView_ProjectDateVal"
@@ -267,8 +266,7 @@
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
                                         android:textDirection="ltr"
-                                        android:capitalize="sentences"
-                                        android:gravity="bottom|right"
+                                        android:gravity="bottom|end"
                                         android:text="20-03-1995"
                                         android:textColor="@color/colorPrimary"
                                         android:textSize="@dimen/text_very_small"
@@ -292,13 +290,13 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layoutDirection="ltr"
-                                    android:gravity="top|left"
+                                    android:gravity="top|start"
                                     android:orientation="vertical">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="@dimen/height_15"
-                                        android:gravity="top|left"
+                                        android:gravity="top|start"
                                         android:text="@string/project_des"
                                         android:textDirection="ltr"
                                         android:textColor="@color/label_color"
@@ -309,7 +307,7 @@
                                         android:id="@+id/textView_ProjectDisVal"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:gravity="top|left"
+                                        android:gravity="top|start"
                                         android:text=""
                                         android:textDirection="ltr"
                                         android:textColor="@color/colorPrimary"
@@ -335,13 +333,13 @@
                                     android:layout_width="wrap_content"
                                     android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
-                                    android:gravity="top|left"
+                                    android:gravity="top|start"
                                     android:orientation="vertical">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="@dimen/height_15"
-                                        android:gravity="top|left"
+                                        android:gravity="top|start"
                                         android:text="@string/project_location"
                                         android:textDirection="ltr"
                                         android:textColor="@color/label_color"
@@ -352,7 +350,7 @@
                                         android:id="@+id/textView_ProjectLocationVal"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:gravity="top|left"
+                                        android:gravity="top|start"
                                         android:textDirection="ltr"
                                         android:text="This is first line\nThis is second line\nThis is third linefdfafadsfdsfdaffafafadfadfadfafadsfadfadfadf"
                                         android:textColor="@color/colorPrimary"

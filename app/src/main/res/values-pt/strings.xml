@@ -370,4 +370,7 @@ básica completa. </string>
     <string name="hello"> Olá </string>
     <string name="permission_is_required_for_import_the_project"> A permissão é necessária para importar o projeto </string>
     <string name="device_have_no_application_to_open_this_file._please_download_from_playstore."> O dispositivo não temaplicativo para abrir este arquivo. Faça download na playstore. </string>
+    <string name="search_hint">Search</string>
+    <string name="todo">TODO</string>
+    <string name="_note">Observação</string>
 </resources>

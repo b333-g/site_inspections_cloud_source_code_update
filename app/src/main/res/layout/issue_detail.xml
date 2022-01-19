@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:fab="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root_fragment_project_list"
     android:layout_width="match_parent"
     android:layoutDirection="ltr"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:clickable="true">
+    android:clickable="true"
+    android:focusable="true">
 
     <RelativeLayout
         android:layoutDirection="ltr"
@@ -36,17 +36,18 @@
                     android:id="@+id/ll_BackIssueDetail"
                     android:layout_width="50dp"
                     android:layout_height="match_parent"
-                    android:layout_alignParentLeft="true"
-                    android:gravity="left"
+                    android:layout_alignParentStart="true"
+                    android:gravity="start"
                     android:padding="@dimen/pending_tiny_large"
                     android:visibility="visible">
 
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="left"
+                        android:layout_gravity="start"
                         android:padding="@dimen/pending_medium"
-                        android:src="@drawable/back_arrow" />
+                        android:src="@drawable/back_arrow"
+                        android:contentDescription="@string/todo" />
                 </LinearLayout>
 
                 <TextView
@@ -54,20 +55,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:layout_toRightOf="@+id/ll_BackIssueDetail"
                     android:text=""
                     android:textDirection="ltr"
                     android:textColor="@color/white"
                     android:textSize="@dimen/text_large"
                     android:textStyle="normal"
-                    android:layout_toEndOf="@+id/ll_BackIssueDetail" />
+                    android:layout_toEndOf="@+id/ll_BackIssueDetail"
+                    tools:ignore="RelativeOverlap" />
 
                 <LinearLayout
                     android:id="@+id/ll_EditIssueFromDetail"
                     android:layout_width="50dp"
                     android:layoutDirection="ltr"
                     android:layout_height="match_parent"
-                    android:layout_alignParentRight="true"
                     android:padding="@dimen/pending_medium"
                     android:visibility="visible"
                     android:layout_alignParentEnd="true">
@@ -76,7 +76,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layoutDirection="ltr"
-                        android:layout_gravity="left"
+                        android:contentDescription="@string/todo"
+                        android:layout_gravity="start"
                         android:padding="@dimen/pending_medium"
                         android:src="@drawable/edit_white" />
                 </LinearLayout>
@@ -127,7 +128,7 @@
                             android:layout_width="match_parent"
                             android:layoutDirection="ltr"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="left"
+                            android:layout_gravity="start"
                             android:orientation="vertical">
 
                             <LinearLayout
@@ -138,27 +139,30 @@
                                 android:layout_weight="1"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
-                                android:weightSum="3">
+                                android:weightSum="3"
+                                android:baselineAligned="false">
 
                                 <LinearLayout
                                     android:id="@+id/ll_ProjectName"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layoutDirection="ltr"
-                                    android:layout_gravity="top|left"
+                                    android:layout_gravity="top|start"
                                     android:layout_weight="1"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="NestedWeights">
 
                                     <TextView
                                         android:id="@+id/textView_DtlIssueTitle"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:gravity="top|left"
+                                        android:gravity="top|start"
                                         android:text="@string/Project_name"
                                         android:textDirection="ltr"
                                         android:textColor="@color/colorPrimary"
                                         android:textSize="@dimen/text_small_medium"
-                                        android:textStyle="bold" />
+                                        android:textStyle="bold"
+                                        tools:ignore="TooDeepLayout" />
 
 
                                 </LinearLayout>
@@ -169,7 +173,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layoutDirection="ltr"
-                                    android:layout_gravity="top|left"
+                                    android:layout_gravity="top|start"
                                     android:layout_weight="1"
                                     android:orientation="vertical">
 
@@ -205,13 +209,13 @@
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
                                     android:layoutDirection="ltr"
-                                    android:gravity="top|left"
+                                    android:gravity="top|start"
                                     android:orientation="vertical">
 
                                     <TextView
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:gravity="center_vertical|right"
+                                        android:gravity="center_vertical|end"
                                         android:text="@string/status"
                                         android:textDirection="ltr"
                                         android:textColor="@color/label_color"
@@ -222,8 +226,8 @@
                                         android:id="@+id/textView_DtlIssueStatus"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:layout_gravity="right"
-                                        android:gravity="center_vertical|right"
+                                        android:layout_gravity="start"
+                                        android:gravity="center_vertical|end"
                                         android:text="Open"
                                         android:textDirection="ltr"
                                         android:textColor="@color/colorAccent"
@@ -244,15 +248,17 @@
                                 android:layoutDirection="ltr"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
-                                android:weightSum="3">
+                                android:weightSum="3"
+                                android:baselineAligned="false">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
-                                    android:layout_gravity="top|left"
+                                    android:layout_gravity="top|start"
                                     android:layout_weight="1"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="NestedWeights">
 
                                     <TextView
                                         android:id="@+id/textViewLabelIssueDtlCreateDate"
@@ -264,7 +270,8 @@
                                         android:textDirection="ltr"
                                         android:textColor="@color/label_color"
                                         android:textSize="@dimen/text_tiny"
-                                        android:textStyle="normal" />
+                                        android:textStyle="normal"
+                                        tools:ignore="NestedWeights" />
 
                                     <TextView
                                         android:id="@+id/textView_DtlIssueCreatDate"
@@ -285,7 +292,7 @@
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-                                    android:layout_gravity="top|left"
+                                    android:layout_gravity="top|start"
                                     android:layout_weight="1"
                                     android:layoutDirection="ltr"
                                     android:orientation="vertical">
@@ -322,7 +329,7 @@
                                     android:layout_height="match_parent"
                                     android:layoutDirection="ltr"
                                     android:layout_weight="1"
-                                    android:gravity="top|left"
+                                    android:gravity="top|start"
                                     android:orientation="vertical">
 
                                     <TextView
@@ -330,7 +337,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
-                                        android:gravity="center_vertical|right"
+                                        android:gravity="center_vertical|end"
                                         android:textDirection="ltr"
                                         android:text="@string/issue_assign_to"
                                         android:textColor="@color/label_color"
@@ -342,7 +349,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:layout_weight="1"
-                                        android:gravity="center_vertical|right"
+                                        android:gravity="center_vertical|end"
                                         android:text="keshav"
                                         android:textDirection="ltr"
                                         android:textColor="@color/colorPrimary"
@@ -392,20 +399,21 @@
                             android:layout_width="30dp"
                             android:layout_height="wrap_content"
                             android:layoutDirection="ltr"
-                            android:layout_alignParentRight="true"
-                            android:gravity="right"
+                            android:layout_alignParentEnd="true"
+                            android:gravity="end"
                             android:orientation="vertical"
                             android:visibility="gone">
 
 
                             <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="0dp"
                                 android:layout_weight="1"
                                 android:layoutDirection="ltr"
                                 android:gravity="center_horizontal"
                                 android:orientation="vertical"
-                                android:weightSum="3">
+                                android:weightSum="3"
+                                tools:ignore="UselessParent">
 
                                 <LinearLayout
                                     android:id="@+id/ll_ContextMenu"
@@ -414,13 +422,13 @@
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
                                     android:gravity="center_horizontal"
-                                    android:orientation="vertical">
+                                    android:orientation="vertical"
+                                    tools:ignore="NestedWeights">
 
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_alignParentRight="true"
+                                        android:layout_height="0dp"
                                         android:layout_weight="1"
                                         android:textDirection="ltr"
                                         android:gravity="top|center_horizontal"
@@ -435,7 +443,7 @@
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
                                     android:layoutDirection="ltr"
-                                    android:gravity="center_vertical|left"
+                                    android:gravity="center_vertical|start"
                                     android:orientation="vertical"
                                     android:padding="@dimen/pending_medium">
 
@@ -445,8 +453,9 @@
                                         android:layout_width="wrap_content"
                                         android:layoutDirection="ltr"
                                         android:layout_height="match_parent"
-                                        android:layout_marginRight="0dp"
-                                        android:gravity="left"
+                                        android:contentDescription="@string/todo"
+                                        android:layout_marginEnd="0dp"
+                                        android:gravity="start"
                                         android:src="@drawable/rarrow"
                                         android:tint="@color/gray_text" />
 
@@ -464,8 +473,7 @@
                                     <TextView
                                         android:id="@+id/textViewOptions"
                                         android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_alignParentRight="true"
+                                        android:layout_height="0dp"
                                         android:layout_weight="1"
                                         android:textDirection="ltr"
                                         android:gravity="top|center_horizontal"
@@ -483,7 +491,6 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/cardview_IssueDetail"
                     android:layoutDirection="ltr"
                     android:layout_marginTop="@dimen/margin_medium"
                     android:gravity="center_horizontal"
@@ -504,13 +511,13 @@
                             android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_gravity="top"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/tvLablePhoto1"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:gravity="center"
                                 android:textDirection="ltr"
                                 android:text="@string/issue_image_one"
@@ -535,7 +542,8 @@
                                     android:textDirection="ltr"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
-                                    app:layout_collapseParallaxMultiplier="0.7" />
+                                    app:layout_collapseParallaxMultiplier="0.7"
+                                    android:contentDescription="@string/todo" />
 
 
                             </LinearLayout>
@@ -554,24 +562,13 @@
                                 <requestFocus />
 
                                 <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
-                                    android:layout_gravity="bottom"
-                                    android:layoutDirection="ltr"
-                                    android:layout_weight="1"
-                                    android:gravity="left|center_vertical"
-                                    android:orientation="horizontal" />
-
-                                <LinearLayout
                                     android:id="@+id/llZoomImage1"
-                                    android:layout_width="match_parent"
+                                    android:layout_width="0dp"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layoutDirection="ltr"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
-                                    android:gravity="right|center_vertical"
+                                    android:gravity="end|center_vertical"
                                     android:orientation="horizontal">
 
                                     <ImageView
@@ -579,7 +576,7 @@
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
-                                        android:layout_marginRight="@dimen/margin_tiny"
+                                        android:contentDescription="@string/todo"
                                         android:layoutDirection="ltr"
                                         android:padding="@dimen/pending_tiny"
                                         android:src="@drawable/zoom"
@@ -596,7 +593,7 @@
                         android:layout_width="220dp"
                         android:layoutDirection="ltr"
                         android:layout_height="220dp"
-                        android:layout_marginLeft="@dimen/margin_very_tiny"
+                        android:layout_marginStart="@dimen/margin_very_tiny"
                         android:layout_weight="0"
                         android:visibility="gone">
 
@@ -606,13 +603,13 @@
                             android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_gravity="top"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/tvLablePhoto2"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:gravity="center"
                                 android:textDirection="ltr"
                                 android:text="@string/issue_image_two"
@@ -638,7 +635,8 @@
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
-                                    app:layout_collapseParallaxMultiplier="0.7" />
+                                    app:layout_collapseParallaxMultiplier="0.7"
+                                    android:contentDescription="@string/todo" />
 
 
                             </LinearLayout>
@@ -650,17 +648,18 @@
                                 android:layoutDirection="ltr"
                                 android:background="#9000"
                                 android:orientation="horizontal"
-                                android:weightSum="2">
+                                android:weightSum="2"
+                                android:baselineAligned="false">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layoutDirection="ltr"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
-                                    android:gravity="left|center_vertical"
-                                    android:orientation="horizontal">
+                                    android:gravity="start|center_vertical"
+                                    android:orientation="horizontal"
+                                    tools:ignore="UselessLeaf">
 
 
                                 </LinearLayout>
@@ -669,13 +668,12 @@
                                     android:id="@+id/llZoomImage2"
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
                                     android:layoutDirection="ltr"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
-                                    android:gravity="right|center_vertical"
+                                    android:gravity="end|center_vertical"
                                     android:orientation="horizontal">
 
                                     <requestFocus />
@@ -685,11 +683,11 @@
                                         android:layout_width="32dp"
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
-                                        android:layout_marginRight="@dimen/margin_tiny"
                                         android:layoutDirection="ltr"
                                         android:padding="@dimen/pending_tiny"
                                         android:src="@drawable/zoom"
-                                        android:layout_marginEnd="@dimen/margin_tiny" />
+                                        android:layout_marginEnd="@dimen/margin_tiny"
+                                        android:contentDescription="@string/todo" />
 
 
                                 </LinearLayout>
@@ -706,7 +704,7 @@
                         android:layout_width="220dp"
                         android:layoutDirection="ltr"
                         android:layout_height="220dp"
-                        android:layout_marginLeft="@dimen/margin_very_tiny"
+                        android:layout_marginStart="@dimen/margin_very_tiny"
                         android:layout_weight="0"
                         android:visibility="gone">
 
@@ -716,13 +714,13 @@
                             android:layoutDirection="ltr"
                             android:layout_height="match_parent"
                             android:layout_gravity="top"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/tvLablePhoto3"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:gravity="center"
                                 android:textDirection="ltr"
                                 android:text="@string/issue_image_three"
@@ -748,7 +746,8 @@
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
-                                    app:layout_collapseParallaxMultiplier="0.7" />
+                                    app:layout_collapseParallaxMultiplier="0.7"
+                                    android:contentDescription="@string/todo" />
 
 
                             </LinearLayout>
@@ -760,17 +759,18 @@
                                 android:layoutDirection="ltr"
                                 android:background="#9000"
                                 android:orientation="horizontal"
-                                android:weightSum="2">
+                                android:weightSum="2"
+                                android:baselineAligned="false">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
                                     android:layoutDirection="ltr"
-                                    android:gravity="left|center_vertical"
-                                    android:orientation="horizontal">
+                                    android:gravity="start|center_vertical"
+                                    android:orientation="horizontal"
+                                    tools:ignore="UselessLeaf">
 
 
                                 </LinearLayout>
@@ -779,13 +779,12 @@
                                     android:id="@+id/llZoomImage3"
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
-                                    android:gravity="right|center_vertical"
+                                    android:gravity="end|center_vertical"
                                     android:orientation="horizontal">
 
                                     <requestFocus />
@@ -796,7 +795,8 @@
                                         android:layout_height="32dp"
                                         android:layoutDirection="ltr"
                                         android:layout_gravity="bottom"
-                                        android:layout_marginRight="@dimen/margin_tiny"
+                                        android:layout_marginEnd="@dimen/margin_tiny"
+                                        android:contentDescription="@string/todo"
                                         android:padding="@dimen/pending_tiny"
                                         android:src="@drawable/zoom" />
 
@@ -815,7 +815,7 @@
                         android:layout_width="220dp"
                         android:layoutDirection="ltr"
                         android:layout_height="220dp"
-                        android:layout_marginLeft="@dimen/margin_very_tiny"
+                        android:layout_marginStart="@dimen/margin_very_tiny"
                         android:layout_weight="0"
                         android:visibility="gone">
 
@@ -825,13 +825,13 @@
                             android:layout_height="match_parent"
                             android:layoutDirection="ltr"
                             android:layout_gravity="top"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/tvLablePhoto4"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:gravity="center"
                                 android:textDirection="ltr"
                                 android:text="@string/issue_image_four"
@@ -853,6 +853,7 @@
                                     android:layoutDirection="ltr"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
+                                    android:contentDescription="@string/todo"
                                     android:adjustViewBounds="true"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
@@ -869,17 +870,19 @@
                                 android:layout_alignParentBottom="true"
                                 android:background="#9000"
                                 android:orientation="horizontal"
-                                android:weightSum="2">
+                                android:weightSum="2"
+                                android:baselineAligned="false"
+                                tools:ignore="TooManyViews">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layoutDirection="ltr"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
-                                    android:gravity="left|center_vertical"
-                                    android:orientation="horizontal">
+                                    android:gravity="start|center_vertical"
+                                    android:orientation="horizontal"
+                                    tools:ignore="UselessLeaf">
 
                                 </LinearLayout>
 
@@ -888,12 +891,11 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
                                     android:layoutDirection="ltr"
-                                    android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layout_weight="1"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
-                                    android:gravity="right|center_vertical"
+                                    android:gravity="end|center_vertical"
                                     android:orientation="horizontal">
 
                                     <requestFocus />
@@ -904,9 +906,10 @@
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
                                         android:layoutDirection="ltr"
-                                        android:layout_marginRight="@dimen/margin_tiny"
+                                        android:layout_marginEnd="@dimen/margin_tiny"
                                         android:padding="@dimen/pending_tiny"
-                                        android:src="@drawable/zoom" />
+                                        android:src="@drawable/zoom"
+                                        android:contentDescription="@string/todo" />
 
                                 </LinearLayout>
 
@@ -922,7 +925,7 @@
                         android:layout_width="220dp"
                         android:layoutDirection="ltr"
                         android:layout_height="220dp"
-                        android:layout_marginLeft="@dimen/margin_very_tiny"
+                        android:layout_marginStart="@dimen/margin_very_tiny"
                         android:layout_weight="0"
                         android:visibility="gone">
 
@@ -932,13 +935,13 @@
                             android:layout_height="match_parent"
                             android:layoutDirection="ltr"
                             android:layout_gravity="top"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/tvLablePhoto5"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:gravity="center"
                                 android:text="@string/issue_image_five"
                                 android:textDirection="ltr"
@@ -964,7 +967,8 @@
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/no_image"
                                     app:layout_collapseMode="parallax"
-                                    app:layout_collapseParallaxMultiplier="0.7" />
+                                    app:layout_collapseParallaxMultiplier="0.7"
+                                    android:contentDescription="@string/todo" />
 
 
                             </LinearLayout>
@@ -976,17 +980,18 @@
                                 android:layoutDirection="ltr"
                                 android:background="#9000"
                                 android:orientation="horizontal"
-                                android:weightSum="2">
+                                android:weightSum="2"
+                                android:baselineAligned="false">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layoutDirection="ltr"
                                     android:layout_weight="1"
-                                    android:gravity="left|center_vertical"
-                                    android:orientation="horizontal">
+                                    android:gravity="end|center_vertical"
+                                    android:orientation="horizontal"
+                                    tools:ignore="UselessLeaf">
 
                                 </LinearLayout>
 
@@ -994,13 +999,12 @@
                                     android:id="@+id/llZoomImage5"
                                     android:layout_width="match_parent"
                                     android:layout_height="@dimen/default_height"
-                                    android:layout_alignParentBottom="true"
                                     android:layout_gravity="bottom"
                                     android:layoutDirection="ltr"
                                     android:layout_weight="1"
                                     android:focusable="true"
                                     android:focusableInTouchMode="true"
-                                    android:gravity="right|center_vertical"
+                                    android:gravity="end|center_vertical"
                                     android:orientation="horizontal">
 
                                     <requestFocus />
@@ -1011,10 +1015,10 @@
                                         android:layout_height="32dp"
                                         android:layout_gravity="bottom"
                                         android:layoutDirection="ltr"
-                                        android:layout_marginRight="@dimen/margin_tiny"
                                         android:padding="@dimen/pending_tiny"
                                         android:src="@drawable/zoom"
-                                        android:layout_marginEnd="@dimen/margin_tiny" />
+                                        android:layout_marginEnd="@dimen/margin_tiny"
+                                        android:contentDescription="@string/todo" />
 
                                 </LinearLayout>
 

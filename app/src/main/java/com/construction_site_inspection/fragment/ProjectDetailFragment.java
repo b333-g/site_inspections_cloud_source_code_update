@@ -4,6 +4,7 @@ package com.construction_site_inspection.fragment;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -40,6 +41,7 @@ import android.widget.PopupWindow;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.construction_site_inspection.util.SwipeAndDragHelper;
 import com.construction_site_inspection.R;
@@ -382,8 +384,15 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                     }
                 }
                 emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
+                try {
+                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+                } catch (ActivityNotFoundException e) {
+                    e.printStackTrace();
+                    if (e.getMessage().contains("No Activity found to handle Intent")){
+                        Toast.makeText(getActivity(), getContext().getString(R.string.device_have_no_application_to_open_this_file__please_download_from_playstore_), Toast.LENGTH_SHORT).show();
+                    }
+                }
 
 
             }
@@ -1147,7 +1156,14 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                         }
                     }
                     emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+                    try {
+                        startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+                    } catch (ActivityNotFoundException e) {
+                        e.printStackTrace();
+                        if (e.getMessage().contains("No Activity found to handle Intent")){
+                            Toast.makeText(getActivity(), getContext().getString(R.string.device_have_no_application_to_open_this_file__please_download_from_playstore_), Toast.LENGTH_SHORT).show();
+                        }
+                    }
 
 
                 }

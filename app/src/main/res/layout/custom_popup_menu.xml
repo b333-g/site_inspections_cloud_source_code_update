@@ -1,40 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/popup"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layoutDirection="ltr"
-    android:id="@+id/popup"
     android:background="@drawable/border"
+    android:layoutDirection="ltr"
     android:orientation="vertical">
 
 
     <LinearLayout
         android:id="@+id/llOnePopup"
-        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
-        android:orientation="horizontal">
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
             android:layout_height="@dimen/menu_icon_wh"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@string/todo"
+            android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/edit_new"
-            android:tint="@color/colorPrimary"
-            android:layoutDirection="ltr"
-            android:layout_gravity="center_vertical"
-            />
+            android:tint="@color/colorPrimary" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/margin_medium_large"
             android:text="@string/popup_edit"
             android:textDirection="ltr"
-            android:textSize="@dimen/text_small"
-            android:layout_marginLeft="@dimen/margin_medium_large"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="@dimen/margin_medium_large">
-        </TextView>
+            android:textSize="@dimen/text_small" />
 
     </LinearLayout>
 
@@ -45,32 +46,33 @@
         android:background="@color/gray_text">
 
     </View>
+
     <LinearLayout
         android:id="@+id/llTwoPopup"
-        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
-        android:orientation="horizontal">
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
             android:layout_height="@dimen/menu_icon_wh"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@string/todo"
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/delete"
-            android:tint="@color/colorAccent"
-            android:layout_gravity="center_vertical"
-            />
+            android:tint="@color/colorAccent" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/popup_delete"
-            android:textSize="@dimen/text_small"
-            android:textDirection="ltr"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="@dimen/margin_medium_large">
-        </TextView>
+            android:layout_marginStart="@dimen/margin_medium_large"
+            android:text="@string/popup_delete"
+            android:textDirection="ltr"
+            android:textSize="@dimen/text_small" />
 
     </LinearLayout>
 
@@ -78,35 +80,34 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/gray_text">
-    </View>
+        android:background="@color/gray_text" />
 
     <LinearLayout
         android:id="@+id/llThreePopup"
-        android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
-        android:orientation="horizontal">
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
             android:layout_height="@dimen/menu_icon_wh"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@string/todo"
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/share"
-            android:tint="@color/colorPrimary"
-            android:layout_gravity="center_vertical"
-            />
+            android:tint="@color/colorPrimary" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/share"
-            android:textSize="@dimen/text_small"
-            android:textDirection="ltr"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="@dimen/margin_medium_large">
-        </TextView>
+            android:layout_marginStart="@dimen/margin_medium_large"
+            android:text="@string/share"
+            android:textDirection="ltr"
+            android:textSize="@dimen/text_small" />
 
     </LinearLayout>
 
@@ -120,35 +121,31 @@
     <LinearLayout
         android:id="@+id/llFourPopup"
         android:layout_width="match_parent"
-        android:layoutDirection="ltr"
         android:layout_height="@dimen/default_height"
-        android:orientation="horizontal">
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
         <ImageView
             android:layout_width="@dimen/menu_icon_wh"
             android:layout_height="@dimen/menu_icon_wh"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@string/todo"
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/copy"
-            android:tint="@color/colorPrimary"
-            android:layout_gravity="center_vertical"/>
+            android:tint="@color/colorPrimary" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/margin_medium_large"
             android:text="@string/copy"
             android:textDirection="ltr"
-            android:textSize="@dimen/text_small"
-            android:layout_marginLeft="@dimen/margin_medium_large"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="@dimen/margin_medium_large">
-        </TextView>
+            android:textSize="@dimen/text_small" />
 
     </LinearLayout>
-
-
-
-
-
 
 
 </LinearLayout>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root_fragment_setting"
     android:layoutDirection="ltr"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:clickable="true">
+    android:clickable="true"
+    android:focusable="true">
 
 
     <LinearLayout
@@ -54,9 +54,8 @@
                         android:id="@+id/ll_SearchProjectList"
                         android:layout_width="50dp"
                         android:layout_height="match_parent"
-                        android:layout_alignParentRight="true"
                         android:layoutDirection="ltr"
-                        android:gravity="right"
+                        android:gravity="end"
                         android:visibility="gone"
                         android:padding="@dimen/pending_medium"
                         android:layout_alignParentEnd="true">
@@ -65,11 +64,10 @@
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_alignParentRight="true"
                             android:layoutDirection="ltr"
                             android:padding="@dimen/pending_medium"
                             android:src="@drawable/search_menu"
-                            android:layout_alignParentEnd="true" />
+                            android:contentDescription="@string/todo" />
                     </LinearLayout>
                 </RelativeLayout>
             </androidx.appcompat.widget.Toolbar>
@@ -124,7 +122,6 @@
                 android:layout_height="match_parent"
                 android:divider="@null"
                 android:textDirection="ltr"
-                android:nestedScrollingEnabled="false"
                 android:dividerHeight="0dp"
                 android:listSelector="@android:color/transparent"/>
         </LinearLayout>
@@ -152,7 +149,6 @@
                 android:layout_height="match_parent"
                 android:divider="@null"
                 android:textDirection="ltr"
-                android:nestedScrollingEnabled="false"
                 android:scrollbars="none"
                 android:dividerHeight="0dp"
                 android:listSelector="@android:color/transparent"/>

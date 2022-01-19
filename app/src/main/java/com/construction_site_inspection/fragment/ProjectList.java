@@ -319,7 +319,6 @@ public class ProjectList extends BaseFragment {
         File dir = new File(Environment.getExternalStoragePublicDirectory(
                 Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/" + "unzip");
         String destDirectory = dir.toString();
-
         try {
             //copyZip(zipFilePath,destDirectory);
             unzip(zipFilePath, destDirectory);
@@ -333,7 +332,13 @@ public class ProjectList extends BaseFragment {
 
         //deleteUnZipFile(file);
     }
-
+    private void ensureZipPathSafety(final File outputFile, final String destDirectory) throws Exception {
+        String destDirCanonicalPath = (new File(destDirectory)).getCanonicalPath();
+        String outputFileCanonicalPath = outputFile.getCanonicalPath();
+        if (!outputFileCanonicalPath.startsWith(destDirCanonicalPath)) {
+            throw new Exception(String.format("Found Zip Path Traversal Vulnerability with %s", outputFileCanonicalPath + " & " + destDirCanonicalPath));
+        }
+    }
     public void copyZip(String zipFilePath, String unzipLocation) throws Exception {
         Log.d("data", "start copy " + zipFilePath + " " + unzipLocation);
         FileInputStream fis = new FileInputStream(zipFilePath);
@@ -380,6 +385,14 @@ public class ProjectList extends BaseFragment {
                 // if the entry is a file, extracts it
                 Log.d("data", "if the entry is a file");
                 Log.d("data", "file " + entry.getName() + " " + filePath);
+
+                try {
+                    ensureZipPathSafety(new File(filePath), destDirectory);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
+                }
+
                 extractFile(zipIn, filePath, entry.getName());
                 if (entry.getName().toString().equalsIgnoreCase("project.json")) {
                     Log.d("nameoffilejson", "file " + entry.getName());

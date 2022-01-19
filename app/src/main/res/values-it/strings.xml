@@ -354,5 +354,7 @@
     <string name="hello">Ciao</string>
     <string name="permission_is_required_for_import_the_project">È richiesta l&quot;autorizzazione per importare il progetto</string>
     <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Il dispositivo non ha un&quot;applicazione per aprire questo file. Si prega di scaricare dal playstore.</string>
-
+    <string name="search_hint">Search</string>
+    <string name="todo">TODO</string>
+    <string name="_note">Nota</string>
 </resources>

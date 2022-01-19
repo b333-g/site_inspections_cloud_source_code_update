@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/popup"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -13,7 +14,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:layoutDirection="ltr"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -24,14 +26,14 @@
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/edit_new"
 
-            android:tint="@color/colorPrimary" />
+            android:tint="@color/colorPrimary"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium_large"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:text="@string/popup_edit"
             android:textDirection="ltr"
             android:textSize="@dimen/text_small" />
@@ -51,7 +53,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:layoutDirection="ltr"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -61,14 +64,14 @@
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/delete"
-            android:tint="@color/colorAccent" />
+            android:tint="@color/colorAccent"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium_large"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:layoutDirection="ltr"
             android:text="@string/popup_delete"
             android:textSize="@dimen/text_small" />
@@ -89,7 +92,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:layoutDirection="ltr"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -99,14 +103,14 @@
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/report"
-            android:tint="@color/colorPrimary" />
+            android:tint="@color/colorPrimary"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium_large"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:text="@string/popup_report"
             android:textDirection="ltr"
             android:textSize="@dimen/text_small" />
@@ -124,7 +128,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:layoutDirection="ltr"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -134,14 +139,14 @@
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/copy"
-            android:tint="@color/colorPrimary" />
+            android:tint="@color/colorPrimary"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium_large"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:text="@string/copy"
             android:textDirection="ltr"
             android:textSize="@dimen/text_small" />
@@ -161,7 +166,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
         android:layoutDirection="ltr"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -171,14 +177,14 @@
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_tiny"
             android:src="@drawable/share"
-            android:tint="@color/colorPrimary" />
+            android:tint="@color/colorPrimary"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium_large"
-            android:layout_marginLeft="@dimen/margin_medium_large"
             android:text="@string/share"
             android:textDirection="ltr"
             android:textSize="@dimen/text_small" />

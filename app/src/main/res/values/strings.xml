@@ -382,6 +382,8 @@
     <string name="permission_is_required_for_import_the_project">Permission Is required for import the project</string>
     <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Device have no application to open this file. Please download from playstore.</string>
     <string name="search_hint">Search</string>
+    <string name="todo">TODO</string>
+    <string name="_note">Note</string>
 
 
 </resources>

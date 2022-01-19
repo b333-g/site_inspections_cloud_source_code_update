@@ -23,5 +23,6 @@
         android:paddingLeft="@dimen/_12dp"
         android:paddingRight="@dimen/_12dp"
         android:focusable="false"
-        android:src="@drawable/ic_suggestion" />
+        android:src="@drawable/ic_suggestion"
+        android:contentDescription="@string/todo" />
 </RelativeLayout>

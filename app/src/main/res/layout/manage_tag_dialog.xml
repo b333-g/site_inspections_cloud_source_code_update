@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layoutDirection="ltr"
     android:layout_height="@dimen/dialog_box_height"
@@ -17,6 +18,7 @@
         <ImageView
             android:layout_width="@dimen/default_box_height"
             android:layout_height="@dimen/default_box_height"
+            android:contentDescription="@string/todo"
             android:layoutDirection="ltr"
             android:src="@drawable/delete"
             android:visibility="gone" />
@@ -34,11 +36,9 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
             android:textColorHint="@color/colorAccent"
             android:textSize="@dimen/text_large"
-            android:textDirection="ltr"
-            android:layout_alignParentStart="true">
+            android:textDirection="ltr">
 
 
             <com.google.android.material.textfield.TextInputEditText
@@ -59,12 +59,10 @@
             style="@style/errorTextColor"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_toLeftOf="@+id/llcountIssueTitle"
             android:gravity="bottom"
             android:singleLine="true"
             android:textSize="@dimen/text_small"
-            android:textDirection="ltr"
-            android:layout_toStartOf="@+id/llcountIssueTitle" />
+            android:textDirection="ltr" />
 
     </LinearLayout>
 
@@ -85,7 +83,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginTop="0dp"
-            android:layout_marginRight="@dimen/margin_large"
             android:layout_weight="1"
             android:layoutDirection="ltr"
             android:background="@drawable/button_bg"
@@ -94,13 +91,13 @@
             android:textColor="@android:color/white"
             android:textSize="@dimen/text_medium"
             android:textStyle="normal"
-            android:layout_marginEnd="@dimen/margin_large" />
+            android:layout_marginEnd="@dimen/margin_large"
+            tools:ignore="ButtonStyle" />
 
         <Button
             android:id="@+id/save"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="@dimen/margin_large"
             android:layout_marginTop="0dp"
             android:layout_weight="1"
             android:background="@drawable/button_bg"
@@ -110,7 +107,8 @@
             android:textColor="@android:color/white"
             android:textSize="@dimen/text_medium"
             android:textStyle="normal"
-            android:layout_marginStart="@dimen/margin_large" />
+            android:layout_marginStart="@dimen/margin_large"
+            tools:ignore="ButtonStyle" />
 
 
     </LinearLayout>

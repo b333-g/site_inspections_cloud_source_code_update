@@ -359,5 +359,7 @@ Sie die Grundkonfiguration ab.</string>
     <string name="hello">Hallo</string>
     <string name="permission_is_required_for_import_the_project">Berechtigung ist für den Import des Projekts erforderlich</string>
     <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Gerät hat keine Anwendung zum Öffnen dieser Datei. Bitte im Playstore herunterladen.</string>
-
+    <string name="search_hint">Search</string>
+    <string name="todo">TODO</string>
+    <string name="_note">Notiz</string>
 </resources>

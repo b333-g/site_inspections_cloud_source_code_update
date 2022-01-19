@@ -3,6 +3,7 @@ package com.construction_site_inspection.fragment;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -667,7 +668,17 @@ public class FragmentIssue extends BaseFragment {
                         }
                     }
                     emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+
+                    try {
+                        startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+                    } catch (ActivityNotFoundException e) {
+                        e.printStackTrace();
+                        if (e.getMessage().contains("No Activity found to handle Intent")){
+                            Toast.makeText(context, getContext().getString(R.string.device_have_no_application_to_open_this_file__please_download_from_playstore_), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+//                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
 
                 }
@@ -835,7 +846,14 @@ public class FragmentIssue extends BaseFragment {
                     }
                 }
                 emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-                startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+                try {
+                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
+                } catch (ActivityNotFoundException e) {
+                    e.printStackTrace();
+                    if (e.getMessage().contains("No Activity found to handle Intent")){
+                        Toast.makeText(getActivity(), getContext().getString(R.string.device_have_no_application_to_open_this_file__please_download_from_playstore_), Toast.LENGTH_SHORT).show();
+                    }
+                }
 
 
             }

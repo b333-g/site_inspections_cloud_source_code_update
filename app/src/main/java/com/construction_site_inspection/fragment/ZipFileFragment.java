@@ -1,9 +1,12 @@
 package com.construction_site_inspection.fragment;
 
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
@@ -25,6 +28,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
+import android.widget.Toast;
 
 import com.construction_site_inspection.R;
 import com.construction_site_inspection.adapter.ZipFileAdapter;
@@ -398,9 +402,24 @@ public class ZipFileFragment extends BaseFragment implements View.OnClickListene
         sb.append("https://sites.google.com/view/siteinspection/help/share-data");
 
         sharingIntent.putExtra(Intent.EXTRA_TEXT, (CharSequence) sb);
-        startActivity(Intent.createChooser(sharingIntent, getString(R.string.share_with)));
+//        startActivity(Intent.createChooser(sharingIntent, getString(R.string.share_with)));
 
+        Intent chooser = Intent.createChooser(sharingIntent,  getString(R.string.share_with));
 
+        List<ResolveInfo> resInfoList = getActivity().getPackageManager().queryIntentActivities(chooser, PackageManager.MATCH_DEFAULT_ONLY);
+
+        for (ResolveInfo resolveInfo : resInfoList) {
+            String packageName = resolveInfo.activityInfo.packageName;
+            getActivity().grantUriPermission(packageName, uri, Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        }
+        try {
+            startActivity(chooser);
+        } catch (ActivityNotFoundException e) {
+            e.printStackTrace();
+            if (e.getMessage().contains("No Activity found to handle Intent")){
+                Toast.makeText(getActivity(), getContext().getString(R.string.device_have_no_application_to_open_this_file__please_download_from_playstore_), Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
 

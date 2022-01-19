@@ -14,7 +14,8 @@
         android:layout_width="match_parent"
         android:layoutDirection="ltr"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        app:ignore="UselessParent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,6 +44,7 @@
                         android:layout_width="@dimen/icon_width_height"
                         android:layout_height="@dimen/icon_width_height"
                         android:layout_gravity="center"
+                        android:contentDescription="@string/todo"
                         android:layoutDirection="ltr"
                         android:layout_marginBottom="@dimen/margin_small"
                         android:src="@drawable/project_icon" />
@@ -52,7 +54,6 @@
                         android:layout_height="wrap_content"
                         android:layoutDirection="ltr"
                         android:layout_gravity="bottom"
-                        android:layout_marginLeft="@dimen/margin_medium_large"
                         android:orientation="vertical"
                         android:layout_marginStart="@dimen/margin_medium_large">
 
@@ -71,15 +72,16 @@
                                 android:layout_marginBottom="6dp"
                                 android:background="@null"
                                 android:textDirection="ltr"
-                                android:backgroundTint="@color/gray_text"
-                                android:gravity="bottom|left"
+                                app:backgroundTint="@color/gray_text"
+                                android:gravity="bottom|start"
                                 android:hint="@string/Project_name"
                                 android:inputType="textCapSentences"
                                 android:paddingTop="@dimen/pending_small"
                                 android:scrollbars="vertical"
                                 android:textColor="@color/colorBlack"
                                 android:textColorHint="@color/gray_text"
-                                android:textSize="@dimen/text_small" />
+                                android:textSize="@dimen/text_small"
+                                app:ignore="Autofill" />
 
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -95,7 +97,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/height_25"
                             android:layoutDirection="ltr"
-                            android:gravity="right"
+                            android:gravity="end"
                             android:orientation="horizontal">
 
 
@@ -105,7 +107,6 @@
                                 android:layout_height="match_parent"
                                 android:gravity="bottom"
                                 android:singleLine="true"
-                                android:layout_toLeftOf="@+id/llcountProjectName"
                                 style="@style/errorTextColor"
                                 android:textDirection="ltr"
                                 android:textSize="@dimen/text_small"
@@ -115,9 +116,8 @@
                                 android:id="@+id/llcountProjectName"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
-                                android:layout_alignParentRight="true"
                                 android:layoutDirection="ltr"
-                                android:gravity="right"
+                                android:gravity="end"
                                 android:orientation="horizontal"
                                 android:layout_alignParentEnd="true">
 
@@ -183,6 +183,7 @@
                     <ImageView
                         android:layout_width="@dimen/icon_width_height"
                         android:layoutDirection="ltr"
+                        android:contentDescription="@string/todo"
                         android:layout_height="@dimen/icon_width_height"
                         android:layout_gravity="center"
                         android:src="@drawable/project_icon" />
@@ -192,7 +193,6 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="bottom"
                         android:layoutDirection="ltr"
-                        android:layout_marginLeft="@dimen/margin_medium_large"
                         android:orientation="vertical"
                         android:layout_marginStart="@dimen/margin_medium_large">
 
@@ -215,7 +215,8 @@
                                 android:inputType="textCapCharacters"
                                 android:textColor="@color/colorBlack"
                                 android:textColorHint="@color/gray_text"
-                                android:textSize="@dimen/text_small" />
+                                android:textSize="@dimen/text_small"
+                                app:ignore="Autofill" />
 
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -231,7 +232,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/height_25"
                             android:layoutDirection="ltr"
-                            android:gravity="right"
+                            android:gravity="end"
                             android:orientation="horizontal">
 
 
@@ -243,7 +244,6 @@
                                 android:singleLine="true"
                                 android:layoutDirection="ltr"
                                 android:textDirection="ltr"
-                                android:layout_toLeftOf="@+id/llcountProjectCode"
                                 style="@style/errorTextColor"
                                 android:textSize="@dimen/text_small"
                                 android:layout_toStartOf="@+id/llcountProjectCode" />
@@ -254,8 +254,7 @@
                                 android:layout_height="match_parent"
                                 android:layoutDirection="ltr"
                                 android:textDirection="ltr"
-                                android:layout_alignParentRight="true"
-                                android:gravity="right"
+                                android:gravity="end"
                                 android:orientation="horizontal"
                                 android:layout_alignParentEnd="true">
 
@@ -318,6 +317,7 @@
                     <ImageView
                         android:layout_width="@dimen/icon_width_height"
                         android:layout_height="@dimen/icon_width_height"
+                        android:contentDescription="@string/todo"
                         android:layoutDirection="ltr"
                         android:layout_gravity="center"
                         android:src="@drawable/location" />
@@ -326,7 +326,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layoutDirection="ltr"
-                        android:layout_marginLeft="@dimen/margin_medium_large"
+                        android:layout_marginStart="@dimen/margin_medium_large"
                         android:gravity="bottom"
                         android:orientation="vertical">
 
@@ -346,7 +346,8 @@
                                 android:inputType="textCapSentences"
                                 android:textColor="@color/colorBlack"
                                 android:textColorHint="@color/gray_text"
-                                android:textSize="@dimen/text_small" />
+                                android:textSize="@dimen/text_small"
+                                app:ignore="Autofill" />
 
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -409,6 +410,7 @@
                         android:layout_width="@dimen/icon_width_height"
                         android:layoutDirection="ltr"
                         android:layout_height="@dimen/icon_width_height"
+                        android:contentDescription="@string/todo"
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/margin_tiny"
                         android:src="@drawable/calender" />
@@ -418,7 +420,6 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="bottom"
                         android:layoutDirection="ltr"
-                        android:layout_marginLeft="@dimen/margin_medium_large"
                         android:orientation="vertical"
                         android:layout_marginStart="@dimen/margin_medium_large">
 
@@ -505,13 +506,14 @@
                         android:layout_width="@dimen/icon_width_height"
                         android:layout_height="@dimen/icon_width_height"
                         android:layoutDirection="ltr"
+                        android:contentDescription="@string/todo"
                         android:layout_marginTop="@dimen/margin_medium_large"
                         android:src="@drawable/discription" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/margin_medium_large"
+                        android:layout_marginStart="@dimen/margin_medium_large"
                         android:layoutDirection="ltr"
                         android:gravity="bottom"
                         android:orientation="vertical">
@@ -529,8 +531,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="4dp"
                                 android:background="@null"
-                                android:backgroundTint="@color/gray_text"
-                                android:gravity="top|left"
+                                app:backgroundTint="@color/gray_text"
+                                android:gravity="top|start"
                                 android:layoutDirection="ltr"
                                 android:hint="@string/project_des"
                                 android:inputType="textMultiLine|textCapSentences"
@@ -540,7 +542,8 @@
                                 android:textColor="@color/colorBlack"
                                 android:textColorHint="@color/gray_text"
                                 android:imeOptions="actionDone"
-                                android:textSize="@dimen/text_small" />
+                                android:textSize="@dimen/text_small"
+                                app:ignore="Autofill" />
 
 
                         </com.google.android.material.textfield.TextInputLayout>
@@ -558,17 +561,15 @@
                             android:layout_width="match_parent"
                             android:layoutDirection="ltr"
                             android:layout_height="@dimen/height_25"
-                            android:gravity="right"
+                            android:gravity="end"
                             android:orientation="horizontal">
 
                             <TextView
                                 android:id="@+id/errorProjectDes"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:layout_alignParentLeft="true"
                                 android:layoutDirection="ltr"
                                 android:textDirection="ltr"
-                                android:layout_toLeftOf="@+id/llcount"
                                 android:text=""
                                 style="@style/errorTextColor"
                                 android:textSize="@dimen/text_small"
@@ -580,8 +581,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layoutDirection="ltr"
-                                android:layout_alignParentRight="true"
-                                android:gravity="right"
+                                android:gravity="end"
                                 android:orientation="horizontal"
                                 android:layout_alignParentEnd="true">
 

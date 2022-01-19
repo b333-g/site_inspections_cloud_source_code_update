@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_white"
     android:clickable="true"
     android:layoutDirection="ltr"
     android:fitsSystemWindows="true"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:focusable="true">
 
     <RelativeLayout
         android:id="@+id/rl_toolbar"
@@ -22,8 +24,7 @@
             android:layout_width="50dp"
             android:layout_height="match_parent"
             android:layoutDirection="ltr"
-            android:layout_alignParentLeft="true"
-            android:gravity="left"
+            android:gravity="start"
             android:padding="@dimen/pending_tiny_large"
             android:visibility="visible"
             android:layout_alignParentStart="true">
@@ -33,9 +34,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutDirection="ltr"
-                android:layout_gravity="left"
+                android:layout_gravity="start"
                 android:padding="@dimen/pending_medium"
-                android:src="@drawable/back_arrow" />
+                android:src="@drawable/back_arrow"
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -43,7 +45,7 @@
             android:layout_width="match_parent"
             android:layoutDirection="ltr"
             android:layout_height="match_parent"
-            android:layout_toRightOf="@+id/ll_BackSettingReportConfig"
+            android:layout_toEndOf="@+id/ll_BackSettingReportConfig"
             android:gravity="center_vertical">
 
 
@@ -51,28 +53,25 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
-                android:layout_alignParentLeft="true"
                 android:layout_centerVertical="true"
                 android:layout_toStartOf="@+id/ll_AddSettingReportConfig"
-                android:layout_toLeftOf="@+id/ll_AddSettingReportConfig"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textDirection="ltr"
                 android:paddingStart="@dimen/pending_medium"
-                android:paddingLeft="@dimen/pending_medium"
                 android:text="@string/Report_Config"
                 android:textColor="@android:color/white"
                 android:textSize="@dimen/text_large_medium"
-                android:textStyle="normal" />
+                android:textStyle="normal"
+                tools:ignore="RtlSymmetry" />
 
             <LinearLayout
                 android:id="@+id/ll_AddSettingReportConfig"
                 android:layout_width="50dp"
                 android:layout_height="match_parent"
-                android:layout_alignParentRight="true"
-                android:layout_marginLeft="@dimen/margin_6dp"
+                android:layout_marginStart="@dimen/margin_6dp"
                 android:layoutDirection="ltr"
-                android:gravity="center_vertical|right"
+                android:gravity="center_vertical|end"
                 android:orientation="vertical"
                 android:padding="@dimen/pending_medium"
                 android:layout_alignParentEnd="true">
@@ -82,9 +81,10 @@
                     android:layout_width="wrap_content"
                     android:layoutDirection="ltr"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="left"
+                    android:layout_gravity="start"
                     android:padding="@dimen/pending_medium"
-                    android:src="@drawable/right" />
+                    android:src="@drawable/right"
+                    android:contentDescription="@string/todo" />
             </LinearLayout>
 
         </RelativeLayout>
@@ -132,8 +132,8 @@
                     android:layout_width="wrap_content"
                     android:layoutDirection="ltr"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="right"
-                    android:gravity="right" />
+                    android:layout_gravity="start"
+                    android:gravity="start" />
 
 
             </LinearLayout>
@@ -149,6 +149,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textDirection="ltr"
+                android:textColor="@color/light_grey"
                 android:hint="@string/title_show_cover_page"
                 android:padding="5dp" />
 
@@ -178,8 +179,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layoutDirection="ltr"
-                    android:layout_gravity="right"
-                    android:gravity="right" />
+                    android:layout_gravity="start"
+                    android:gravity="start" />
 
 
             </LinearLayout>
@@ -195,6 +196,7 @@
                 android:layout_width="match_parent"
                 android:textDirection="ltr"
                 android:layout_height="wrap_content"
+                android:textColor="@color/light_grey"
                 android:hint="@string/title_show_page_no_footer"
                 android:padding="5dp" />
 
@@ -202,11 +204,9 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true"
                 android:layout_marginTop="20dp"
                 android:textDirection="ltr"
-                android:textColorHint="@color/gray_text"
-                android:layout_alignParentStart="true">
+                android:textColorHint="@color/gray_text">
 
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -224,6 +224,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:textDirection="ltr"
+                android:textColor="@color/light_grey"
                 android:layout_height="wrap_content"
                 android:hint="@string/title_show_on_copy_write_text"
                 android:padding="5dp" />
@@ -232,11 +233,9 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true"
                 android:layout_marginTop="20dp"
                 android:textDirection="ltr"
-                android:textColorHint="@color/gray_text"
-                android:layout_alignParentStart="true">
+                android:textColorHint="@color/gray_text">
 
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -254,7 +253,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/height_25"
-                android:gravity="right"
+                android:gravity="end"
                 android:layoutDirection="ltr"
                 android:orientation="horizontal">
 
@@ -266,7 +265,7 @@
                     android:gravity="top"
                     android:textDirection="ltr"
                     android:singleLine="true"
-                    android:text="Note:"
+                    android:text="@string/_note"
                     android:textColor="@color/colorAccent"
                     android:textSize="@dimen/text_small" />
 
@@ -275,8 +274,8 @@
                     android:layout_width="wrap_content"
                     android:layoutDirection="ltr"
                     android:layout_height="match_parent"
-                    android:layout_alignParentRight="true"
-                    android:gravity="right"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="end"
                     android:orientation="horizontal">
 
                     <TextView
@@ -311,6 +310,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textDirection="ltr"
+                android:textColor="@color/light_grey"
                 android:hint="@string/title_show_on_prepare_for"
                 android:padding="5dp" />
 

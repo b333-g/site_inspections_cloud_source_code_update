@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="350dp"
     android:layout_height="200dp"
     android:orientation="vertical">
@@ -20,7 +21,9 @@
         android:id="@+id/edtManageTag"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_left_right_10dp" />
+        android:layout_marginTop="@dimen/margin_left_right_10dp"
+        tools:ignore="Autofill,LabelFor"
+        android:inputType="text" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -41,7 +44,7 @@
 
         <View
             android:layout_width="10dp"
-            android:layout_height="wrap_content"></View>
+            android:layout_height="wrap_content"/>
 
         <Button
             android:id="@+id/btnCancel"

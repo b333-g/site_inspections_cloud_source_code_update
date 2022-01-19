@@ -364,4 +364,7 @@ dokończyć podstawową konfigurację.</string>
     <string name="permission_is_required_for_import_the_project">Do importu projektu wymagane jest zezwolenie</string>
     <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Na urządzeniu nie ma
 aplikacji do otwarcia tego pliku. Proszę pobrać z playstore.</string>
+    <string name="search_hint">Search</string>
+    <string name="todo">TODO</string>
+    <string name="_note">Notatka</string>
 </resources>

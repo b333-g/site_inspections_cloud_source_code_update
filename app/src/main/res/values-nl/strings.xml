@@ -355,4 +355,7 @@ voltooi de basisconfiguratie.</string>
     <string name="hello">Hallo</string>
     <string name="permission_is_required_for_import_the_project">Toestemming is vereist voor het importeren van het project</string>
     <string name="device_have_no_application_to_open_this_file._please_download_from_playstore.">Apparaat heeft geenapplicatie om dit bestand te openen. Download vanuit de playstore.</string>
+    <string name="search_hint">Search</string>
+    <string name="todo">TODO</string>
+    <string name="_note">Opmerking</string>
 </resources>

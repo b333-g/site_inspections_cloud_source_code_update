@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="300dp"
     android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white"
     android:layoutDirection="ltr"
     android:orientation="vertical"
@@ -20,7 +21,8 @@
             android:layout_height="@dimen/default_box_height"
             android:layoutDirection="ltr"
             android:src="@drawable/delete"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:contentDescription="@string/todo" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -51,17 +53,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_medium"
-        android:gravity="left"
+        android:gravity="start"
         android:layoutDirection="ltr"
         android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/margin_medium"
+            android:layout_marginStart="@dimen/margin_medium"
             android:gravity="center"
             android:layoutDirection="ltr"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            tools:ignore="UselessParent">
 
 
             <com.google.android.material.textfield.TextInputLayout
@@ -76,7 +79,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@null"
-                    android:backgroundTint="@color/gray_text"
+                    app:backgroundTint="@color/gray_text"
                     android:hint="@string/enter_text"
                     android:inputType="text"
                     android:singleLine="true"
@@ -84,7 +87,8 @@
                     android:textColorHint="@color/gray_text"
 
                     android:textDirection="ltr"
-                    android:textSize="@dimen/text_small" />
+                    android:textSize="@dimen/text_small"
+                    tools:ignore="Autofill" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -115,8 +119,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/margin_medium"
-        android:gravity="left"
+        android:layout_marginStart="@dimen/margin_medium"
+        android:gravity="start"
         android:layoutDirection="ltr"
         android:orientation="vertical">
 
@@ -133,7 +137,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical|left"
+            android:gravity="center_vertical|start"
             android:layoutDirection="ltr"
             android:orientation="vertical">
 
@@ -169,7 +173,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/margin_medium"
+        android:layout_marginStart="@dimen/margin_medium"
         android:gravity="center"
         android:layoutDirection="ltr"
         android:orientation="vertical">
@@ -204,22 +208,22 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginTop="0dp"
-            android:layout_marginRight="@dimen/margin_large"
+            android:layout_marginEnd="@dimen/margin_large"
             android:layout_weight="1"
             android:background="@drawable/button_bg"
             android:layoutDirection="ltr"
             android:text="@string/cancel"
             android:textAllCaps="false"
-
             android:textColor="@android:color/white"
             android:textSize="@dimen/text_medium"
-            android:textStyle="normal" />
+            android:textStyle="normal"
+            tools:ignore="ButtonStyle" />
 
         <Button
             android:id="@+id/buttonYes"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="@dimen/margin_large"
+            android:layout_marginStart="@dimen/margin_large"
             android:layout_marginTop="0dp"
             android:layout_weight="1"
             android:background="@drawable/button_bg"
@@ -229,7 +233,8 @@
             android:textColor="@android:color/white"
 
             android:textSize="@dimen/text_medium"
-            android:textStyle="normal" />
+            android:textStyle="normal"
+            tools:ignore="ButtonStyle" />
 
 
     </LinearLayout>

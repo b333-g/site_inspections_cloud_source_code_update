@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -12,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
-        android:buttonTint="@color/colorAccent"
+        app:buttonTint="@color/colorAccent"
         android:clickable="false" />
 
     <TextView
@@ -21,7 +22,6 @@
         android:layout_height="wrap_content"
         android:textDirection="ltr"
         android:layout_gravity="center_vertical"
-        android:layout_marginLeft="@dimen/margin_left_right_10dp"
         android:layout_marginStart="@dimen/margin_left_right_10dp"
         android:textSize="@dimen/_18sp" />
 </LinearLayout>

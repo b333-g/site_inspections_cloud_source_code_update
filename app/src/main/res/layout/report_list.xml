@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginLeft="@dimen/margin_left_right_10dp"
+    android:layout_marginStart="@dimen/margin_left_right_10dp"
     android:orientation="vertical"
     android:layoutDirection="ltr"
-    android:clickable="true">
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
         android:id="@+id/ll_Report_Row"
@@ -13,7 +15,8 @@
         android:layoutDirection="ltr"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/margin_left_right_10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UselessParent">
 
         <ImageView
             android:id="@+id/report_icon"
@@ -22,7 +25,8 @@
             android:layoutDirection="ltr"
             android:tint="@color/colorPrimary"
             android:src="@mipmap/pdf_icon"
-            android:layout_height="30dp" />
+            android:layout_height="30dp"
+            android:contentDescription="@string/todo" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -33,21 +37,20 @@
             <TextView
                 android:id="@+id/reportName"
                 android:layout_width="wrap_content"
-                android:layout_weight="1"
-                android:paddingRight="5dp"
                 android:textSize="@dimen/text_small"
-                android:text="hello"
+                android:text="@string/hello"
                 android:layoutDirection="ltr"
                 android:textColor="@color/black_de"
                 android:padding="@dimen/pending_5dp"
                 android:layout_height="wrap_content"
-                android:paddingEnd="5dp" />
+                android:paddingEnd="5dp"
+                tools:ignore="RtlSymmetry" />
 
             <TextView
                 android:id="@+id/report_date"
                 android:layout_width="wrap_content"
                 android:textSize="@dimen/text_small"
-                android:text="hello"
+                android:text="@string/hello"
                 android:layoutDirection="ltr"
                 android:textColor="@color/gray_text"
                 android:padding="@dimen/pending_5dp"
@@ -66,15 +69,13 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_alignParentRight="true"
                 android:gravity="top|center_horizontal"
                 android:text="&#8942;"
                 android:layoutDirection="ltr"
-                android:layout_marginRight="0dp"
+                android:layout_marginEnd="0dp"
                 android:textAppearance="?android:textAppearanceLarge"
                 android:textColor="@color/colorAccent"
-                android:textStyle="bold"
-                android:layout_alignParentEnd="true" />
+                android:textStyle="bold" />
         </LinearLayout>
 
 

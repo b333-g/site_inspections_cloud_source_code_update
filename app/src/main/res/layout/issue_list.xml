@@ -2,7 +2,7 @@
 
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root_fragment_issue_list"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,7 +11,8 @@
     android:clickable="true"
     android:gravity="center_horizontal"
     android:layoutDirection="ltr"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:focusable="true">
 
 
     <RelativeLayout
@@ -74,8 +75,7 @@
                             android:layout_width="50dp"
                             android:layout_height="match_parent"
                             android:layout_alignParentEnd="true"
-                            android:layout_alignParentRight="true"
-                            android:gravity="right"
+                            android:gravity="end"
                             android:padding="@dimen/pending_medium">
 
 
@@ -83,10 +83,9 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layoutDirection="ltr"
-                                android:layout_alignParentEnd="true"
-                                android:layout_alignParentRight="true"
                                 android:padding="@dimen/pending_medium"
-                                android:src="@drawable/search_menu" />
+                                android:src="@drawable/search_menu"
+                                android:contentDescription="@string/todo" />
                         </LinearLayout>
                     </RelativeLayout>
                 </androidx.appcompat.widget.Toolbar>
@@ -113,7 +112,8 @@
                     android:visibility="visible"
                     app:fastScrollPopupBgColor="@color/colorAccent"
                     app:fastScrollPopupTextColor="@android:color/primary_text_dark"
-                    app:fastScrollThumbColor="@color/colorAccent" />
+                    app:fastScrollThumbColor="@color/colorAccent"
+                    tools:targetApi="lollipop" />
 
 
                 <RelativeLayout
@@ -132,7 +132,8 @@
                         android:layoutDirection="ltr"
                         android:layout_centerHorizontal="true"
                         android:src="@drawable/empty_issue"
-                        android:visibility="visible" />
+                        android:visibility="visible"
+                        android:contentDescription="@string/todo" />
 
                     <TextView
                         android:id="@+id/text_empty"
@@ -174,25 +175,27 @@
             android:id="@+id/fab_AddNewIssue_IssueList"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
+            android:layout_alignParentEnd="true"
             android:layoutDirection="ltr"
             android:layout_alignParentBottom="true"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
-            android:src="@drawable/fab_add" />
+            android:src="@drawable/fab_add"
+            android:contentDescription="@string/todo" />
 
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab_BackToIssueList"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
+            android:layout_alignParentEnd="true"
             android:layoutDirection="ltr"
             android:layout_alignParentBottom="true"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
             android:src="@drawable/backarrow"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:contentDescription="@string/todo" />
 
     </RelativeLayout>
 

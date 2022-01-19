@@ -9,7 +9,7 @@
         android:layout_width="300dp"
         android:layout_height="wrap_content"
         android:text="Please select your draw line."
-        android:textSize="18dp"
+        android:textSize="18sp"
         android:padding="10dp"
         android:textColor="#000000"/>
 
@@ -17,16 +17,19 @@
         android:id="@+id/stroke_line_1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/line_1"/>
+        android:src="@drawable/line_1"
+        android:contentDescription="@string/todo" />
 
     <ImageView
         android:id="@+id/stroke_line_2"
         android:layout_width="wrap_content"
+        android:contentDescription="@string/todo"
         android:layout_height="wrap_content"
         android:src="@drawable/line_2"/>
 
     <ImageView
         android:id="@+id/stroke_line_3"
+        android:contentDescription="@string/todo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/line_3"/>

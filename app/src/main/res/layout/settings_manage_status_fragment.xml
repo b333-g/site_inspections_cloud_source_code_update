@@ -7,7 +7,8 @@
     android:layoutDirection="ltr"
     android:fitsSystemWindows="true"
     android:clickable="true"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:focusable="true">
 
     <RelativeLayout
         android:id="@+id/rl_toolbar"
@@ -23,9 +24,8 @@
             android:id="@+id/ll_BackSettingManageTag"
             android:layout_width="50dp"
             android:layout_height="match_parent"
-            android:gravity="left"
+            android:gravity="start"
             android:layoutDirection="ltr"
-            android:layout_alignParentLeft="true"
             android:visibility="visible"
             android:padding="@dimen/pending_tiny_large"
             android:layout_alignParentStart="true">
@@ -35,9 +35,10 @@
                 android:layout_width="wrap_content"
                 android:layoutDirection="ltr"
                 android:layout_height="wrap_content"
-                android:layout_gravity="left"
+                android:layout_gravity="start"
                 android:padding="@dimen/pending_medium"
-                android:src="@drawable/back_arrow" />
+                android:src="@drawable/back_arrow"
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -45,7 +46,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toRightOf="@+id/ll_BackSettingManageTag"
             android:text="@string/Manage_Status"
             android:textColor="@color/white"
             android:textSize="@dimen/text_large"
@@ -57,7 +57,6 @@
             android:id="@+id/ll_AddGenSetting"
             android:layout_width="50dp"
             android:layout_height="match_parent"
-            android:layout_alignParentRight="true"
             android:visibility="gone"
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_medium"
@@ -67,10 +66,11 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="left"
+                android:layout_gravity="start"
                 android:layoutDirection="ltr"
                 android:padding="@dimen/pending_medium"
-                android:src="@drawable/right" />
+                android:src="@drawable/right"
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -93,15 +93,13 @@
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/manageStatus"
-            android:layout_alignParentBottom="true"
-            android:layout_alignParentRight="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layoutDirection="ltr"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
             android:src="@drawable/fab_add"
-            android:layout_alignParentEnd="true" />
+            android:contentDescription="@string/todo" />
 
     </FrameLayout>
 

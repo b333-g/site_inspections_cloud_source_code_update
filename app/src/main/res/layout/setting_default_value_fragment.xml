@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="ltr"
     android:background="@color/white"
     android:clickable="true"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,9 +31,8 @@
                 android:id="@+id/ll_BackSettingDefaultVal"
                 android:layout_width="50dp"
                 android:layout_height="match_parent"
-                android:layout_alignParentLeft="true"
                 android:layoutDirection="ltr"
-                android:gravity="left"
+                android:gravity="start"
                 android:padding="@dimen/pending_tiny_large"
                 android:visibility="visible"
                 android:layout_alignParentStart="true">
@@ -41,9 +42,10 @@
                     android:layout_width="wrap_content"
                     android:layoutDirection="ltr"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="left"
+                    android:layout_gravity="start"
                     android:padding="@dimen/pending_medium"
-                    android:src="@drawable/back_arrow" />
+                    android:src="@drawable/back_arrow"
+                    android:contentDescription="@string/todo" />
             </LinearLayout>
 
 
@@ -52,20 +54,19 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toEndOf="@+id/ll_BackSettingDefaultVal"
-                android:layout_toRightOf="@+id/ll_BackSettingDefaultVal"
                 android:text="@string/Default_values"
                 android:textColor="@color/white"
                 android:textSize="@dimen/text_large"
                 android:layoutDirection="ltr"
                 android:textDirection="ltr"
-                android:textStyle="normal" />
+                android:textStyle="normal"
+                tools:ignore="RelativeOverlap" />
 
             <LinearLayout
                 android:id="@+id/ll_AddSettingDefultVal"
                 android:layout_width="50dp"
                 android:layoutDirection="ltr"
                 android:layout_height="match_parent"
-                android:layout_alignParentRight="true"
                 android:padding="@dimen/pending_medium"
                 android:visibility="visible"
                 android:layout_alignParentEnd="true">
@@ -75,9 +76,10 @@
                     android:layout_width="wrap_content"
                     android:layoutDirection="ltr"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="left"
+                    android:layout_gravity="start"
                     android:padding="@dimen/pending_medium"
-                    android:src="@drawable/right" />
+                    android:src="@drawable/right"
+                    android:contentDescription="@string/todo" />
             </LinearLayout>
 
 
@@ -95,11 +97,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layoutDirection="ltr"
-                android:layout_alignParentLeft="true"
                 android:textDirection="ltr"
                 android:layout_marginTop="@dimen/margin_left_right_10dp"
-                android:textColorHint="@color/gray_text"
-                android:layout_alignParentStart="true">
+                android:textColorHint="@color/gray_text">
 
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -122,10 +122,8 @@
                 android:layout_height="wrap_content"
                 android:textDirection="ltr"
                 android:layoutDirection="ltr"
-                android:layout_alignParentLeft="true"
                 android:layout_marginTop="@dimen/margin_left_right_10dp"
-                android:textColorHint="@color/gray_text"
-                android:layout_alignParentStart="true">
+                android:textColorHint="@color/gray_text">
 
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -133,9 +131,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
-                    android:backgroundTint="@color/colorPrimary"
+                    app:backgroundTint="@color/colorPrimary"
                     android:fontFamily="@font/roboto_regular"
-                    android:gravity="top|left"
+                    android:gravity="top|start"
                     android:hint="@string/Default_Description"
                     android:inputType="textMultiLine"
                     android:textDirection="ltr"
@@ -157,7 +155,6 @@
                 android:textDirection="ltr"
                 android:layoutDirection="ltr"
                 android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true"
                 android:textColorHint="@color/gray_text">
 
 
@@ -165,7 +162,7 @@
                     android:id="@+id/autocompleteTextViewSetting_AssignTo"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:backgroundTint="@color/colorPrimary"
+                    app:backgroundTint="@color/colorPrimary"
                     android:fontFamily="@font/roboto_regular"
                     android:textDirection="ltr"
                     android:layoutDirection="ltr"
@@ -174,7 +171,9 @@
                     android:textColor="@color/colorBlack"
                     android:textColorHint="@color/gray_text"
                     android:textSize="@dimen/text_small"
-                    app:hintTextAppearance="@style/MyAppearance" />
+                    app:hintTextAppearance="@style/MyAppearance"
+                    android:inputType="text"
+                    tools:ignore="Autofill" />
 
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -205,9 +204,9 @@
                     android:layoutDirection="ltr"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="right"
+                    android:layout_gravity="start"
                     android:checked="true"
-                    android:gravity="right" />
+                    android:gravity="start" />
 
 
             </LinearLayout>
@@ -223,6 +222,7 @@
                 android:layout_width="match_parent"
                 android:textDirection="ltr"
                 android:layoutDirection="ltr"
+                android:textColorHint="@color/gray_text"
                 android:layout_height="wrap_content"
                 android:hint="@string/default_image_storage_setting"
                 android:padding="5dp" />
@@ -249,7 +249,8 @@
                     android:fontFamily="@font/roboto_regular"
                     android:textColor="@color/gray_text"
                     android:textSize="@dimen/text_small"
-                    android:textStyle="normal" />
+                    android:textStyle="normal"
+                    tools:ignore="TextViewEdits" />
 
                 <Switch
                     android:id="@+id/addMultipleImageSwitch"
@@ -257,9 +258,9 @@
                     android:textDirection="ltr"
                     android:layoutDirection="ltr"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="right"
+                    android:layout_gravity="start"
                     android:checked="false"
-                    android:gravity="right" />
+                    android:gravity="start" />
 
 
             </LinearLayout>
@@ -275,6 +276,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textDirection="ltr"
+                android:textColorHint="@color/gray_text"
                 android:hint="@string/multiple_img_msg"
                 android:padding="5dp" />
 

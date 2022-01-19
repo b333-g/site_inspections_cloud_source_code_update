@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layoutDirection="ltr"
     android:layout_margin="@dimen/_10dp"
     android:orientation="vertical">
@@ -13,7 +14,6 @@
         android:layout_marginStart="@dimen/_10dp"
         android:layoutDirection="ltr"
         android:textDirection="ltr"
-        android:layout_marginLeft="@dimen/_10dp"
         android:layout_marginTop="@dimen/_10dp"
         android:text="Select Entry"
         android:textColor="@color/colorBlack"
@@ -29,7 +29,7 @@
         android:iconifiedByDefault="true"
         android:queryHint="Search" />
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <LinearLayout
         android:id="@+id/select_all_container"
         android:layout_width="match_parent"
         android:layoutDirection="ltr"
@@ -45,7 +45,7 @@
             android:layoutDirection="ltr"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:buttonTint="@color/colorBlack"
+            app:buttonTint="@color/colorBlack"
             android:clickable="false" />
 
         <TextView
@@ -56,7 +56,6 @@
             android:layoutDirection="ltr"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/_10dp"
-            android:layout_marginLeft="@dimen/_10dp"
             android:text="Select ALl"
             android:textAllCaps="true"
             android:textSize="@dimen/_18sp" />

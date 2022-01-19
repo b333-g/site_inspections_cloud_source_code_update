@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="@dimen/height_48"
     android:layoutDirection="ltr"
@@ -10,13 +11,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:text="@string/status"
-        android:paddingLeft="@dimen/pending_medium"
+        android:paddingStart="@dimen/pending_medium"
         android:textDirection="ltr"
         android:textColor="@color/colorPrimary"
         android:textSize="@dimen/text_small"
         android:gravity="center_vertical"
         android:textStyle="normal"
-        >
+        tools:ignore="RtlSymmetry">
     </TextView>
 
 </LinearLayout>

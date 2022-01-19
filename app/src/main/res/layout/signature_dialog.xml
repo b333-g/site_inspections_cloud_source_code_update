@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fitsSystemWindows="true"
@@ -22,7 +22,8 @@
             android:padding="@dimen/pending_5dp"
             android:text="@string/draw_your_signature_here"
             android:textColor="@color/colorAccent"
-            android:textDirection="ltr" />
+            android:textDirection="ltr"
+            tools:ignore="RelativeOverlap" />
 
 
         <ImageView
@@ -30,10 +31,10 @@
             android:layout_width="20dp"
             android:layout_height="20dp"
             android:layout_alignParentEnd="true"
-            android:layout_alignParentRight="true"
             android:layout_margin="@dimen/margin_left_right_10dp"
             android:layoutDirection="ltr"
-            android:src="@drawable/cancel" />
+            android:src="@drawable/cancel"
+            android:contentDescription="@string/todo" />
 
     </RelativeLayout>
 
@@ -48,7 +49,6 @@
             android:id="@+id/signature_view"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:layout_weight="1"
             android:layoutDirection="ltr"
             sign:backgroundColor="#fff"
             sign:enableSignature="true"

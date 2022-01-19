@@ -20,9 +20,7 @@
             android:id="@+id/ll_BackGenReport"
             android:layout_width="50dp"
             android:layout_height="match_parent"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentLeft="true"
-            android:gravity="left"
+            android:gravity="start"
             android:padding="@dimen/pending_tiny_large"
             android:visibility="visible">
 
@@ -33,7 +31,8 @@
                 android:layout_gravity="left"
                 android:padding="@dimen/pending_medium"
                 android:src="@drawable/back_arrow"
-                tools:ignore="RtlHardcoded" />
+                tools:ignore="RtlHardcoded"
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -47,25 +46,23 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
-                android:layout_alignParentLeft="true"
                 android:layout_centerVertical="true"
-                android:layout_toLeftOf="@+id/ll_EditImage"
+                android:layout_toStartOf="@+id/ll_EditImage"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:paddingStart="@dimen/pending_medium"
-                android:paddingLeft="@dimen/pending_medium"
                 android:text="@string/Text_Report"
                 android:textColor="@android:color/white"
                 android:textSize="@dimen/text_large_medium"
-                android:textStyle="normal" />
+                android:textStyle="normal"
+                tools:ignore="RtlSymmetry" />
 
             <LinearLayout
                 android:id="@+id/ll_EditImage"
                 android:layout_width="50dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentEnd="true"
-                android:layout_alignParentRight="true"
-                android:gravity="center_vertical|right"
+                android:gravity="center_vertical|end"
                 android:orientation="vertical">
 
                 <LinearLayout
@@ -75,13 +72,14 @@
                     android:gravity="center_vertical|right"
                     android:orientation="vertical"
                     android:padding="@dimen/pending_medium"
-                    tools:ignore="RtlHardcoded">
+                    tools:ignore="RtlHardcoded,UselessParent">
 
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="left"
                         android:padding="@dimen/pending_medium"
+                        android:contentDescription="@string/todo"
                         android:src="@drawable/right" />
                 </LinearLayout>
             </LinearLayout>
@@ -117,8 +115,6 @@
             android:layout_width="40dp"
             android:layout_height="match_parent"
             android:layout_alignParentEnd="true"
-            android:layout_alignParentRight="true"
-            android:layout_weight="1"
             android:gravity="center"
             android:padding="@dimen/pending_medium">
 
@@ -127,9 +123,8 @@
                 android:id="@+id/imageView_Logout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_alignParentRight="true"
-                android:src="@drawable/delete" />
+                android:src="@drawable/delete"
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -171,13 +166,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
-                            android:src="@drawable/project_icon" />
+                            android:src="@drawable/project_icon"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -247,13 +244,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
-                            android:src="@drawable/empty_report" />
+                            android:src="@drawable/empty_report"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -323,13 +322,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
-                            android:src="@drawable/status" />
+                            android:src="@drawable/status"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -400,13 +401,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
-                            android:src="@drawable/empty_report" />
+                            android:src="@drawable/empty_report"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -476,13 +479,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
-                            android:src="@drawable/assign_to" />
+                            android:src="@drawable/assign_to"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -527,25 +532,27 @@
                                     android:layout_gravity="center"
                                     android:layout_marginTop="@dimen/_5dp"
                                     android:layout_marginBottom="@dimen/_10dp"
-                                    android:orientation="horizontal">
+                                    android:orientation="horizontal"
+                                    tools:ignore="UseCompoundDrawables">
 
                                     <TextView
                                         android:id="@+id/textView_AssignTo"
-                                        android:layout_width="wrap_content"
+                                        android:layout_width="0dp"
                                         android:layout_height="wrap_content"
                                         android:layout_gravity="center"
                                         android:layout_weight="1"
                                         android:textAlignment="textStart"
                                         android:textAppearance="@style/TextAppearance.AppCompat.Small"
                                         android:textColor="@color/black_de"
-                                        tools:ignore="RtlCompat" />
+                                        tools:ignore="RtlCompat,TooDeepLayout" />
 
                                     <ImageView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:paddingRight="@dimen/_10dp"
                                         app:srcCompat="@drawable/ic_arrow_drop_down"
-                                        tools:ignore="VectorDrawableCompat" />
+                                        tools:ignore="RtlSymmetry,VectorDrawableCompat"
+                                        android:contentDescription="@string/todo" />
                                 </LinearLayout>
 
                                 <View
@@ -582,19 +589,20 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
-                            android:src="@drawable/reduceimage" />
+                            android:src="@drawable/reduceimage"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -663,10 +671,10 @@
 
                 <Button
                     android:id="@+id/btnGenerateReport"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="@dimen/search_height"
                     android:layout_gravity="bottom"
-                    android:layout_marginLeft="@dimen/margin_very_tiny"
+                    android:layout_marginStart="@dimen/margin_very_tiny"
                     android:layout_weight="1"
                     android:background="@drawable/button_bg"
                     android:text="@string/Generate_Report"

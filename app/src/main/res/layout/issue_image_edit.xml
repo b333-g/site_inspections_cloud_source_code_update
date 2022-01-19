@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layoutDirection="ltr"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -18,7 +19,6 @@
             android:layout_height="wrap_content"
             android:layoutDirection="ltr"
             android:layout_centerVertical="true"
-            android:layout_alignParentLeft="true"
             android:visibility="visible"
             android:layout_alignParentStart="true">
 
@@ -27,7 +27,8 @@
                 android:layoutDirection="ltr"
                 android:layout_height="35dp"
                 android:src="@drawable/back_arrow"
-                android:padding="@dimen/pending_medium"/>
+                android:padding="@dimen/pending_medium"
+                android:contentDescription="@string/todo" />
 
         </LinearLayout>
 
@@ -37,8 +38,6 @@
             android:layoutDirection="ltr"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toRightOf="@+id/ll_BackIssueImageEdit"
-            android:layout_marginLeft="@dimen/pending_4dp"
             android:layout_toEndOf="@+id/ll_BackIssueImageEdit"
             android:layout_marginStart="@dimen/pending_4dp">
 
@@ -48,19 +47,17 @@
                 android:layout_height="wrap_content"
                 android:text="@string/anotation"
                 android:textColor="@android:color/white"
-                android:paddingLeft="@dimen/pending_medium"
                 android:textStyle="normal"
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:textDirection="ltr"
-                android:layout_alignParentLeft="true"
                 android:layout_centerVertical="true"
-                android:layout_toLeftOf="@+id/ll_EditImageSave"
                 android:textSize="@dimen/text_large_medium"
                 android:layout_marginBottom="@dimen/pending_4dp"
                 android:paddingStart="@dimen/pending_medium"
                 android:layout_alignParentStart="true"
-                android:layout_toStartOf="@+id/ll_EditImageSave" />
+                android:layout_toStartOf="@+id/ll_EditImageSave"
+                tools:ignore="RtlSymmetry" />
 
             <LinearLayout
                 android:id="@+id/ll_EditImageSave"
@@ -68,16 +65,16 @@
                 android:layout_height="wrap_content"
                 android:layoutDirection="ltr"
                 android:layout_centerVertical="true"
-                android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true">
 
                     <ImageView
                         android:layout_width="40dp"
                         android:layoutDirection="ltr"
                         android:layout_height="50dp"
-                        android:layout_gravity="left"
+                        android:layout_gravity="start"
                         android:padding="@dimen/padding_row"
-                        android:src="@drawable/right" />
+                        android:src="@drawable/right"
+                        android:contentDescription="@string/todo" />
 
             </LinearLayout>
 
@@ -112,7 +109,9 @@
                 android:layoutDirection="ltr"
                 android:padding="5dp"
                 android:src="@drawable/undo"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                android:contentDescription="@string/todo"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -144,7 +143,9 @@
                 android:layoutDirection="ltr"
                 android:padding="5dp"
                 android:src="@drawable/redo"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights"
+                android:contentDescription="@string/todo" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -177,7 +178,9 @@
                 android:layout_weight="1"
                 android:padding="5dp"
                 android:src="@drawable/camera"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                android:contentDescription="@string/todo"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -193,13 +196,14 @@
             android:id="@+id/btn_gallery"
             android:layout_width="40dp"
             android:layout_height="match_parent"
-            android:layout_marginLeft="5dp"
+            android:layout_marginStart="5dp"
             android:onClick="btnOpenGallery"
             android:layoutDirection="ltr"
             android:padding="5dp"
             android:src="@drawable/gallery"
             android:tint="@android:color/white"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:contentDescription="@string/todo" />
 
         <LinearLayout
             android:id="@+id/ll_colorPalette"
@@ -219,7 +223,9 @@
                 android:layout_weight="1"
                 android:padding="5dp"
                 android:src="@drawable/color_palette"
-                android:tint="#DB4437" />
+                android:tint="#DB4437"
+                android:contentDescription="@string/todo"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -248,7 +254,8 @@
                 android:layoutDirection="ltr"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="2"/>
+                android:layout_weight="2"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -270,18 +277,19 @@
             android:layout_width="40dp"
             android:layout_height="match_parent"
             android:layoutDirection="ltr"
-            android:layout_marginLeft="5dp"
+            android:layout_marginStart="5dp"
             android:onClick="btnSelectLineStroke"
             android:padding="5dp"
             android:src="@drawable/line_2"
             android:tint="@android:color/white"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:contentDescription="@string/todo" />
 
     </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
         android:layoutDirection="ltr"
         android:background="@color/colorAccent">
@@ -345,8 +353,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layoutDirection="ltr"
-            android:layout_marginRight="@dimen/margin_medium"
-            android:layout_alignParentRight="true"
             android:orientation="vertical"
             android:layout_marginEnd="@dimen/margin_medium"
             android:layout_alignParentEnd="true">
@@ -360,7 +366,7 @@
                 android:onClick="btnTextRotation"
                 android:padding="10dp"
                 android:src="@drawable/rotate_text"
-                 />
+                android:contentDescription="@string/todo" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -390,7 +396,8 @@
         android:layout_height="50dp"
         android:background="@color/colorPrimary"
         android:gravity="center_horizontal"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:baselineAligned="false">
 
         <LinearLayout
             android:id="@+id/ll_Text"
@@ -410,7 +417,9 @@
                 android:layoutDirection="ltr"
                 android:src="@drawable/text_tool"
                 android:tint="@android:color/white"
-                android:visibility="visible" />
+                android:visibility="visible"
+                android:contentDescription="@string/todo"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -439,9 +448,11 @@
                 android:layout_height="0dp"
                 android:layoutDirection="ltr"
                 android:layout_weight="1"
+                android:contentDescription="@string/todo"
                 android:padding="5dp"
                 android:src="@drawable/arrow_tool"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -471,6 +482,7 @@
                 android:layout_width="55dp"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:contentDescription="@string/todo"
                 android:layoutDirection="ltr"
                 android:padding="5dp"
                 android:src="@drawable/line_tool"
@@ -503,10 +515,12 @@
                 android:layout_width="55dp"
                 android:layout_height="0dp"
                 android:layoutDirection="ltr"
+                android:contentDescription="@string/todo"
                 android:layout_weight="1"
                 android:padding="5dp"
                 android:src="@drawable/draw_tool"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -535,9 +549,11 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:padding="4dp"
+                android:contentDescription="@string/todo"
                 android:layoutDirection="ltr"
                 android:src="@drawable/circle_tool"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -564,11 +580,13 @@
                 android:id="@+id/btn_rect_tool"
                 android:layout_width="55dp"
                 android:layoutDirection="ltr"
+                android:contentDescription="@string/todo"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:padding="5dp"
                 android:src="@drawable/ract_tool"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -596,11 +614,13 @@
                 android:id="@+id/btn_crop_tool"
                 android:layout_width="55dp"
                 android:layoutDirection="ltr"
+                android:contentDescription="@string/todo"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:padding="5dp"
                 android:src="@drawable/crop_icon"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layoutDirection="ltr"
@@ -14,7 +15,8 @@
         android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -25,13 +27,12 @@
             android:src="@drawable/edit_new"
             android:tint="@color/colorPrimary"
             android:layout_gravity="center_vertical"
-            />
+            android:contentDescription="@string/todo" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/popup_edit"
             android:textSize="@dimen/text_small"
-            android:layout_marginLeft="@dimen/margin_medium"
             android:textDirection="ltr"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium">
@@ -51,7 +52,8 @@
         android:layoutDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="@dimen/default_height"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -62,14 +64,13 @@
             android:tint="@color/colorAccent"
             android:layoutDirection="ltr"
             android:layout_gravity="center_vertical"
-            />
+            android:contentDescription="@string/todo" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/popup_delete"
             android:textDirection="ltr"
             android:textSize="@dimen/text_small"
-            android:layout_marginLeft="@dimen/margin_medium"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/margin_medium">
         </TextView>
@@ -92,7 +93,8 @@
         android:layoutDirection="ltr"
         android:layout_height="@dimen/default_height"
         android:orientation="horizontal"
-        android:visibility="gone">
+        android:visibility="gone"
+        tools:ignore="UseCompoundDrawables">
 
 
         <ImageView
@@ -103,7 +105,7 @@
             android:src="@drawable/share"
             android:tint="@color/colorPrimary"
             android:layout_gravity="center_vertical"
-            />
+            android:contentDescription="@string/todo" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

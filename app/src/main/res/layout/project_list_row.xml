@@ -2,6 +2,7 @@
 
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/margin_tiny"
@@ -18,8 +19,9 @@
         android:layoutDirection="ltr"
         android:focusable="true"
         android:orientation="horizontal"
-        android:paddingLeft="@dimen/margin_left_right_10dp"
-        android:paddingBottom="@dimen/margin_left_right_10dp">
+        android:paddingStart="@dimen/margin_left_right_10dp"
+        android:paddingBottom="@dimen/margin_left_right_10dp"
+        tools:ignore="RtlSymmetry">
 
 
         <LinearLayout
@@ -37,11 +39,10 @@
                 android:layout_width="@dimen/poster_thumb_width"
                 android:layoutDirection="ltr"
                 android:layout_height="@dimen/poster_thumb_width"
-                android:layout_toEndOf="@+id/imageView_LineStrip"
-                android:layout_toRightOf="@+id/imageView_LineStrip"
                 android:padding="@dimen/pending_tiny_small"
                 android:scaleType="centerCrop"
-                android:src="@drawable/no_image" />
+                android:src="@drawable/no_image"
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -49,22 +50,20 @@
             android:id="@+id/ll2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="left"
+            android:layout_gravity="start"
             android:layout_marginLeft="@dimen/margin_small_mediam"
             android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:layout_marginRight="@dimen/margin_small_mediam"
             android:layoutDirection="ltr"
             android:layout_toStartOf="@+id/llright"
-            android:layout_toLeftOf="@+id/llright"
             android:layout_toEndOf="@+id/llImageView"
-            android:layout_toRightOf="@+id/llImageView"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/textView_ProjectName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="top|left"
+                android:gravity="top|start"
                 android:textDirection="ltr"
                 android:text="@string/Project_name"
                 android:textColor="@color/colorPrimary"
@@ -97,7 +96,6 @@
                     android:layout_weight="1"
                     android:paddingStart="5dp"
                     android:textDirection="ltr"
-                    android:paddingLeft="5dp"
                     android:text="@string/crite_date"
                     android:textColor="@color/label_color"
                     android:textSize="@dimen/text_size_9"
@@ -118,7 +116,6 @@
                     android:layout_weight="1"
                     android:textDirection="ltr"
                     android:paddingEnd="5dp"
-                    android:paddingRight="5dp"
                     android:paddingBottom="5dp"
                     android:text="@string/project_site_id"
                     android:textColor="@color/colorPrimary"
@@ -170,14 +167,13 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layoutDirection="ltr"
-            android:layout_alignParentRight="true"
             android:gravity="right"
             android:orientation="vertical">
 
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="0dp"
                 android:layout_weight="1"
                 android:layoutDirection="ltr"
                 android:gravity="center_horizontal"
@@ -192,14 +188,13 @@
                     android:layout_weight="1"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:paddingTop="@dimen/margin_left_right_10dp">
+                    android:paddingTop="@dimen/margin_left_right_10dp"
+                    tools:ignore="NestedWeights">
 
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_alignParentRight="true"
+                        android:layout_height="0dp"
                         android:layout_weight="1"
                         android:textDirection="ltr"
                         android:gravity="top|center_horizontal"
@@ -214,7 +209,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:layoutDirection="ltr"
-                    android:gravity="center_vertical|left"
+                    android:gravity="center_vertical|start"
                     android:orientation="vertical"
                     android:padding="15dp">
 
@@ -223,11 +218,12 @@
                         android:id="@+id/imageView_RightArrow"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
-                        android:layout_marginRight="0dp"
+                        android:layout_marginEnd="0dp"
                         android:layoutDirection="ltr"
-                        android:gravity="left"
+                        android:gravity="start"
                         android:src="@drawable/rarrow"
-                        android:tint="@color/gray_text" />
+                        android:tint="@color/gray_text"
+                        android:contentDescription="@string/todo" />
 
                 </LinearLayout>
 
@@ -243,9 +239,7 @@
                     <TextView
                         android:id="@+id/textViewOptions"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_alignParentRight="true"
+                        android:layout_height="0dp"
                         android:layout_weight="1"
                         android:textDirection="ltr"
                         android:gravity="top|center_horizontal"

@@ -1,124 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layoutDirection="ltr"
     android:layout_width="350dp"
     android:layout_height="wrap_content"
     android:orientation="vertical">
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layoutDirection="ltr"
-    android:background="@color/white"
-    android:padding="@dimen/pending_medium"
-    tools:ignore="MissingConstraints">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layoutDirection="ltr"
-        android:layout_marginTop="@dimen/margin_medium"
-        android:gravity="left"
-        android:orientation="vertical">
-
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/confirm"
-            android:textColor="@color/colorAccent"
-            android:textDirection="ltr"
-            android:textSize="@dimen/text_large_medium"
-            android:textStyle="bold"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/textView_Message"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text=""
-            android:textDirection="ltr"
-            android:textColor="@color/colorAccent"
-            android:textSize="@dimen/slide_desc" />
-
+        android:background="@color/white"
+        android:padding="@dimen/pending_medium"
+        tools:ignore="MissingConstraints">
 
         <LinearLayout
-            android:id="@+id/ll_Project_Note"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layoutDirection="ltr"
             android:layout_marginTop="@dimen/margin_medium"
-            android:gravity="left"
+            android:gravity="start"
             android:orientation="vertical"
-            android:visibility="gone">
+            tools:ignore="UselessParent">
 
 
             <TextView
-                android:id="@+id/textView_MessageNote"
                 android:layout_width="match_parent"
-                android:textDirection="ltr"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="@string/all_the_issue"
+                android:text="@string/confirm"
+                android:textColor="@color/colorAccent"
+                android:textDirection="ltr"
+                android:textSize="@dimen/text_large_medium"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textView_Message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                android:textDirection="ltr"
                 android:textColor="@color/colorAccent"
                 android:textSize="@dimen/slide_desc" />
 
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/ll_bottom"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/height_30"
-            android:layout_centerHorizontal="true"
-            android:layout_gravity="center"
-            android:layoutDirection="ltr"
-            android:layout_marginTop="@dimen/margin_large"
-            android:orientation="horizontal"
-            android:weightSum="2">
-
-
-            <Button
-                android:id="@+id/buttonNo"
+            <LinearLayout
+                android:id="@+id/ll_Project_Note"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginRight="@dimen/margin_large"
-                android:layout_marginTop="0dp"
-                android:layout_weight="1"
-                android:background="@drawable/button_bg"
-                android:text="@string/no"
-                android:textAllCaps="false"
+                android:layout_height="wrap_content"
                 android:layoutDirection="ltr"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/text_medium"
-                android:textStyle="normal"
-                android:layout_marginEnd="@dimen/margin_large" />
+                android:layout_marginTop="@dimen/margin_medium"
+                android:gravity="start"
+                android:orientation="vertical"
+                android:visibility="gone">
 
-            <Button
-                android:id="@+id/buttonYes"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="@dimen/margin_large"
-                android:layout_marginTop="0dp"
-                android:layout_weight="1"
-                android:background="@drawable/button_bg"
-                android:text="@string/yes"
+
+                <TextView
+                    android:id="@+id/textView_MessageNote"
+                    android:layout_width="match_parent"
+                    android:textDirection="ltr"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/all_the_issue"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/slide_desc" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/height_30"
+                android:layout_gravity="center"
                 android:layoutDirection="ltr"
-                android:textAllCaps="false"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/text_medium"
-                android:textStyle="normal"
-                android:layout_marginStart="@dimen/margin_large" />
+                android:layout_marginTop="@dimen/margin_large"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+
+                <Button
+                    android:id="@+id/buttonNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_bg"
+                    android:text="@string/no"
+                    android:textAllCaps="false"
+                    android:layoutDirection="ltr"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/text_medium"
+                    android:textStyle="normal"
+                    android:layout_marginEnd="@dimen/margin_large"
+                    tools:ignore="ButtonStyle" />
+
+                <Button
+                    android:id="@+id/buttonYes"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_bg"
+                    android:text="@string/yes"
+                    android:layoutDirection="ltr"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/text_medium"
+                    android:textStyle="normal"
+                    android:layout_marginStart="@dimen/margin_large"
+                    tools:ignore="ButtonStyle" />
+
+
+            </LinearLayout>
 
 
         </LinearLayout>
 
 
     </LinearLayout>
-
-
-</LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

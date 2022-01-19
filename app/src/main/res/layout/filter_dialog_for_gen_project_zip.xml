@@ -33,8 +33,6 @@
             android:id="@+id/ll_AdvanceDialogDismiss"
             android:layout_width="40dp"
             android:layout_height="match_parent"
-            android:layout_alignParentRight="true"
-            android:layout_weight="1"
             android:gravity="center"
             android:layoutDirection="ltr"
             android:padding="@dimen/pending_medium"
@@ -46,9 +44,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutDirection="ltr"
-                android:layout_alignParentRight="true"
                 android:src="@drawable/delete"
-                android:layout_alignParentEnd="true" />
+                android:contentDescription="@string/todo" />
         </LinearLayout>
 
 
@@ -103,7 +100,8 @@
                             android:layoutDirection="ltr"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon"
-                            android:visibility="gone" />
+                            android:visibility="gone"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -168,7 +166,8 @@
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
                         android:layoutDirection="ltr"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
@@ -176,7 +175,8 @@
                             android:layout_gravity="center"
                             android:layoutDirection="ltr"
                             android:visibility="gone"
-                            android:src="@drawable/issue_icon" />
+                            android:src="@drawable/issue_icon"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -253,7 +253,8 @@
                         android:layoutDirection="ltr"
                         android:layout_height="match_parent"
                         android:gravity="bottom|left"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        tools:ignore="UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
@@ -261,7 +262,8 @@
                             android:layout_height="@dimen/icon_width_height"
                             android:layout_gravity="center"
                             android:src="@drawable/issue_icon"
-                            android:visibility="gone" />
+                            android:visibility="gone"
+                            android:contentDescription="@string/todo" />
 
 
                         <LinearLayout
@@ -298,9 +300,10 @@
                                     android:layoutDirection="ltr"
                                     android:layout_marginTop="@dimen/margin_small_mediam"
                                     android:background="@null"
-                                    android:backgroundTint="@color/gray_text"
+                                    app:backgroundTint="@color/gray_text"
                                     android:singleLine="true"
-                                    android:textSize="@dimen/text_small" />
+                                    android:textSize="@dimen/text_small"
+                                    tools:ignore="LabelFor" />
 
 
                                 <View
@@ -326,7 +329,8 @@
                     android:layout_height="@dimen/editText_height"
                     android:layoutDirection="ltr"
                     android:orientation="horizontal"
-                    android:weightSum="2">
+                    android:weightSum="2"
+                    android:baselineAligned="false">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -344,7 +348,8 @@
                             android:gravity="bottom|left"
                             android:layoutDirection="ltr"
                             android:layout_marginLeft="@dimen/margin_medium"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/textViewLableAddnewIssueCreateDate"
@@ -354,7 +359,7 @@
                                 android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
-                                android:textStyle="normal"></TextView>
+                                android:textStyle="normal" />
 
 
 
@@ -369,7 +374,7 @@
                                     android:id="@+id/textView_StartDate"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-                                    android:backgroundTint="@color/gray_text"
+                                    app:backgroundTint="@color/gray_text"
                                     android:singleLine="true"
                                     android:gravity="bottom"
                                     android:clickable="true"
@@ -378,7 +383,7 @@
                                     android:hint="@string/start_date"
                                     android:textColor="@color/colorBlack"
                                     android:textSize="@dimen/text_small"
-                                    />
+                                    android:focusable="true" />
 
 
                             </com.google.android.material.textfield.TextInputLayout>
@@ -430,7 +435,7 @@
                                 android:textDirection="ltr"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
-                                android:textStyle="normal"></TextView>
+                                android:textStyle="normal" />
 
 
                             <com.google.android.material.textfield.TextInputLayout
@@ -445,7 +450,7 @@
                                     android:layout_height="match_parent"
                                     android:paddingLeft="@dimen/pending_medium"
                                     android:gravity="bottom"
-                                    android:backgroundTint="@color/gray_text"
+                                    app:backgroundTint="@color/gray_text"
                                     android:singleLine="true"
                                     android:clickable="true"
                                     android:textDirection="ltr"
@@ -453,7 +458,8 @@
                                     android:hint="@string/end_date"
                                     android:textColor="@color/colorBlack"
                                     android:textSize="@dimen/text_small"
-                                    />
+                                    tools:ignore="RtlSymmetry"
+                                    android:focusable="true" />
 
 
                             </com.google.android.material.textfield.TextInputLayout>
@@ -504,7 +510,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/search_height"
                     android:layout_gravity="bottom"
-                    android:layout_marginLeft="@dimen/margin_very_tiny"
+                    android:layout_marginStart="@dimen/margin_very_tiny"
                     android:layout_weight="1"
                     android:background="@drawable/button_bg"
                     android:layoutDirection="ltr"
