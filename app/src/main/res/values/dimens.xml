@@ -197,4 +197,6 @@
     <dimen name="font_size_heading">25sp</dimen>
     <dimen name="search_icon_padding">12dp</dimen>
     <dimen name="search_view_text_padding">65dp</dimen>
+    <dimen name="change_button_height">48dp</dimen>
+
 </resources>

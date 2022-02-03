@@ -326,9 +326,8 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                 popup.dismiss();
                 EditIssue editProject = new EditIssue();
                 Bundle bundle = new Bundle();
-                bundle.putSerializable(EditIssue.EDIT_ISSUE, issueInfo);
+                bundle.putSerializable(EditIssue.EDIT_ISSUE, issueInfo.getIssueId());
                 editProject.setArguments(bundle);
-
                 Util.addFragmentScreenWithBackState(getActivity().getSupportFragmentManager(), R.id.root_fragment_project_list,
                         editProject, Constant.TAG_EDIT_ISSUE);
 
@@ -684,7 +683,7 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
 
 
     private void showConfirmDialog(final Issue issueInfo, final int position) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(),R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(),R.style.AlertDialogTheme);
         builder.setTitle(getString(R.string.dialog_title));
         builder.setMessage(getString(R.string.confirm_delete_msg)+" "+issueInfo.getIssueTitle()+"?");
         String positiveText = getString(R.string.yes);

@@ -309,7 +309,9 @@
                                     android:layout_marginTop="@dimen/margin_small_mediam"
                                     android:singleLine="true"
                                     android:layoutDirection="ltr"
+                                    android:labelFor="@+id/autocompleteTextView_AssignTo"
                                     android:background="@null"
+                                    style="@style/MyCustomEditTextStyle"
                                     app:backgroundTint="@color/gray_text"
                                     android:textSize="@dimen/text_small"
                                     tools:ignore="LabelFor" />
@@ -456,7 +458,7 @@
                 <Button
                     android:id="@+id/btn_AdvanceSearch"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/search_height"
+                    android:layout_height="@dimen/change_button_height"
                     android:layout_gravity="bottom"
                     android:layout_marginStart="@dimen/margin_very_tiny"
                     android:layout_weight="1"
@@ -465,7 +467,8 @@
                     android:textAllCaps="false"
                     android:textColor="@android:color/white"
                     android:textSize="@dimen/text_medium"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    tools:ignore="InefficientWeight" />
 
 
             </LinearLayout>

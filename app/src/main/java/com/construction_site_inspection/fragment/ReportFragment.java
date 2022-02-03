@@ -176,7 +176,7 @@ public class ReportFragment extends BaseFragment {
 
 
     private void showReporDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme);
         //builder.setTitle(getActivity().getString(R.string.dialog_title));
         builder.setMessage(getActivity().getString(R.string.report_setting_msg));
 

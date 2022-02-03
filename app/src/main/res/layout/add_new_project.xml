@@ -5,8 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:clickable="true"
-    android:focusable="true"
     android:layoutDirection="ltr"
     android:orientation="vertical">
 
@@ -68,12 +66,11 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="left"
+                android:layout_gravity="start"
+                android:contentDescription="@string/todo"
                 android:layoutDirection="ltr"
                 android:padding="@dimen/pending_medium"
-                android:src="@drawable/right"
-                tools:ignore="RtlHardcoded"
-                android:contentDescription="@string/todo" />
+                android:src="@drawable/right" />
         </LinearLayout>
 
 

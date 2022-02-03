@@ -418,6 +418,8 @@ public class ProjectList extends BaseFragment {
 
 
                             int projectId = LocalDatabase.getInstance().checkProjectCodeAndReturnId(siteId);
+                            Log.d("test1", "projectid = " + projectId);
+
 
 
                             if (projectId == 0) {
@@ -430,11 +432,13 @@ public class ProjectList extends BaseFragment {
                                 zipProjectLastId = LocalDatabase.getInstance().checkProjectCodeAndReturnId(siteId);
                                 Log.d("data", "no exist zipProjectLastId = " + zipProjectLastId);
                                 Log.d("AllIdInfo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
+                                Log.d("test1", "if = " + projectId);
 
                             } else {
                                 zipProjectLastId = projectId;
                                 Log.d("data", "exist zipProjectLastId = " + zipProjectLastId);
                                 Log.d("AllIdInfoooo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
+                                Log.d("test1", "else if = " + projectId);
 
                             }
 
@@ -468,6 +472,8 @@ public class ProjectList extends BaseFragment {
                                 String issueDateFix = jArray.getJSONObject(i).getString("issueDateFix");
                                 String issueDateRaised = jArray.getJSONObject(i).getString("issueDateRaised");
                                 String issueDes = jArray.getJSONObject(i).getString("issueDes");
+                                String issueId = jArray.getJSONObject(i).getString("issueId");
+                                String projectId = jArray.getJSONObject(i).getString("projectId");
                                 String issueImageOneName = jArray.getJSONObject(i).getString("issueImageOneName");
                                 // String issueImagePathOne = jArray.getJSONObject(i).getString("issueImagePathOne");
                                 String issueImageTwoName = jArray.getJSONObject(i).getString("issueImageTwoName");
@@ -487,39 +493,41 @@ public class ProjectList extends BaseFragment {
                                 String issueStatus = jArray.getJSONObject(i).getString("issueStatus");
                                 String issueTitle = jArray.getJSONObject(i).getString("issueTitle");
                                 String projectName = jArray.getJSONObject(i).getString("projectName");
+                                String refrenceNumber = jArray.getJSONObject(i).getString("issueReference");
 
-                                Issue obj = new Issue();
-                                obj.setIssueTitle(issueTitle);
-                                obj.setIssueAssignTo(assignTo);
-                                obj.setIssueStatus(issueStatus);
-                                obj.setIssueCategory(issueCategory);
-                                obj.setIssueDateRaised(issueDateRaised);
-                                obj.setIssueDateFix(issueDateFix);
-                                obj.setIssueDes(issueDes);
-                                obj.setIssueImageOneName(issueImageOneName);
-                                obj.setIssueImageTwoName(issueImageTwoName);
-                                obj.setIssueImageThreeName(issueImageThreeName);
-                                obj.setIssueImageFourName(issueImageFourName);
-                                obj.setIssueImageFiveName(issueImageFiveName);
-                                Log.e("datatest2", " " + projectId + "siteiD" + zipProjectLastId);
-                                obj.setProjectId(zipProjectLastId);
-                                obj.setProjectName(projectName);
-                                obj.setIssueImagePathOne(imageStorePath);
-                                obj.setIssueImagePathTwo(imageStorePath);
-                                obj.setIssueImagePathThree(imageStorePath);
-                                obj.setIssueImagePathFour(imageStorePath);
-                                obj.setIssueImagePathFive(imageStorePath);
+                                    Issue obj = new Issue();
+                                    obj.setIssueTitle(issueTitle);
+                                    obj.setIssueAssignTo(assignTo);
+                                    obj.setIssueStatus(issueStatus);
+                                    obj.setIssueCategory(issueCategory);
+                                    obj.setIssueDateRaised(issueDateRaised);
+                                    obj.setIssueDateFix(issueDateFix);
+                                    obj.setIssueDes(issueDes);
+                                    obj.setIssueImageOneName(issueImageOneName);
+                                    obj.setIssueImageTwoName(issueImageTwoName);
+                                    obj.setIssueImageThreeName(issueImageThreeName);
+                                    obj.setIssueImageFourName(issueImageFourName);
+                                    obj.setIssueImageFiveName(issueImageFiveName);
+                                    Log.e("datatest2", " " + projectId + "siteiD" + zipProjectLastId);
+                                    obj.setProjectId(zipProjectLastId);
+                                    obj.setProjectName(projectName);
+                                    obj.setIssueImagePathOne(imageStorePath);
+                                    obj.setIssueImagePathTwo(imageStorePath);
+                                    obj.setIssueImagePathThree(imageStorePath);
+                                    obj.setIssueImagePathFour(imageStorePath);
+                                    obj.setIssueImagePathFive(imageStorePath);
+                                    obj.setIssueReference(refrenceNumber);
 
-                                LocalDatabase.getInstance().addProjectIssue(obj);
+                                    LocalDatabase.getInstance().addProjectIssue(obj);
 
-                                try {
-                                    Thread.sleep(1000);
-                                } catch (InterruptedException e) {
-                                    e.printStackTrace();
-                                }
+                                    try {
+                                        Thread.sleep(1000);
+                                    } catch (InterruptedException e) {
+                                        e.printStackTrace();
+                                    }
 
-                                //   zipProjectLastId=   LocalDatabase.getInstance().getLastId();
-                                //  Log.d("data", "zipProjectLastId = "+zipProjectLastId);
+                                    //   zipProjectLastId=   LocalDatabase.getInstance().getLastId();
+                                    //  Log.d("data", "zipProjectLastId = "+zipProjectLastId);
 
                             }
                         } catch (JSONException e) {
@@ -566,39 +574,43 @@ public class ProjectList extends BaseFragment {
                                 String issueTitle = jArray.getJSONObject(i).getString("issueTitle");
                                 String projectName = jArray.getJSONObject(i).getString("projectName");
 
-                                Issue obj = new Issue();
-                                obj.setIssueTitle(issueTitle);
-                                obj.setIssueAssignTo(assignTo);
-                                obj.setIssueStatus(issueStatus);
-                                obj.setIssueCategory(issueCategory);
-                                obj.setIssueDateRaised(issueDateRaised);
-                                obj.setIssueDateFix(issueDateFix);
-                                obj.setIssueDes(issueDes);
-                                obj.setIssueImageOneName(issueImageOneName);
-                                obj.setIssueImageTwoName(issueImageTwoName);
-                                obj.setIssueImageThreeName(issueImageThreeName);
-                                obj.setIssueImageFourName(issueImageFourName);
-                                obj.setIssueImageFiveName(issueImageFiveName);
-                                Log.e("datatest2", " " + projectId + "siteiD" + zipProjectLastId);
-                                obj.setProjectId(zipProjectLastId);
-                                obj.setProjectName(projectName);
-                                obj.setIssueImagePathOne(imageStorePath);
-                                obj.setIssueImagePathTwo(imageStorePath);
-                                obj.setIssueImagePathThree(imageStorePath);
-                                obj.setIssueImagePathFour(imageStorePath);
-                                obj.setIssueImagePathFive(imageStorePath);
+                                String issueId = jArray.getJSONObject(i).getString("issueId");
+                                String projectId = jArray.getJSONObject(i).getString("projectId");
+                                String refrenceNumber = jArray.getJSONObject(i).getString("issueReference");
 
-                                LocalDatabase.getInstance().addProjectIssue(obj);
+                                    Issue obj = new Issue();
+                                    obj.setIssueTitle(issueTitle);
+                                    obj.setIssueAssignTo(assignTo);
+                                    obj.setIssueStatus(issueStatus);
+                                    obj.setIssueCategory(issueCategory);
+                                    obj.setIssueDateRaised(issueDateRaised);
+                                    obj.setIssueDateFix(issueDateFix);
+                                    obj.setIssueDes(issueDes);
+                                    obj.setIssueImageOneName(issueImageOneName);
+                                    obj.setIssueImageTwoName(issueImageTwoName);
+                                    obj.setIssueImageThreeName(issueImageThreeName);
+                                    obj.setIssueImageFourName(issueImageFourName);
+                                    obj.setIssueImageFiveName(issueImageFiveName);
+                                    Log.e("datatest2", " " + projectId + "siteiD" + zipProjectLastId);
+                                    obj.setProjectId(zipProjectLastId);
+                                    obj.setProjectName(projectName);
+                                    obj.setIssueImagePathOne(imageStorePath);
+                                    obj.setIssueImagePathTwo(imageStorePath);
+                                    obj.setIssueImagePathThree(imageStorePath);
+                                    obj.setIssueImagePathFour(imageStorePath);
+                                    obj.setIssueImagePathFive(imageStorePath);
+                                    obj.setIssueReference(refrenceNumber);
 
-                                try {
-                                    Thread.sleep(1000);
-                                } catch (InterruptedException e) {
-                                    e.printStackTrace();
-                                }
+                                    LocalDatabase.getInstance().addProjectIssue(obj);
 
-                                //   zipProjectLastId=   LocalDatabase.getInstance().getLastId();
-                                //  Log.d("data", "zipProjectLastId = "+zipProjectLastId);
+                                    try {
+                                        Thread.sleep(1000);
+                                    } catch (InterruptedException e) {
+                                        e.printStackTrace();
+                                    }
 
+                                    //   zipProjectLastId=   LocalDatabase.getInstance().getLastId();
+                                    //  Log.d("data", "zipProjectLastId = "+zipProjectLastId);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -1328,7 +1340,7 @@ public class ProjectList extends BaseFragment {
     }
 
     private void showConfirmDialogForCopy(final Project projectInfo, int position) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme);
         builder.setTitle(getString(R.string.dialog_title));
         builder.setMessage(getString(R.string.confirm_copy_msg) + " project " + projectInfo.getProjectName() + "?");
         String positiveText = getString(R.string.yes);
@@ -1963,7 +1975,7 @@ public class ProjectList extends BaseFragment {
 
 
     private void showConfirmDialog(final Project projectInfo, final int position) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme);
         builder.setTitle(getString(R.string.dialog_title));
         /*builder.setMessage(getString(R.string.confirm_delete_msg) + " project " + projectInfo.getProjectName() + "?" +
                 "\n" + "" + getString(R.string.all_the_issue));
@@ -2246,7 +2258,7 @@ public class ProjectList extends BaseFragment {
             }
         }
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme);
         //builder.setTitle(getActivity().getString(R.string.dialog_title));
         builder.setMessage(getActivity().getString(R.string.go_to_report));
 

@@ -203,7 +203,7 @@ public class ManageStatusAdapter extends ArrayAdapter<ManageStatus> {
             @Override
             public void onClick(View view) {
                 popup.dismiss();
-                AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.MyDialogTheme);
+                AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.AlertDialogTheme);
                 builder.setTitle(context.getString(R.string.dialog_title));
                 builder.setMessage(context.getString(R.string.confirm_delete_msg)+" "+R.string.tag+" "+manageStatus.getName()+"?");
                 String positiveText = context.getString(R.string.yes);

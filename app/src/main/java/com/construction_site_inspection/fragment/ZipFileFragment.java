@@ -424,7 +424,7 @@ public class ZipFileFragment extends BaseFragment implements View.OnClickListene
 
 
     private void showConfirmDialog(final ZipFile zipInfo, final int position) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme);
         builder.setTitle(getString(R.string.dialog_title));
         /*builder.setMessage(getString(R.string.confirm_delete_msg) + " project " + projectInfo.getProjectName() + "?" +
                 "\n" + "" + getString(R.string.all_the_issue));

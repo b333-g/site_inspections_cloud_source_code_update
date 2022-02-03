@@ -367,4 +367,6 @@ aplikacji do otwarcia tego pliku. Proszę pobrać z playstore.</string>
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">Notatka</string>
+    <string name="submit">Składać</string>
+
 </resources>

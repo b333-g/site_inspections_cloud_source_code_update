@@ -32,9 +32,10 @@
             android:layout_height="20dp"
             android:layout_alignParentEnd="true"
             android:layout_margin="@dimen/margin_left_right_10dp"
+            android:contentDescription="@string/todo"
+            android:labelFor="@+id/imgCancel"
             android:layoutDirection="ltr"
-            android:src="@drawable/cancel"
-            android:contentDescription="@string/todo" />
+            android:src="@drawable/cancel" />
 
     </RelativeLayout>
 

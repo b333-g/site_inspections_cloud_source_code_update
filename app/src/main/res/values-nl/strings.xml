@@ -358,4 +358,6 @@ voltooi de basisconfiguratie.</string>
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">Opmerking</string>
+    <string name="submit">Indienen</string>
+
 </resources>

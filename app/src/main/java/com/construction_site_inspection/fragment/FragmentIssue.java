@@ -1192,7 +1192,7 @@ public class FragmentIssue extends BaseFragment {
     private void showConfirmDialog(final Issue issueInfo, final int position) {
 
         //Util.hideKeyBoard(getActivity());
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.MyDialogTheme);
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme);
         builder.setTitle(getString(R.string.dialog_title));
         builder.setMessage(getString(R.string.confirm_delete_msg) + " " + issueInfo.getIssueTitle() + "?");
         String positiveText = getString(R.string.yes);

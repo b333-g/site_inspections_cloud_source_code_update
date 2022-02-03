@@ -79,7 +79,8 @@
                             android:layout_height="32dp"
                             android:layoutDirection="ltr"
                             android:layout_gravity="bottom"
-                            android:contentDescription="@string/todo"   android:layout_marginRight="@dimen/margin_tiny"
+                            android:contentDescription="@string/todo"
+                            android:layout_marginEnd="@dimen/margin_tiny"
                             android:padding="@dimen/pending_tiny"
                             android:src="@drawable/zoom" />
                     </LinearLayout>
@@ -151,7 +152,7 @@
                                 android:lines="2"
                                 android:textDirection="ltr"
                                 android:maxLines="2"
-                                android:text="Project Namef dffjdfkfkkffdfkfkfadfkfaklfjlkafj"
+                                android:text="@string/Project_name"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="@dimen/text_small_medium"
                                 android:textStyle="bold">

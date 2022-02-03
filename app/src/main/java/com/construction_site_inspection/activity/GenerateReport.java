@@ -9,6 +9,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -2280,15 +2281,16 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         File fullProjectPath = new File(projectImagePath + "/" + projectImage);
 
         Bitmap bmproject = getImageFileFromSDCard(fullProjectPath);
-        // Bitmap resized = Bitmap.createScaledBitmap(bmproject, 170, 180, true);
+//         Bitmap resized = Bitmap.createScaledBitmap(bmproject, 170, 192, true);
         if (bmproject != null) {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             bmproject.compress(Bitmap.CompressFormat.PNG, 10, bytes);
             byte[] logoimageBytes = bytes.toByteArray();
             Image image = Image.getInstance(logoimageBytes);
-            // image.scaleAbsolute(150f, 150f);
+//            image.scaleAbsolute(150f, 150f);
 
             PdfPCell secondCell = new PdfPCell(image, true);
+            secondCell.setBackgroundColor(BaseColor.BLACK);
             table.addCell(secondCell);
         }
 

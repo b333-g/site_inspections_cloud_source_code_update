@@ -109,20 +109,24 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="end"
+            android:padding="@dimen/_8dp"
             android:textDirection="ltr"
             android:text="@string/cancel"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textColor="@color/colorAccent"
-            android:textSize="@dimen/_14sp" />
+             />
 
         <TextView
             android:id="@+id/done"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="0.2"
+            android:padding="@dimen/_8dp"
             android:gravity="end"
             android:textDirection="ltr"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:text="@string/done"
             android:textColor="@color/colorAccent"
-            android:textSize="@dimen/_14sp" />
+             />
     </LinearLayout>
 </LinearLayout>

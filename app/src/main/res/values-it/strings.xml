@@ -357,4 +357,6 @@
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">Nota</string>
+    <string name="submit">Invia</string>
+
 </resources>

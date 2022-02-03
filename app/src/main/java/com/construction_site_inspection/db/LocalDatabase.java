@@ -242,6 +242,23 @@ public class LocalDatabase implements DatabaseField {
         return projectId;
     }
 
+    public int checkIssueAlreadyExist(String checkIsssueID,String projectID) {
+        int issueID = 0;
+        String query = "SELECT ISSUE_ID FROM ISSUE_INFO_TABLE WHERE ISSUE_ID  " +
+                "= '" + checkIsssueID + "' AND  PROJECT_ID = '" + projectID + "'";
+        Log.d("data", "" + query);
+        Cursor cursor = database.rawQuery(query, null);
+        if (cursor != null) {
+            if (cursor.moveToFirst())
+                while (!cursor.isAfterLast()) {
+                    issueID = cursor.getInt(cursor.getColumnIndex(ISSUE_ID));
+                    Log.e("CheckValue", " " + issueID + "checkIsssueID" + checkIsssueID);
+                    cursor.moveToNext();
+                }
+        }
+        return issueID;
+    }
+
 
     // Get Project info from database
     public List<Project> getProjectById(int projectId) {

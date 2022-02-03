@@ -92,7 +92,7 @@
                         android:layoutDirection="ltr"
                         android:gravity="bottom|left"
                         android:orientation="horizontal"
-                        tools:ignore="RtlHardcoded">
+                        tools:ignore="RtlHardcoded,UselessParent">
 
                         <ImageView
                             android:layout_width="@dimen/icon_width_height"
@@ -302,6 +302,8 @@
                                     android:background="@null"
                                     app:backgroundTint="@color/gray_text"
                                     android:singleLine="true"
+                                    android:labelFor="@+id/autocompleteTextView_AssignTo"
+                                    style="@style/MyCustomEditTextStyle"
                                     android:textSize="@dimen/text_small"
                                     tools:ignore="LabelFor" />
 
@@ -368,6 +370,7 @@
                                 android:id="@+id/inputTypeIssueDateRaised"
                                 android:layout_width="match_parent"
                                 android:textDirection="ltr"
+                                style="@style/MyCustomTextInputStyle"
                                 android:layout_height="@dimen/default_height">
 
                                 <TextView
@@ -425,7 +428,8 @@
                             android:gravity="bottom|left"
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:paddingBottom="@dimen/pending_5dp"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
 
                             <TextView
                                 android:id="@+id/textViewLableAddnewIssueDueDate"
@@ -441,6 +445,7 @@
                             <com.google.android.material.textfield.TextInputLayout
                                 android:id="@+id/inputTypeIssueDateFix"
                                 android:layout_width="match_parent"
+                                style="@style/MyCustomTextInputStyle"
                                 android:textDirection="ltr"
                                 android:layout_height="@dimen/default_height">
 
@@ -508,7 +513,7 @@
                 <Button
                     android:id="@+id/btn_GenerateZip"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/search_height"
+                    android:layout_height="@dimen/change_button_height"
                     android:layout_gravity="bottom"
                     android:layout_marginStart="@dimen/margin_very_tiny"
                     android:layout_weight="1"
@@ -518,7 +523,8 @@
                     android:textAllCaps="false"
                     android:textColor="@android:color/white"
                     android:textSize="@dimen/text_medium"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    tools:ignore="InefficientWeight" />
 
 
             </LinearLayout>

@@ -36,9 +36,11 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/write_status_name_here"
             android:textSize="@dimen/text_large"
             android:textDirection="ltr"
-            android:textColorHint="@color/colorAccent">
+            style="@style/MyCustomTextInputStyle"
+           >
 
 
             <com.google.android.material.textfield.TextInputEditText
@@ -46,8 +48,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/roboto_regular"
-                android:hint="@string/write_status_name_here"
                 android:singleLine="true"
+                style="@style/MyCustomEditTextStyle"
                 android:textDirection="ltr"
                 android:inputType="textCapSentences"
                 android:textColorHint="@color/colorAccent"
@@ -68,7 +70,7 @@
     <LinearLayout
         android:id="@+id/ll_bottom"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/height_30"
+        android:layout_height="wrap_content"
         android:layoutDirection="ltr"
         android:layout_alignParentBottom="true"
         android:orientation="horizontal"
@@ -79,7 +81,7 @@
         <Button
             android:id="@+id/cancel"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:textStyle="normal"
             android:background="@drawable/button_bg"
             android:text="@string/cancel"
@@ -95,7 +97,7 @@
         <Button
             android:id="@+id/save"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:textStyle="normal"
             android:layoutDirection="ltr"

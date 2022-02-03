@@ -52,10 +52,9 @@
             android:layout_gravity="end"
             android:textDirection="ltr"
             android:layout_alignParentBottom="true"
-            android:background="?selectableItemBackground"
             android:padding="@dimen/_10dp"
             android:text="@string/done"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-            android:textColor="@color/colorAccent" />
+            android:textColor="@color/color_accent_replacement" />
     </RelativeLayout>
 </androidx.cardview.widget.CardView>

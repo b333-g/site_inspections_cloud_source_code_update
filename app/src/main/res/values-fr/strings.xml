@@ -359,4 +359,6 @@ conception</string>
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">Noter</string>
+    <string name="submit">Soumettre</string>
+
 </resources>

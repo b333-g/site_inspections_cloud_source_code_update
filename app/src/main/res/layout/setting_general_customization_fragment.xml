@@ -159,8 +159,9 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/IssuePlural"
             android:textDirection="ltr"
-            android:textColorHint="@color/gray_text"
+            style="@style/MyCustomTextInputStyle"
             app:hintTextAppearance="@style/MyAppearance">
 
 
@@ -170,9 +171,8 @@
                 android:layout_height="wrap_content"
                 android:textDirection="ltr"
                 android:singleLine="true"
+                style="@style/MyCustomEditTextStyle"
                 android:inputType="textCapSentences"
-                android:textColor="@color/colorBlack"
-                android:hint="@string/IssuePlural"
                 android:textSize="@dimen/text_small" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -181,8 +181,9 @@
             android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:layout_width="match_parent"
             android:textDirection="ltr"
+            style="@style/MyCustomTextInputStyle"
+            android:hint="@string/Prepared_for"
             android:layout_height="wrap_content"
-            android:textColorHint="@color/gray_text"
             app:hintTextAppearance="@style/MyAppearance">
 
 
@@ -192,9 +193,8 @@
                 android:textDirection="ltr"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
+                style="@style/MyCustomEditTextStyle"
                 android:fontFamily="@font/roboto_regular"
-                android:hint="@string/Prepared_for"
-                android:textColor="@color/colorBlack"
                 android:textSize="@dimen/text_small" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -203,8 +203,9 @@
             android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColorHint="@color/gray_text"
             android:textDirection="ltr"
+            android:hint="@string/Assign_to_general"
+            style="@style/MyCustomTextInputStyle"
             app:hintTextAppearance="@style/MyAppearance">
 
 
@@ -216,8 +217,7 @@
                 android:inputType="textCapSentences"
                 android:fontFamily="@font/roboto_regular"
                 android:textDirection="ltr"
-                android:hint="@string/Assign_to_general"
-                android:textColor="@color/colorBlack"
+                style="@style/MyCustomEditTextStyle"
                 android:textSize="@dimen/text_small" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -225,8 +225,8 @@
             android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:textDirection="ltr"
             android:layout_width="match_parent"
+            style="@style/MyCustomTextInputStyle"
             android:layout_height="wrap_content"
-            android:textColorHint="@color/gray_text"
             app:hintTextAppearance="@style/MyAppearance">
 
 
@@ -236,6 +236,7 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:inputType="textCapSentences"
+                style="@style/MyCustomEditTextStyle"
                 android:textDirection="ltr"
                 android:fontFamily="@font/roboto_regular"
                 android:hint="@string/Date_Raised"
@@ -248,9 +249,10 @@
             android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:layout_width="match_parent"
             android:textDirection="ltr"
+            android:hint="@string/Due_Date"
+            style="@style/MyCustomTextInputStyle"
             android:layout_height="wrap_content"
-            android:textColorHint="@color/gray_text"
-            app:hintTextAppearance="@style/MyAppearance">
+           >
 
 
             <com.google.android.material.textfield.TextInputEditText
@@ -259,8 +261,8 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:fontFamily="@font/roboto_regular"
-                android:hint="@string/Due_Date"
                 android:textDirection="ltr"
+                style="@style/MyCustomEditTextStyle"
                 android:inputType="textCapSentences"
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/text_small" />
@@ -272,7 +274,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/Date_Format"
-            android:textColor="@color/label_color"
+            android:textColor="@color/gray_text"
             android:textSize="@dimen/text_size_9"
             android:layout_marginTop="@dimen/margin_left_right_10dp"
             android:textStyle="normal" />
@@ -289,8 +291,6 @@
             android:background="@color/color_line"
             android:layout_width="match_parent"
             android:layout_height="1dp"/>
-
-
 
     </LinearLayout>
 </ScrollView>

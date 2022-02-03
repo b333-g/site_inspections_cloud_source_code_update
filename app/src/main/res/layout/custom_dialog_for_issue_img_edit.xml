@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="300dp"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white"
     android:layoutDirection="ltr"
     android:orientation="vertical"
@@ -19,10 +19,10 @@
         <ImageView
             android:layout_width="@dimen/default_box_height"
             android:layout_height="@dimen/default_box_height"
+            android:contentDescription="@string/todo"
             android:layoutDirection="ltr"
             android:src="@drawable/delete"
-            android:visibility="gone"
-            android:contentDescription="@string/todo" />
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -79,15 +79,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@null"
-                    app:backgroundTint="@color/gray_text"
                     android:hint="@string/enter_text"
                     android:inputType="text"
                     android:singleLine="true"
                     android:textColor="@color/colorBlack"
                     android:textColorHint="@color/gray_text"
-
                     android:textDirection="ltr"
+
                     android:textSize="@dimen/text_small"
+                    app:backgroundTint="@color/gray_text"
                     tools:ignore="Autofill" />
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -195,7 +195,7 @@
     <LinearLayout
         android:id="@+id/ll_bottom"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/height_30"
+        android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/margin_medium_large"
         android:layoutDirection="ltr"
@@ -231,13 +231,10 @@
             android:text="@string/mdtp_ok"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-
             android:textSize="@dimen/text_medium"
             android:textStyle="normal"
             tools:ignore="ButtonStyle" />
 
-
     </LinearLayout>
-
 
 </LinearLayout>

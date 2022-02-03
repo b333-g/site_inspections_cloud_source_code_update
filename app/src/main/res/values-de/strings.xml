@@ -362,4 +362,6 @@ Sie die Grundkonfiguration ab.</string>
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">Notiz</string>
+    <string name="submit">einreichen</string>
+
 </resources>

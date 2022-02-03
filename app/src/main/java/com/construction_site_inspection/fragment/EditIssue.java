@@ -304,15 +304,16 @@ public class EditIssue extends BaseFragment {
         Bundle bundle = getArguments();
         if (bundle != null) {
             issueInfoId = (Issue) bundle.getSerializable(EDIT_ISSUE);
+
             try {
 
                 issueInfo = LocalDatabase.getInstance().getIssueByIssueId(issueInfoId.getIssueId());
                 if (!(issueInfo == null)) {
-                    Log.d("data", "issue id = " + issueInfo.getIssueId() + " project id = " + issueInfo.getProjectId());
+                    Log.d("data", "issue id = " + issueInfo.getIssueId()
+                            + " project id = " + issueInfo.getProjectId()+ " issueStatus = " + issueInfo.getIssueStatus());
                     showIssueDetail(issueInfo);
                 }
             } catch (Exception e) {
-
             }
         }
         setItemInProjectViseSpinner(spinnerAddIssueProjectVise);
@@ -345,7 +346,9 @@ public class EditIssue extends BaseFragment {
         editTextIssueDescription.setText(issueInfo.getIssueDes());
         textViewIssueDateRaised.setText(issueCreationDate);
         textViewIssueDateFix.setText(issueDueDate);
-        editTextIssueReference.setText(!issueInfo.getIssueReference().equalsIgnoreCase("null") ? issueInfo.getIssueReference() : "");   //add by megha
+        if(!Util.isEmptyString(issueInfo.getIssueReference())){
+            editTextIssueReference.setText(issueInfo.getIssueReference());   //add by megha
+        }
         autocompleteTextViewAssignTo.setText(issueInfo.getIssueAssignTo());
         setItemInIssueTypeSpinner();
         setItemInIssueCategoryTypeSpinner();
@@ -633,6 +636,7 @@ public class EditIssue extends BaseFragment {
 
         List<ManageStatus> list = new ArrayList<>();
         list = LocalDatabase.getInstance().getStatus();
+
 
         issueStatusTypeAdapter = new IssueStatusTypeAdapter(getActivity(),
                 R.layout.spinner_row_issue_type, R.id.textView_IssueType, list);

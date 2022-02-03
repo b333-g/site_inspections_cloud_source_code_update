@@ -373,4 +373,6 @@ básica completa. </string>
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">Observação</string>
+    <string name="submit">Enviar</string>
+
 </resources>

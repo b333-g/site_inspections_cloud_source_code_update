@@ -42,8 +42,8 @@
 
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:layoutDirection="ltr"
                         android:layout_gravity="center"
                         android:src="@drawable/project_icon"
@@ -61,8 +61,10 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeProjectName"
                             android:textDirection="ltr"
+                            style="@style/MyCustomTextInputStyle"
+                            android:hint="@string/Project_name"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/default_height">
+                            android:layout_height="wrap_content">
 
                             <EditText
                                 android:id="@+id/editText_ProjectName"
@@ -70,10 +72,9 @@
                                 android:layout_height="match_parent"
                                 android:background="@null"
                                 android:textDirection="ltr"
-                                android:hint="@string/Project_name"
+                                android:labelFor="@+id/editText_ProjectName"
                                 android:inputType="textCapSentences"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
+                                style="@style/MyCustomEditTextStyle"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill" />
 
@@ -186,8 +187,10 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeSiteId"
                             android:layout_width="match_parent"
+                            android:hint="@string/project_site_id"
                             android:textDirection="ltr"
-                            android:layout_height="@dimen/default_height">
+                            style="@style/MyCustomTextInputStyle"
+                            android:layout_height="wrap_content">
 
                             <EditText
                                 android:id="@+id/editText_ProjectSiteId"
@@ -195,10 +198,8 @@
                                 android:layout_height="match_parent"
                                 android:background="@null"
                                 android:textDirection="ltr"
-                                android:hint="@string/project_site_id"
                                 android:inputType="textCapCharacters"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
+                                android:labelFor="@+id/editText_ProjectSiteId"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill" />
 
@@ -291,10 +292,10 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
                         android:layoutDirection="ltr"
                         android:contentDescription="@string/todo"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/location" />
 
@@ -309,6 +310,8 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/location"
                             android:textDirection="ltr"
+                            style="@style/MyCustomTextInputStyle"
+                            android:hint="@string/project_location"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
 
@@ -317,12 +320,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:background="@null"
-                                android:hint="@string/project_location"
+                                style="@style/MyCustomEditTextStyle"
                                 android:textDirection="ltr"
+                                android:labelFor="@+id/editText_ProjectLocation"
                                 android:inputType="textCapSentences"
                                 android:textColor="@color/colorBlack"
                                 android:textColorHint="@color/gray_text"
-                                android:textSize="@dimen/text_small" />
+                                android:textSize="@dimen/text_small"
+                                app:ignore="Autofill" />
 
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -382,8 +387,8 @@
 
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="center"
                         android:contentDescription="@string/todo"
                         android:layout_marginTop="@dimen/margin_medium_large"
@@ -409,8 +414,9 @@
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:textDirection="ltr"
+                            style="@style/MyCustomTextInputStyle"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/default_box_height">
+                            android:layout_height="wrap_content">
 
                             <TextView
                                 android:id="@+id/editText_ProjectCreationDate"
@@ -468,8 +474,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:contentDescription="@string/todo"
                         android:layout_marginTop="@dimen/margin_medium_large"
                         android:src="@drawable/discription" />
@@ -485,7 +491,9 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:textDirection="ltr"
                             android:id="@+id/inputTypeProjectDes"
+                            android:hint="@string/project_des"
                             android:layout_width="match_parent"
+                            style="@style/MyCustomTextInputStyle"
                             android:layout_height="match_parent">
 
                             <EditText
@@ -497,13 +505,12 @@
                                 android:textDirection="ltr"
                                 app:backgroundTint="@color/gray_text"
                                 android:gravity="top|start"
-                                android:hint="@string/project_des"
                                 android:inputType="textMultiLine|textCapSentences"
                                 android:maxEms="10"
+                                style="@style/MyCustomEditTextStyle"
                                 android:paddingTop="@dimen/pending_small"
+                                android:labelFor="@+id/editText_ProjectDescription"
                                 android:scrollbars="vertical"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill" />
 

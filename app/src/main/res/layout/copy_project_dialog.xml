@@ -35,8 +35,8 @@
 
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="center"
                         android:layout_marginBottom="@dimen/margin_small"
                         android:src="@drawable/project_icon"
@@ -53,8 +53,9 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeProjectName"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/default_height"
-                            android:textColorHint="@color/gray_text">
+                            android:hint="@string/project_name"
+                            android:layout_height="wrap_content"
+                            style="@style/MyCustomTextInputStyle">
 
                             <EditText
                                 android:id="@+id/editText_CopyProjectName"
@@ -62,14 +63,13 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="6dp"
                                 android:background="@null"
+                                style="@style/MyCustomEditTextStyle"
                                 app:backgroundTint="@color/gray_text"
                                 android:gravity="bottom|left"
-                                android:hint="@string/project_name"
                                 android:inputType="textCapSentences"
                                 android:paddingTop="@dimen/pending_small"
                                 android:scrollbars="vertical"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
+                                android:labelFor="@+id/editText_CopyProjectName"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill,RtlHardcoded" />
 
@@ -156,8 +156,8 @@
 
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/project_icon"
                         android:contentDescription="@string/todo" />
@@ -172,8 +172,9 @@
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputTypeSiteId"
+                            style="@style/MyCustomTextInputStyle"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/default_height">
+                            android:layout_height="wrap_content">
 
                             <EditText
                                 android:id="@+id/editText_CopyProjectSiteId"
@@ -182,8 +183,7 @@
                                 android:background="@null"
                                 android:hint="@string/project_site_id"
                                 android:inputType="textCapCharacters"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
+                                style="@style/MyCustomEditTextStyle"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill" />
 
@@ -210,7 +210,6 @@
                                 android:layout_toStartOf="@+id/llcountProjectCode"
                                 android:gravity="bottom"
                                 android:singleLine="true"
-
                                 android:textSize="@dimen/text_small" />
 
                             <LinearLayout
@@ -269,8 +268,8 @@
 
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/margin_tiny"
                         android:src="@drawable/calender"
@@ -296,7 +295,8 @@
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/default_box_height">
+                            style="@style/MyCustomTextInputStyle"
+                            android:layout_height="wrap_content">
 
                             <TextView
                                 android:id="@+id/textView_CopyProjectCreationDate"
@@ -348,17 +348,17 @@
             android:layout_marginTop="@dimen/height_35"
             android:orientation="horizontal"
             android:visibility="visible"
-            android:weightSum="2">
+            >
 
 
             <Button
                 android:id="@+id/btn_CopyProject"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/search_height"
+                android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
                 android:layout_marginStart="@dimen/margin_very_tiny"
                 android:background="@drawable/button_bg"
-                android:text="Submit"
+                android:text="@string/submit"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textSize="@dimen/text_medium"

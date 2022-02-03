@@ -19,15 +19,15 @@
 
             <LinearLayout
                 android:id="@+id/ll_RemoveDialog"
-                android:layout_width="@dimen/tab_bar_height"
+                android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:gravity="center_vertical|right"
                 android:orientation="vertical"
                 android:padding="@dimen/pending_medium">
 
                 <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
+                    android:layout_width="36dp"
+                    android:layout_height="@dimen/height_48"
                     android:src="@drawable/delete"
                     android:contentDescription="@string/todo" />
             </LinearLayout>

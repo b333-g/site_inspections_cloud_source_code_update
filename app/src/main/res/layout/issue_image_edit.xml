@@ -185,7 +185,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Camera"
+                android:text="@string/camera"
                 android:textDirection="ltr"
                 android:textColor="@android:color/white"
                 android:textStyle="bold" />
@@ -334,7 +334,6 @@
                 android:background="@drawable/red_border"
                 android:layoutDirection="ltr"
                 android:layout_margin="@dimen/margin_medium"
-                android:layout_toLeftOf="@+id/layout_Rotate"
                 android:orientation="vertical"
                 android:layout_toStartOf="@+id/layout_Rotate">
 
@@ -355,7 +354,8 @@
             android:layoutDirection="ltr"
             android:orientation="vertical"
             android:layout_marginEnd="@dimen/margin_medium"
-            android:layout_alignParentEnd="true">
+            android:layout_alignParentEnd="true"
+            tools:ignore="UseCompoundDrawables">
 
             <ImageView
                 android:id="@+id/btn_image_rotation"
@@ -486,7 +486,8 @@
                 android:layoutDirection="ltr"
                 android:padding="5dp"
                 android:src="@drawable/line_tool"
-                android:tint="@android:color/white" />
+                android:tint="@android:color/white"
+                tools:ignore="NestedWeights" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -591,7 +592,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ract"
+                android:text="@string/rect"
                 android:textDirection="ltr"
                 android:maxLines="1"
                 android:ellipsize="end"

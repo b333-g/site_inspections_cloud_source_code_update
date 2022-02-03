@@ -39,9 +39,9 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
                         android:layoutDirection="ltr"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="bottom"
                         android:layout_marginBottom="@dimen/margin_medium"
                         android:src="@drawable/project_icon"
@@ -125,9 +125,9 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="20dp"
+                        android:layout_width="@dimen/_24dp"
                         android:layoutDirection="ltr"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_height="@dimen/_24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/issue_icon"
                         android:contentDescription="@string/todo" />
@@ -146,6 +146,7 @@
                             android:id="@+id/inputType_IssueTitle"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/default_height"
+                            style="@style/MyCustomTextInputStyle"
                             android:textDirection="ltr"
                             android:layout_marginTop="@dimen/margin_tiny"
                             android:gravity="start">
@@ -160,8 +161,8 @@
                                 android:textDirection="ltr"
                                 android:inputType="textCapSentences"
                                 android:singleLine="true"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
+                                android:labelFor="@+id/editText_IssueTitle"
+                                style="@style/MyCustomEditTextStyle"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill,LabelFor" />
 
@@ -187,9 +188,11 @@
                                 android:layout_height="match_parent"
                                 android:gravity="bottom"
                                 android:textDirection="ltr"
+                                android:labelFor="@+id/errorIssueName"
                                 android:singleLine="true"
                                 android:textSize="@dimen/text_small"
-                                android:layout_toStartOf="@+id/llcountIssueTitle" />
+                                android:layout_toStartOf="@+id/llcountIssueTitle"
+                                android:contentDescription="@string/todo" />
 
                             <LinearLayout
                                 android:id="@+id/llcountIssueTitle"
@@ -248,8 +251,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:contentDescription="@string/todo"
                         android:layoutDirection="ltr"
                         android:layout_gravity="center"
@@ -266,7 +269,10 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/inputType_IssueAssignTo"
                             android:textDirection="ltr"
+                            android:labelFor="@+id/inputType_IssueAssignTo"
+                            android:hint="@string/issue_assign_to"
                             android:layout_width="match_parent"
+                            style="@style/MyCustomTextInputStyle"
                             android:layout_height="@dimen/default_height">
 
 
@@ -277,12 +283,11 @@
                                 android:background="@null"
                                 app:backgroundTint="@color/gray_text"
                                 android:fontFamily="@font/roboto_regular"
-                                android:hint="@string/issue_assign_to"
                                 android:inputType="textCapSentences"
                                 android:textDirection="ltr"
+                                android:labelFor="@+id/autocompleteTextViewAssignTo"
+                                style="@style/MyCustomEditTextStyle"
                                 android:singleLine="true"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small" />
 
                         </com.google.android.material.textfield.TextInputLayout>
@@ -329,8 +334,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:textDirection="ltr"
                         android:contentDescription="@string/todo"
                         android:layout_gravity="bottom"
@@ -489,9 +494,9 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
                         android:contentDescription="@string/todo"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_height="24dp"
                         android:layout_gravity="bottom"
                         android:layout_marginBottom="@dimen/margin_medium"
                         android:layoutDirection="ltr"
@@ -573,8 +578,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_28dp"
+                        android:layout_height="@dimen/_28dp"
                         android:layout_gravity="bottom"
                         android:contentDescription="@string/todo"
                         android:layout_marginBottom="@dimen/margin_medium"
@@ -655,8 +660,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:contentDescription="@string/todo"
                         android:layout_marginTop="@dimen/margin_medium_large"
                         android:src="@drawable/discription" />
@@ -673,6 +678,8 @@
                             android:id="@+id/inputTypeIssueDes"
                             android:layout_width="match_parent"
                             android:textDirection="ltr"
+                            android:hint="@string/project_des"
+                            style="@style/MyCustomTextInputStyle"
                             android:layout_height="match_parent"
                             android:focusableInTouchMode="true">
 
@@ -684,14 +691,12 @@
                                 android:background="@null"
                                 app:backgroundTint="@color/gray_text"
                                 android:gravity="top|start"
-                                android:hint="@string/project_des"
                                 android:inputType="textMultiLine|textCapSentences"
                                 android:maxEms="10"
+                                style="@style/MyCustomEditTextStyle"
                                 android:textDirection="ltr"
                                 android:paddingTop="@dimen/pending_small"
                                 android:scrollbars="vertical"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill" />
 
@@ -744,7 +749,8 @@
                                     android:textDirection="ltr"
                                     android:layout_height="match_parent"
                                     android:text=" / "
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    app:ignore="TooManyViews" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -780,10 +786,11 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_width_height"
-                        android:layout_height="@dimen/icon_width_height"
+                        android:layout_width="@dimen/_24dp"
+                        android:layout_height="@dimen/_24dp"
                         android:layoutDirection="ltr"
-                        android:contentDescription="@string/todo"   android:layout_marginTop="@dimen/margin_medium_large"
+                        android:contentDescription="@string/todo"
+                        android:layout_marginTop="@dimen/margin_medium_large"
                         android:src="@drawable/discription"
                         app:ignore="ContentDescription" />
 
@@ -799,7 +806,9 @@
                             android:id="@+id/inputTypeIssueReference"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:hint="@string/reference_number"
                             android:textDirection="ltr"
+                            style="@style/MyCustomTextInputStyle"
                             android:focusableInTouchMode="true">
 
                             <EditText
@@ -810,14 +819,13 @@
                                 android:background="@null"
                                 android:backgroundTint="@color/gray_text"
                                 android:gravity="top|start"
-                                android:hint="@string/reference_number"
                                 android:inputType="text"
                                 android:maxEms="10"
+                                android:labelFor="@+id/editText_IssueReference"
+                                style="@style/MyCustomEditTextStyle"
                                 android:paddingTop="@dimen/pending_small"
                                 android:textDirection="ltr"
                                 android:scrollbars="vertical"
-                                android:textColor="@color/colorBlack"
-                                android:textColorHint="@color/gray_text"
                                 android:textSize="@dimen/text_small"
                                 app:ignore="Autofill,UnusedAttribute" />
 

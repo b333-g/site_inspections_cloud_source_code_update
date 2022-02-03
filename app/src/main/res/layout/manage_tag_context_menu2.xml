@@ -5,7 +5,6 @@
     android:layout_height="wrap_content"
     android:id="@+id/popup"
     android:layoutDirection="ltr"
-    android:background="@drawable/border"
     android:orientation="vertical">
 
     <LinearLayout

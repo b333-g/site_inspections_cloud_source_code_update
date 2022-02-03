@@ -209,7 +209,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
                 public void onClick(final View view) {
                     alert.dismiss();
                     // Util.hideSoftKeyBoard((FragmentActivity) context,view);
-                    AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.MyDialogTheme);
+                    AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.AlertDialogTheme);
                     builder.setTitle(context.getString(R.string.dialog_title));
                     builder.setMessage(context.getString(R.string.confirm_delete_msg_report));
 
@@ -337,7 +337,7 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
             public void onClick(final View view) {
                 popup.dismiss();
                 // Util.hideSoftKeyBoard((FragmentActivity) context,view);
-                AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.MyDialogTheme);
+                AlertDialog.Builder builder = new AlertDialog.Builder(context,R.style.AlertDialogTheme);
                 builder.setTitle(context.getString(R.string.dialog_title));
                 builder.setMessage(context.getString(R.string.confirm_delete_msg_report));
 

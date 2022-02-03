@@ -98,6 +98,7 @@
             android:layoutDirection="ltr"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
+            android:labelFor="@+id/manageStatus"
             android:src="@drawable/fab_add"
             android:contentDescription="@string/todo" />
 

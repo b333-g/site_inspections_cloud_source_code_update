@@ -95,11 +95,13 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
+                android:hint="@string/Default_Title"
                 android:layout_height="wrap_content"
                 android:layoutDirection="ltr"
                 android:textDirection="ltr"
+                style="@style/MyCustomTextInputStyle"
                 android:layout_marginTop="@dimen/margin_left_right_10dp"
-                android:textColorHint="@color/gray_text">
+              >
 
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -107,12 +109,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/roboto_regular"
-                    android:hint="@string/Default_Title"
                     android:singleLine="true"
                     android:textDirection="ltr"
                     android:layoutDirection="ltr"
-                    android:textColor="@color/colorBlack"
-                    android:textColorHint="@color/gray_text"
+                    android:labelFor="@+id/textDefaultTitle"
+                    style="@style/MyCustomEditTextStyle"
                     android:textSize="@dimen/text_small" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -120,10 +121,12 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:hint="@string/Default_Description"
                 android:textDirection="ltr"
                 android:layoutDirection="ltr"
+                style="@style/MyCustomTextInputStyle"
                 android:layout_marginTop="@dimen/margin_left_right_10dp"
-                android:textColorHint="@color/gray_text">
+               >
 
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -134,7 +137,6 @@
                     app:backgroundTint="@color/colorPrimary"
                     android:fontFamily="@font/roboto_regular"
                     android:gravity="top|start"
-                    android:hint="@string/Default_Description"
                     android:inputType="textMultiLine"
                     android:textDirection="ltr"
                     android:layoutDirection="ltr"
@@ -142,8 +144,7 @@
                     android:paddingTop="@dimen/pending_small"
                     android:scrollbars="vertical"
                     android:singleLine="true"
-                    android:textColor="@color/colorBlack"
-                    android:textColorHint="@color/gray_text"
+                    style="@style/MyCustomEditTextStyle"
                     android:textSize="@dimen/text_small" />
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -153,9 +154,12 @@
                 android:id="@+id/textInputCoverpage"
                 android:layout_width="match_parent"
                 android:textDirection="ltr"
+                android:hint="@string/Assign_to"
                 android:layoutDirection="ltr"
+                android:labelFor="@+id/textInputCoverpage"
+                style="@style/MyCustomTextInputStyle"
                 android:layout_height="wrap_content"
-                android:textColorHint="@color/gray_text">
+                >
 
 
                 <EditText
@@ -166,12 +170,10 @@
                     android:fontFamily="@font/roboto_regular"
                     android:textDirection="ltr"
                     android:layoutDirection="ltr"
-                    android:hint="@string/Assign_to"
                     android:singleLine="true"
-                    android:textColor="@color/colorBlack"
-                    android:textColorHint="@color/gray_text"
+                    style="@style/MyCustomEditTextStyle"
+                    android:labelFor="@+id/autocompleteTextViewSetting_AssignTo"
                     android:textSize="@dimen/text_small"
-                    app:hintTextAppearance="@style/MyAppearance"
                     android:inputType="text"
                     tools:ignore="Autofill" />
 
@@ -249,6 +251,7 @@
                     android:fontFamily="@font/roboto_regular"
                     android:textColor="@color/gray_text"
                     android:textSize="@dimen/text_small"
+                    android:labelFor="@+id/textView_AddMultipleImg"
                     android:textStyle="normal"
                     tools:ignore="TextViewEdits" />
 

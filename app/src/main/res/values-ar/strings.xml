@@ -365,5 +365,6 @@
     <string name="search_hint">Search</string>
     <string name="todo">TODO</string>
     <string name="_note">ملحوظة</string>
+    <string name="submit">إرسال</string>
 
 </resources>

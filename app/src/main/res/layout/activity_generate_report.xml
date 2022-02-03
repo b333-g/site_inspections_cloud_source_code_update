@@ -54,6 +54,7 @@
                 android:text="@string/Text_Report"
                 android:textColor="@android:color/white"
                 android:textSize="@dimen/text_large_medium"
+                android:contentDescription="@string/Text_Report"
                 android:textStyle="normal"
                 tools:ignore="RtlSymmetry" />
 
@@ -105,6 +106,7 @@
             android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:text="@string/Text_Report"
+            android:contentDescription="@string/Text_Report"
             android:textColor="@color/colorPrimary"
             android:textSize="@dimen/text_large_medium"
             android:textStyle="bold" />
@@ -170,8 +172,8 @@
                         tools:ignore="UselessParent">
 
                         <ImageView
-                            android:layout_width="@dimen/icon_width_height"
-                            android:layout_height="@dimen/icon_width_height"
+                            android:layout_width="@dimen/_24dp"
+                            android:layout_height="@dimen/_24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/project_icon"
                             android:contentDescription="@string/todo" />
@@ -180,7 +182,6 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -190,6 +191,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/project_name"
+                                android:contentDescription="@string/project_name"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -221,15 +223,12 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text=""
+                                    android:contentDescription=""
                                     android:textSize="@dimen/text_small" />
 
                             </LinearLayout>
                         </LinearLayout>
-
-
                     </LinearLayout>
-
-
                 </LinearLayout>
 
 
@@ -248,8 +247,8 @@
                         tools:ignore="UselessParent">
 
                         <ImageView
-                            android:layout_width="@dimen/icon_width_height"
-                            android:layout_height="@dimen/icon_width_height"
+                            android:layout_width="@dimen/_24dp"
+                            android:layout_height="@dimen/_24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/empty_report"
                             android:contentDescription="@string/todo" />
@@ -267,6 +266,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/Report_type"
+                                android:contentDescription="@string/Report_type"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -284,6 +284,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
+                                    android:contentDescription="@string/todo"
                                     android:spinnerMode="dropdown"
                                     android:textAlignment="center" />
 
@@ -298,6 +299,7 @@
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
                                     android:singleLine="true"
+                                    android:contentDescription="@string/todo"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
 
@@ -326,8 +328,8 @@
                         tools:ignore="UselessParent">
 
                         <ImageView
-                            android:layout_width="@dimen/icon_width_height"
-                            android:layout_height="@dimen/icon_width_height"
+                            android:layout_width="@dimen/_24dp"
+                            android:layout_height="@dimen/_24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/status"
                             android:contentDescription="@string/todo" />
@@ -336,7 +338,6 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -346,6 +347,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/issue_status"
+                                android:contentDescription="@string/issue_status"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -363,6 +365,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center"
+                                    android:contentDescription="@string/todo"
                                     android:spinnerMode="dropdown"
                                     android:textAlignment="center" />
 
@@ -377,6 +380,7 @@
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
                                     android:singleLine="true"
+                                    android:contentDescription="@string/todo"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
 
@@ -405,8 +409,8 @@
                         tools:ignore="UselessParent">
 
                         <ImageView
-                            android:layout_width="@dimen/icon_width_height"
-                            android:layout_height="@dimen/icon_width_height"
+                            android:layout_width="@dimen/_24dp"
+                            android:layout_height="@dimen/_24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/empty_report"
                             android:contentDescription="@string/todo" />
@@ -424,6 +428,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/report"
+                                android:contentDescription="@string/report"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -440,6 +445,7 @@
                                     android:id="@+id/spinnerImage"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
+                                    android:contentDescription="@string/todo"
                                     android:layout_gravity="center"
                                     android:spinnerMode="dropdown"
                                     android:textAlignment="center" />
@@ -455,6 +461,7 @@
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
                                     android:singleLine="true"
+                                    android:contentDescription="@string/todo"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
 
@@ -483,17 +490,16 @@
                         tools:ignore="UselessParent">
 
                         <ImageView
-                            android:layout_width="@dimen/icon_width_height"
-                            android:layout_height="@dimen/icon_width_height"
+                            android:layout_width="@dimen/_24dp"
+                            android:layout_height="@dimen/_24dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/assign_to"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/todo"
+                            android:src="@drawable/assign_to" />
 
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-
                             android:layout_marginLeft="@dimen/margin_medium"
                             android:gravity="left"
                             android:orientation="vertical">
@@ -503,6 +509,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/Assign_to"
+                                android:contentDescription="@string/Assign_to"
                                 android:textColor="@color/label_color"
                                 android:textSize="@dimen/text_tiny"
                                 android:textStyle="normal" />
@@ -521,6 +528,7 @@
                                     android:layout_gravity="center"
                                     android:spinnerMode="dropdown"
                                     android:tag="@string/Assign_to"
+                                    android:contentDescription="@string/Assign_to"
                                     android:textAlignment="textStart"
                                     android:visibility="gone"
                                     tools:ignore="RtlCompat" />
@@ -542,6 +550,7 @@
                                         android:layout_gravity="center"
                                         android:layout_weight="1"
                                         android:textAlignment="textStart"
+                                        android:contentDescription="@string/todo"
                                         android:textAppearance="@style/TextAppearance.AppCompat.Small"
                                         android:textColor="@color/black_de"
                                         tools:ignore="RtlCompat,TooDeepLayout" />
@@ -565,6 +574,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="bottom"
+                                    android:contentDescription="@string/todo"
                                     android:singleLine="true"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="@dimen/text_small" />
@@ -593,8 +603,8 @@
                         tools:ignore="UselessParent">
 
                         <ImageView
-                            android:layout_width="@dimen/icon_width_height"
-                            android:layout_height="@dimen/icon_width_height"
+                            android:layout_width="@dimen/_24dp"
+                            android:layout_height="@dimen/_24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/reduceimage"
                             android:contentDescription="@string/todo" />

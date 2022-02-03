@@ -32,6 +32,7 @@
             android:layout_gravity="end"
             android:background="@color/colorAccent"
             android:text="@string/save"
+            android:contentDescription="@string/save"
             android:textColor="@color/color_white" />
 
         <androidx.legacy.widget.Space
@@ -43,6 +44,7 @@
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
+            android:contentDescription="@string/cancel"
             android:background="@color/colorAccent"
             android:text="@string/cancel"
             android:textColor="@color/color_white" />

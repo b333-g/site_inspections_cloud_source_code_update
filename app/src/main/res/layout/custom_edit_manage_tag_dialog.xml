@@ -21,8 +21,9 @@
         android:id="@+id/edtManageTag"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:labelFor="@+id/edtManageTag"
         android:layout_marginTop="@dimen/margin_left_right_10dp"
-        tools:ignore="Autofill,LabelFor"
+        tools:ignore="Autofill"
         android:inputType="text" />
 
     <LinearLayout

@@ -4,7 +4,6 @@
     android:id="@+id/popup"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/border"
     android:layoutDirection="ltr"
     android:orientation="vertical">
 
