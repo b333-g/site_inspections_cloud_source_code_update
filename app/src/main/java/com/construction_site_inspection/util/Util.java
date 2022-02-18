@@ -674,7 +674,11 @@ public class Util extends AppCompatActivity {
 
         }else{
 
-            imageStoragePath= Environment.getExternalStorageDirectory() + "/Site_Inspection/";
+//            imageStoragePath= Environment.getExternalStorageDirectory() + "/Site_Inspection/";
+//            Log.d("path1",Environment.getExternalStorageDirectory() + "/Site_Inspection/");
+            Log.d("path1",activity.getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/Site_Inspection/");
+            Log.d("path1",activity.getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+ "/Site_Inspection/");
+            imageStoragePath= activity.getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+ "/Site_Inspection/";
         }
 
         return imageStoragePath;

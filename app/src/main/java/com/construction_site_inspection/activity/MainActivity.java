@@ -280,7 +280,8 @@ public class MainActivity extends BaseActivity {
         }
     }
     public  String getTempUri(FragmentActivity activity) {
-        File directory = new File(Environment.getExternalStorageDirectory() + "/temp/");
+//        File directory = new File(Environment.getExternalStorageDirectory() + "/temp/");
+        File directory = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/");
         String  tempUri=directory.getPath();
         return tempUri;
     }

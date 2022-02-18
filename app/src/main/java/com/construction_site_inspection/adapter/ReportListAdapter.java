@@ -154,7 +154,8 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
 
 
     private void getFileFromSDCard(String filename,String reportType, PdfReportInfo pdfReportInfo){
-        file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+filename);
+//        file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+filename);
+        file = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+"/Site_Inspection/"+filename);
 
         //  file = new File(pdfReportInfo.getFilePath()+"/"+filename);
         Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".provider", file);
@@ -198,7 +199,8 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
                 public void onClick(View view) {
                     alert.dismiss();
                     // Util.hideSoftKeyBoard((FragmentActivity) context,view);
-                    file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+//                    file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+                    file = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+"/Site_Inspection/"+pdfReportInfo.getName());
                     shareFile(file);
                     //Util.hideSoftKeyBoard((FragmentActivity) context,view);
 
@@ -221,7 +223,8 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
                                     // Util.hideSoftKeyBoard((FragmentActivity) context,view);
 
                                     // positive button logic
-                                    deleteFile = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+//                                    deleteFile = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+                                    deleteFile = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+"/Site_Inspection/"+pdfReportInfo.getName());
                                     deleteFile(deleteFile);
 
                                     int tagId = pdfReportInfo.getId();
@@ -326,7 +329,8 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
             public void onClick(View view) {
                 popup.dismiss();
                 // Util.hideSoftKeyBoard((FragmentActivity) context,view);
-                file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+//                file = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+                file = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+"/Site_Inspection/"+pdfReportInfo.getName());
                 shareFile(file);
                 //Util.hideSoftKeyBoard((FragmentActivity) context,view);
 
@@ -349,7 +353,8 @@ public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
                                 // Util.hideSoftKeyBoard((FragmentActivity) context,view);
 
                                 // positive button logic
-                                deleteFile = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+//                                deleteFile = new File(Environment.getExternalStorageDirectory()+"/Site_Inspection/"+pdfReportInfo.getName());
+                                deleteFile = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString()+"/Site_Inspection/"+pdfReportInfo.getName());
                                 deleteFile(deleteFile);
 
                                 int tagId = pdfReportInfo.getId();

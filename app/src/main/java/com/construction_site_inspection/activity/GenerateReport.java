@@ -843,7 +843,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
     public void generateExcelWithoutImage(List<Issue> filterdIssueInfoList) {
         try {
-            wallpaperDirectory = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+//            wallpaperDirectory = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+            wallpaperDirectory = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString(), "Site_Inspection");
             if (!wallpaperDirectory.exists()) {
                 wallpaperDirectory.mkdirs();
             }
@@ -1098,7 +1099,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
     private void generateExcelWithImage(List<Issue> filterdIssueInfoList) {
         try {
-            wallpaperDirectory = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+//            wallpaperDirectory = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+            wallpaperDirectory = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString(), "Site_Inspection");
             if (!wallpaperDirectory.exists()) {
                 wallpaperDirectory.mkdirs();
             }
@@ -1736,7 +1738,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
 
     private void generateExcelWithSingleImage(List<Issue> filterdIssueInfoList) {
         try {
-            wallpaperDirectory = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+//            wallpaperDirectory = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+            wallpaperDirectory = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString(), "Site_Inspection");
             if (!wallpaperDirectory.exists()) {
                 wallpaperDirectory.mkdirs();
             }
@@ -2131,7 +2134,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         try {
 
             //String fileStorePath=Util.getImageStorePath(this,generalCustomization.getInternalPath(),"");
-            File localFolder = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+//            File localFolder = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+            File localFolder = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString(), "Site_Inspection");
             if (!localFolder.exists()) {
                 localFolder.mkdirs();
             }
@@ -2424,7 +2428,8 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
         try {
 
 
-            File localFolder = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+//            File localFolder = new File(Environment.getExternalStorageDirectory(), "Site_Inspection");
+            File localFolder = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString(), "Site_Inspection");
             if (!localFolder.exists()) {
                 localFolder.mkdirs();
             }

@@ -369,7 +369,8 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                 for (int i = 0; i < filePaths.size(); i++){
                     String file = filePaths.get(i);
                     // copy internal file to the external storage of the device
-                    String dstPath = Environment.getExternalStorageDirectory() + "/Site_Inspection/";
+//                    String dstPath = Environment.getExternalStorageDirectory() + "/Site_Inspection/";
+                    String dstPath = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/Site_Inspection/";
                     File fileIn = new File(file);
                     File dscFile = new File(dstPath);
                     try {
@@ -1141,7 +1142,8 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                     for (int i = 0; i < filePaths.size(); i++) {
                         String file = filePaths.get(i);
                         // copy internal file to the external storage of the device
-                        String dstPath = Environment.getExternalStorageDirectory() + "/Audit_Assistant/";
+//                        String dstPath = Environment.getExternalStorageDirectory() + "/Audit_Assistant/";
+                        String dstPath = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/Audit_Assistant/";
                         File fileIn = new File(file);
                         File dscFile = new File(dstPath);
                         try {

@@ -203,7 +203,8 @@ public class IssueImageEdit extends AppCompatActivity {
                     imageFilePathOne=intent.getStringExtra("filePath");
                     imageUri = Uri.parse(imageFilePathOne+"/"+imageFileNameOne);
 
-                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+//                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+                    String dstPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/";
                     File fileIn = new File(String.valueOf(imageUri));
                     File dscFile = new File(dstPath);
                     try {
@@ -224,7 +225,8 @@ public class IssueImageEdit extends AppCompatActivity {
                     imageFileNameTwo=intent.getStringExtra("name");
                     imageFilePathTwo=intent.getStringExtra("filePath");
                     imageUri = Uri.parse(imageFilePathTwo+"/"+imageFileNameTwo);
-                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+//                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+                    String dstPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/";
                     File fileIn = new File(String.valueOf(imageUri));
                     File dscFile = new File(dstPath);
                     try {
@@ -243,7 +245,8 @@ public class IssueImageEdit extends AppCompatActivity {
                     imageFileNameThree=intent.getStringExtra("name");
                     imageFilePathThree=intent.getStringExtra("filePath");
                     imageUri = Uri.parse(imageFilePathThree+"/"+imageFileNameThree);
-                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+//                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+                    String dstPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/";
                     File fileIn = new File(String.valueOf(imageUri));
                     File dscFile = new File(dstPath);
                     try {
@@ -263,7 +266,8 @@ public class IssueImageEdit extends AppCompatActivity {
                     imageFileNameFour=intent.getStringExtra("name");
                     imageFilePathFour=intent.getStringExtra("filePath");
                     imageUri = Uri.parse(imageFilePathFour+"/"+imageFileNameFour);
-                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+//                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+                    String dstPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/";
                     File fileIn = new File(String.valueOf(imageUri));
                     File dscFile = new File(dstPath);
                     try {
@@ -283,7 +287,8 @@ public class IssueImageEdit extends AppCompatActivity {
                     imageFileNameFive=intent.getStringExtra("name");
                     imageFilePathFive=intent.getStringExtra("filePath");
                     imageUri = Uri.parse(imageFilePathFive+"/"+imageFileNameFive);
-                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+//                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+                    String dstPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/";
                     File fileIn = new File(String.valueOf(imageUri));
                     File dscFile = new File(dstPath);
                     try {
