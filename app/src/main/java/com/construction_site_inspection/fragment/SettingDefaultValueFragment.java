@@ -140,7 +140,7 @@ public class SettingDefaultValueFragment extends BaseFragment implements View.On
 
         strLabelPlural = Root.getDefaultAppSharedPreferences(getActivity())
                 .getString(Constant.GENEARL_LABEL_PLURAL, getString(R.string.observations));
-
+        addSingleImage = strAddSingleImage;
         // textAssignTo.setThreshold(1);
 
         textDefaultTitle.setText(strDefaultTitle);
@@ -151,7 +151,6 @@ public class SettingDefaultValueFragment extends BaseFragment implements View.On
         }else{
             storageSwitch.setChecked(false);
         }
-
         if(strAddSingleImage.equalsIgnoreCase("false")){
             addSingleImageSwitch.setChecked(false);
         }else{
