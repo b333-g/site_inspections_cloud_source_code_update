@@ -184,6 +184,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textDirection="ltr"
+                android:visibility="gone"
                 android:layoutDirection="ltr"
                 android:layout_marginTop="@dimen/margin_left_right_10dp"
                 android:background="@color/color_white"
@@ -217,6 +218,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="@dimen/margin_left_right_10dp"
+                android:visibility="gone"
                 android:background="@color/colorPrimary" />
 
 
@@ -224,6 +226,7 @@
                 android:layout_width="match_parent"
                 android:textDirection="ltr"
                 android:layoutDirection="ltr"
+                android:visibility="gone"
                 android:textColorHint="@color/gray_text"
                 android:layout_height="wrap_content"
                 android:hint="@string/default_image_storage_setting"

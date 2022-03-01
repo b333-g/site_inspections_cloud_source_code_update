@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Megha/28 feb 2022 latest projects/Site Inspection Offline/site_inspection_offline/app/src/main/res/layout/activity_setting_configuration.xml" value="0.1984375" />
+        <entry key="..\:/Megha/28 feb 2022 latest projects/Site Inspection Offline/site_inspection_offline/app/src/main/res/layout/setting_default_value_fragment.xml" value="0.1984375" />
+      </map>
+    </option>
+  </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
-  </component>
-  <component name="VisualizationToolProject">
-    <option name="state">
-      <ProjectState>
-        <option name="scale" value="0.29711637487126674" />
-      </ProjectState>
-    </option>
   </component>
 </project>
