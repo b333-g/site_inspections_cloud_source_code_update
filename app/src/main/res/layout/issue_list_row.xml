@@ -62,10 +62,10 @@
                         android:id="@+id/imageView_ProjectImage"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:contentDescription="@string/todo"
                         android:layoutDirection="ltr"
                         android:padding="@dimen/pending_tiny_small"
-                        android:scaleType="centerCrop"
-                        android:contentDescription="@string/todo" />
+                        android:scaleType="centerCrop" />
                 </LinearLayout>
 
 
@@ -225,6 +225,7 @@
                                 android:layout_height="match_parent"
                                 android:src="@drawable/rarrow"
                                 android:tint="@color/gray_text"
+                                android:padding="@dimen/pending_medium"
                                 android:contentDescription="@string/todo" />
 
                         </LinearLayout>

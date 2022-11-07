@@ -203,7 +203,7 @@ public class IssueImageEdit extends AppCompatActivity {
                     imageFilePathOne=intent.getStringExtra("filePath");
                     imageUri = Uri.parse(imageFilePathOne+"/"+imageFileNameOne);
 
-//                    String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
+//                  String dstPath = Environment.getExternalStorageDirectory() + "/temp/";
                     String dstPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/temp/";
                     File fileIn = new File(String.valueOf(imageUri));
                     File dscFile = new File(dstPath);

@@ -11,6 +11,7 @@ import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentActivity;
@@ -123,7 +124,14 @@ public class ZipFileFragment extends BaseFragment implements View.OnClickListene
             @Override
             public void zipShareDelete(ZipFile zipFile, LinearLayout llContextMenu, int position) {
                 //showContextMenu(zipFile, llContextMenu, position);
-                showdialog(zipFile, llContextMenu, position);
+
+                if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
+                    // Do something for lollipop and above versions
+                } else{
+                    // do something for phones running an SDK before lollipop
+                    showdialog(zipFile, llContextMenu, position);
+                }
+
             }
 
 

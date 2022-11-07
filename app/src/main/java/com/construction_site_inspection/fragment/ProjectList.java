@@ -234,7 +234,7 @@ public class ProjectList extends BaseFragment {
 
 
         String mimetype = MimeTypeMap.getSingleton().getMimeTypeFromExtension("zip");
-        Log.d("data", "mimetype = " + mimetype);
+        //Log.d("data", "mimetype = " + mimetype);
 
 
         if (getActivity().getIntent().getData() != null) {
@@ -256,7 +256,7 @@ public class ProjectList extends BaseFragment {
    /*     if (getActivity().getIntent().getData() != null) {
             showProgressDialog();
             String b = getActivity().getIntent().getData().getPath();
-            Log.d("data","mimetype = "+b);
+            //Log.d("data","mimetype = "+b);
             File downloadDir = new File(Environment.getExternalStoragePublicDirectory(
                     Environment.DIRECTORY_DOWNLOADS).getAbsolutePath());
 
@@ -288,19 +288,24 @@ public class ProjectList extends BaseFragment {
 
         @Override
         protected String doInBackground(Void... voids) {
-            String b = getActivity().getIntent().getData().getPath();
-            Log.d("data", "mimetype = " + b);
-            File downloadDir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_DOWNLOADS).getAbsolutePath());
+          /*  File downloadDir = new File(Environment.getExternalStoragePublicDirectory(
+                    Environment.DIRECTORY_DOWNLOADS).getAbsolutePath());*/
+            File downloadDir;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                downloadDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString());
+            } else {
+                downloadDir = new File(Environment.getExternalStorageDirectory().toString() + "/Download/");
+            }
 
             if (!downloadDir.exists()) {
-                Log.d("dataa", "mimetype = " + b);
+                //Log.d("dataa", "mimetype = " + b);
                 downloadDir.mkdir();
                 getFilesFromDir(downloadDir);
                 unzipFile(zipFilePath, zipFileName);
 
             } else {
-                Log.d("dataaa", "mimetype = " + downloadDir);
+                ///storage/emulated/0/Download/Project_Test Copy_20221012T173439.zip
+                //Log.d("dataaa", "mimetype = " + downloadDir);
                 getFilesFromDir(downloadDir);
                 unzipFile(zipFilePath, zipFileName);
 
@@ -310,7 +315,7 @@ public class ProjectList extends BaseFragment {
         }
 
         protected void onPostExecute(String add) {
-            Log.d("pro", "onPostExecute");
+            //Log.d("pro", "onPostExecute");
             getProjectListFromDatabase();
             dismissProgressDialog();
         }
@@ -328,7 +333,7 @@ public class ProjectList extends BaseFragment {
             // some errors occurred
             ex.printStackTrace();
         }
-        Log.d("data", "delete zip -- " + zipFilePath);
+        //Log.d("data", "delete zip -- " + zipFilePath);
         File file = new File(zipFilePath);
         boolean deleted = file.delete();
 
@@ -342,7 +347,7 @@ public class ProjectList extends BaseFragment {
         }
     }
     public void copyZip(String zipFilePath, String unzipLocation) throws Exception {
-        Log.d("data", "start copy " + zipFilePath + " " + unzipLocation);
+        //Log.d("data", "start copy " + zipFilePath + " " + unzipLocation);
         FileInputStream fis = new FileInputStream(zipFilePath);
         FileOutputStream fos = new FileOutputStream(unzipLocation);
 
@@ -357,7 +362,7 @@ public class ProjectList extends BaseFragment {
                 }
                 // end
                 fos.write(buf, 0, count);
-                Log.d("data", "copy zip" + fos.toString());
+                //Log.d("data", "copy zip" + fos.toString());
             }
         } catch (Exception e) {
             throw e;
@@ -372,21 +377,21 @@ public class ProjectList extends BaseFragment {
     public void unzip(String zipFilePath, String destDirectory) throws IOException {
         File destDir = new File(destDirectory);
         if (!destDir.exists()) {
-            Log.d("dataaa", "start copy " + zipFilePath + "Hello" + destDirectory);
+            //Log.d("dataaa", "start copy " + zipFilePath + "Hello" + destDirectory);
             destDir.mkdir();
         }
         ZipInputStream zipIn = new ZipInputStream(new FileInputStream(zipFilePath));
         ZipEntry entry = zipIn.getNextEntry();
         // iterates over entries in the zip file
         String imageStorePath = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), "imageFileName");
-        Log.d("data", "image store path " + imageStorePath);
+        //Log.d("data", "image store path " + imageStorePath);
 
         while (entry != null) {
             String filePath = destDirectory + File.separator + entry.getName();
             if (!entry.isDirectory()) {
                 // if the entry is a file, extracts it
-                Log.d("data", "if the entry is a file");
-                Log.d("data", "file " + entry.getName() + " " + filePath);
+                //Log.d("data", "if the entry is a file");
+                //Log.d("data", "file " + entry.getName() + " " + filePath);
 
                 try {
                     ensureZipPathSafety(new File(filePath), destDirectory);
@@ -397,7 +402,7 @@ public class ProjectList extends BaseFragment {
 
                 extractFile(zipIn, filePath, entry.getName());
                 if (entry.getName().toString().equalsIgnoreCase("project.json")) {
-                    Log.d("nameoffilejson", "file " + entry.getName());
+                    //Log.d("nameoffilejson", "file " + entry.getName());
 
                     try {
                         JSONArray jArray = new JSONArray(readJsonProject(entry.getName(), filePath));
@@ -420,7 +425,7 @@ public class ProjectList extends BaseFragment {
 
 
                             int projectId = LocalDatabase.getInstance().checkProjectCodeAndReturnId(siteId);
-                            Log.d("test1", "projectid = " + projectId);
+                            //Log.d("test1", "projectid = " + projectId);
 
 
 
@@ -432,15 +437,15 @@ public class ProjectList extends BaseFragment {
                                     e.printStackTrace();
                                 }
                                 zipProjectLastId = LocalDatabase.getInstance().checkProjectCodeAndReturnId(siteId);
-                                Log.d("data", "no exist zipProjectLastId = " + zipProjectLastId);
-                                Log.d("AllIdInfo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
-                                Log.d("test1", "if = " + projectId);
+                                //Log.d("data", "no exist zipProjectLastId = " + zipProjectLastId);
+                                //Log.d("AllIdInfo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
+                                //Log.d("test1", "if = " + projectId);
 
                             } else {
                                 zipProjectLastId = projectId;
-                                Log.d("data", "exist zipProjectLastId = " + zipProjectLastId);
-                                Log.d("AllIdInfoooo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
-                                Log.d("test1", "else if = " + projectId);
+                                //Log.d("data", "exist zipProjectLastId = " + zipProjectLastId);
+                                //Log.d("AllIdInfoooo", "" + zipProjectLastId + "projectId" + projectId + "siteId" + siteId);
+                                //Log.d("test1", "else if = " + projectId);
 
                             }
 
@@ -459,14 +464,14 @@ public class ProjectList extends BaseFragment {
 
                     if (value == 1) {
 
-                        Log.d("datatest1", "" + zipProjectLastId);
+                        //Log.d("datatest1", "" + zipProjectLastId);
 
                         try {
                             String issueImageThreeName = "issueImageThree";
                             String issueImageFourName = "issueImageFour";
                             String issueImageFiveName = "issueImageFive";
                             JSONArray jArray = new JSONArray(readJsonProject("issue.json", filePath));
-                            Log.d("datatest2", "issue json" + jArray.length());
+                            //Log.d("datatest2", "issue json" + jArray.length());
 
                             for (int i = 0; i < jArray.length(); ++i) {
                                 String assignTo = jArray.getJSONObject(i).getString("issueAssignTo");
@@ -518,7 +523,35 @@ public class ProjectList extends BaseFragment {
                                     obj.setIssueImagePathThree(imageStorePath);
                                     obj.setIssueImagePathFour(imageStorePath);
                                     obj.setIssueImagePathFive(imageStorePath);
-                                    obj.setIssueReference(refrenceNumber);
+                                    if(refrenceNumber!=null){
+                                        obj.setIssueReference(refrenceNumber);
+                                    }else{
+                                        obj.setIssueReference("");
+                                    }
+
+                                Log.d("-------------------- ","start");
+                                Log.d("issueTitle ",obj.getIssueTitle());
+                                Log.d("assignTo ",obj.getIssueAssignTo());
+                                Log.d("issueStatus ",obj.getIssueStatus());
+                                Log.d("issueCategory ",obj.getIssueCategory());
+                                Log.d("issueDateRaised ",obj.getIssueDateRaised());
+                                Log.d("issueDateFix ",obj.getIssueDateFix());
+                                Log.d("issueDes ",obj.getIssueDes());
+                                Log.d("issueImageOneName ",obj.getIssueImageOneName());
+                                Log.d("issueImageTwoName ",obj.getIssueImageTwoName());
+                                Log.d("issueImageThreeName ",obj.getIssueImageThreeName());
+                                Log.d("issueImageFourName ",obj.getIssueImageFourName());
+                                Log.d("issueImageFiveName ",obj.getIssueImageFiveName());
+                                Log.d("projectId ", String.valueOf(obj.getProjectId()));
+                                Log.d("projectName ",obj.getProjectName());
+                                Log.d("imageStorePath1 ",obj.getIssueImagePathOne());
+                                Log.d("imageStorePath2 ",obj.getIssueImagePathTwo());
+                                Log.d("imageStorePath3 ",obj.getIssueImagePathThree());
+                                Log.d("imageStorePath4 ",obj.getIssueImagePathFour());
+                                Log.d("imageStorePath5 ",obj.getIssueImagePathFive());
+                                Log.d("refrenceNumber ",obj.getIssueReference());
+                                Log.d("-------------------- ","end");
+                               //-------------------------------------------------------
 
                                     LocalDatabase.getInstance().addProjectIssue(obj);
 
@@ -529,7 +562,7 @@ public class ProjectList extends BaseFragment {
                                     }
 
                                     //   zipProjectLastId=   LocalDatabase.getInstance().getLastId();
-                                    //  Log.d("data", "zipProjectLastId = "+zipProjectLastId);
+                                    //  //Log.d("data", "zipProjectLastId = "+zipProjectLastId);
 
                             }
                         } catch (JSONException e) {
@@ -539,7 +572,7 @@ public class ProjectList extends BaseFragment {
                 }
 
                 if (entry.getName().toString().equalsIgnoreCase("issue.json")) {
-                    Log.d("nameoffilejson", "file " + entry.getName());
+                    //Log.d("nameoffilejson", "file " + entry.getName());
                     if (zipProjectLastId == 123) {
                         value = 1;
                     } else {
@@ -548,7 +581,7 @@ public class ProjectList extends BaseFragment {
                             String issueImageFourName = "issueImageFour";
                             String issueImageFiveName = "issueImageFive";
                             JSONArray jArray = new JSONArray(readJsonProject(entry.getName(), filePath));
-                            Log.d("datatest2", "issue json" + jArray.length());
+                            //Log.d("datatest2", "issue json" + jArray.length());
 
                             for (int i = 0; i < jArray.length(); ++i) {
                                 String assignTo = jArray.getJSONObject(i).getString("issueAssignTo");
@@ -612,7 +645,7 @@ public class ProjectList extends BaseFragment {
                                     }
 
                                     //   zipProjectLastId=   LocalDatabase.getInstance().getLastId();
-                                    //  Log.d("data", "zipProjectLastId = "+zipProjectLastId);
+                                    //  //Log.d("data", "zipProjectLastId = "+zipProjectLastId);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -625,11 +658,11 @@ public class ProjectList extends BaseFragment {
 
 
                 if (entry.getName().toString().endsWith(".jpg")) {
-                    Log.d("nameoffilejson", "file " + entry.getName());
+                    //Log.d("nameoffilejson", "file " + entry.getName());
 
-                    Log.d("data", "end with jpg" + entry.getName().toString());
+                    //Log.d("data", "end with jpg" + entry.getName().toString());
 
-                    Log.d("data", "" + imageStorePath);
+                    //Log.d("data", "" + imageStorePath);
                     File dir = new File(imageStorePath);
                     System.out.println(dir.toString());
 
@@ -637,8 +670,8 @@ public class ProjectList extends BaseFragment {
                     File sourceFilePath = new File(filePath);
                     File destFilePath = new File(imageStorePath, entry.getName());
 
-                    Log.d("data", "source file path " + sourceFilePath);
-                    Log.d("data", "destFilePath  " + destFilePath);
+                    //Log.d("data", "source file path " + sourceFilePath);
+                    //Log.d("data", "destFilePath  " + destFilePath);
 
                     if (!dir.exists()) {
                         dir.mkdirs();
@@ -651,7 +684,7 @@ public class ProjectList extends BaseFragment {
 
             } else {
                 // if the entry is a directory, make the directory
-                Log.d("data", "if the entry is a directory");
+                //Log.d("data", "if the entry is a directory");
                 File dir = new File(filePath);
                 dir.mkdir();
             }
@@ -779,6 +812,7 @@ public class ProjectList extends BaseFragment {
 
         if (listAllFiles != null && listAllFiles.length > 0) {
             for (File currentFile : listAllFiles) {
+                Log.d("currentFile", " " +currentFile);
                 if (currentFile.isDirectory()) {
                     getFilesFromDir(currentFile);
                 } else {
@@ -803,9 +837,9 @@ public class ProjectList extends BaseFragment {
         super.setUserVisibleHint(isVisibleToUser);
         if (isVisibleToUser && !isVisited) {
             isVisited = true;
-            Log.d("data", "setUserVisibleHint" + isVisited);
+            //Log.d("data", "setUserVisibleHint" + isVisited);
             if (SettingGeneralCustomization.settingChangeProjectList == true) {
-                // Log.d("data","update my animal list");
+                // //Log.d("data","update my animal list");
                 generalCustomization = new GeneralCustomization();
                 generalCustomization = Util.getIssueLable(getActivity());
 
@@ -815,9 +849,9 @@ public class ProjectList extends BaseFragment {
             }
         } else if (isVisited) {
             // this fragment is already in front of user
-            // Log.d("data","no call");
+            // //Log.d("data","no call");
             isVisited = false;
-            Log.d("data", "setUserVisibleHint" + isVisited);
+            //Log.d("data", "setUserVisibleHint" + isVisited);
         }
 
     }
@@ -852,7 +886,7 @@ public class ProjectList extends BaseFragment {
     }
 
     private void processQuery(String query) {
-        Log.d("data", "processQuery " + query);
+        //Log.d("data", "processQuery " + query);
         currentQuery = query;
         ArrayList<Project> result = new ArrayList<>();
 
@@ -860,7 +894,7 @@ public class ProjectList extends BaseFragment {
         for (Project project : projectInfoList) {
             if (project.getProjectName().toLowerCase().contains(query.toLowerCase())) {
                 result.add(project);
-                Log.d("data", "processQuery " + project.getProjectName());
+                //Log.d("data", "processQuery " + project.getProjectName());
             }
         }
         projectListAdapter.setProjectInfoList(result, generalCustomization);
@@ -920,7 +954,7 @@ public class ProjectList extends BaseFragment {
 
             @Override
             public void projectDetail(Project project) {
-                Log.d("data", "click");
+                //Log.d("data", "click");
 
                 Util.hideKeyBoard(getActivity());
                 ProjectDetailFragment editProject = new ProjectDetailFragment();
@@ -971,9 +1005,13 @@ public class ProjectList extends BaseFragment {
             llPopUp3 = layout.findViewById(R.id.llThreePopup);
             llPopUp4 = layout.findViewById(R.id.llFourPopup);
             llPopUp5 = layout.findViewById(R.id.llFivePopup);
+
+            if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
+                llPopUp5.setVisibility(View.INVISIBLE);
+            } else{
+                llPopUp5.setVisibility(View.VISIBLE);
+            }
             removediaolg = layout.findViewById(R.id.removediaolg);
-
-
             llPopUp1.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -1221,12 +1259,12 @@ public class ProjectList extends BaseFragment {
                 if (dateType.equals("start")) {
                     textView.setText(date);
                     startDate = Util.convertDateDDMMYY(generalCustomization.getLabelDateFormat(), textView.getText().toString());
-                    Log.d("data", "start date " + calendar.getTime() + " " + startDate);
+                    //Log.d("data", "start date " + calendar.getTime() + " " + startDate);
                 }
                 if (dateType.equals("end")) {
                     textView.setText(date);
                     endDate = Util.convertDateDDMMYY(generalCustomization.getLabelDateFormat(), textView.getText().toString());
-                    Log.d("data", "end date " + calendar.getTime() + " " + endDate);
+                    //Log.d("data", "end date " + calendar.getTime() + " " + endDate);
                 }
             }
         }, now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH));
@@ -1254,7 +1292,7 @@ public class ProjectList extends BaseFragment {
         manageStatusList = LocalDatabase.getInstance().getStatus();
         manageStatusList.add(0, objNot);
         manageStatusList.add(manageStatusList.size(), obj);
-        Log.d("data", "manage tag " + manageStatusList.size());
+        //Log.d("data", "manage tag " + manageStatusList.size());
         if (manageStatusList != null && !manageStatusList.isEmpty()) {
             issueStatusTypeAdapter = new IssueStatusTypeAdapter(getActivity(),
                     R.layout.spinner_row_issue_type, R.id.textView_IssueType, manageStatusList);
@@ -1269,7 +1307,7 @@ public class ProjectList extends BaseFragment {
                 ManageStatus type;
                 type = manageStatusList.get(i);
                 statusType = type.getName();
-                Log.d("data", "status " + statusType);
+                //Log.d("data", "status " + statusType);
             }
 
             @Override
@@ -1298,7 +1336,7 @@ public class ProjectList extends BaseFragment {
                 @Override
                 public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                     Issue assignTo = (Issue) parent.getItemAtPosition(position);
-                    Log.d("setting", "" + assignTo.getIssueAssignTo());
+                    //Log.d("setting", "" + assignTo.getIssueAssignTo());
                     assignToStr = assignTo.getIssueAssignTo();
                     InputMethodManager in = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                     in.hideSoftInputFromWindow(view.getApplicationWindowToken(), 0);
@@ -1605,7 +1643,7 @@ public class ProjectList extends BaseFragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            Log.d("data", "onPreExecute");
+            //Log.d("data", "onPreExecute");
             showProgressDialog();
         }
 
@@ -1613,7 +1651,7 @@ public class ProjectList extends BaseFragment {
         protected String doInBackground(String... params) {
             String val = params[0];
             if (val.equals("copy_issue")) {
-                Log.d("data", "doInBackground");
+                //Log.d("data", "doInBackground");
                 Project projectObj = new Project();
                 projectObj.setProjectName(copyProjectInfo.getProjectName() + " Copy");
                 projectObj.setProjectSiteId(copyProjectInfo.getProjectSiteId());
@@ -1624,17 +1662,17 @@ public class ProjectList extends BaseFragment {
                 if (!copyProjectInfo.getProjectImageName().isEmpty()) {
                     if (copyProjectInfo.getProjectImageName().equalsIgnoreCase("projectImage")) {
                         projectObj.setProjectImageName("projectImage");
-                        //    Log.d("data", "copy image1= "+copyIssueInfo.getIssueImageOneName());
+                        //    //Log.d("data", "copy image1= "+copyIssueInfo.getIssueImageOneName());
 
                     } else {
-                        // Log.d("data", "copy image1= "+copyIssueInfo.getIssueImageOneName());
+                        // //Log.d("data", "copy image1= "+copyIssueInfo.getIssueImageOneName());
                         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
                         String timeStamp = dateFormat.format(new Date());
                         String imageFileNameOne = "picture_" + timeStamp + ".jpg";
                         projectObj.setProjectImageName(imageFileNameOne);
 
                         String imageStorePathOne = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileNameOne);
-                        Log.d("data", "imageStorePath" + imageStorePathOne);
+                        //Log.d("data", "imageStorePath" + imageStorePathOne);
                         projectObj.setProjectImagePath(imageStorePathOne);
                         File sourceFilePath = new File(copyProjectInfo.getProjectImagePath(), copyProjectInfo.getProjectImageName());
                         File destFilePath = new File(imageStorePathOne, imageFileNameOne);
@@ -1658,7 +1696,7 @@ public class ProjectList extends BaseFragment {
 
         protected void onPostExecute(String result) {
             super.onPostExecute(result);
-            Log.d("data", "onPostExecute");
+            //Log.d("data", "onPostExecute");
             projectInfoList = new ArrayList<>();
             projectInfoList = LocalDatabase.getInstance().getProject();
             if (projectInfoList != null && !projectInfoList.isEmpty()) {
@@ -1673,7 +1711,7 @@ public class ProjectList extends BaseFragment {
             }
 
             lastId = LocalDatabase.getInstance().getLastId();
-            Log.d("data", "onPostExecute last id " + lastId);
+            //Log.d("data", "onPostExecute last id " + lastId);
 
             //getIssueInfoListFromDatabase();
             //updateProjectIssueCount(copyIssueInfo.getProjectId());
@@ -1722,7 +1760,7 @@ public class ProjectList extends BaseFragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            Log.d("data", "onPreExecute");
+            //Log.d("data", "onPreExecute");
             //showProgressDialog();
         }
 
@@ -1731,10 +1769,10 @@ public class ProjectList extends BaseFragment {
             String val = params[0];
 
             if (val.equals("copy_issue")) {
-                Log.d("data", "doInBackground");
+                //Log.d("data", "doInBackground");
                 issueInfoList = new ArrayList<>();
                 issueInfoList = LocalDatabase.getInstance().getIssue(copyProjectInfo.getProjectId());
-                Log.d("data", "doInBackground issue info list " + issueInfoList.size());
+                //Log.d("data", "doInBackground issue info list " + issueInfoList.size());
                 Issue issueObj = null, copyIssueInfo;
                 for (int i = 0; i < issueInfoList.size(); i++) {
                     issueObj = new Issue();
@@ -1754,17 +1792,17 @@ public class ProjectList extends BaseFragment {
                     if (copyIssueInfo.getIssueImageOneName() != null) {
                         if (copyIssueInfo.getIssueImageOneName().equalsIgnoreCase("issueImageOne")) {
                             issueObj.setIssueImageOneName("issueImageOne");
-                            Log.d("data", "copy image1= " + copyIssueInfo.getIssueImageOneName());
+                            //Log.d("data", "copy image1= " + copyIssueInfo.getIssueImageOneName());
 
                         } else {
-                            Log.d("data", "copy image1= " + copyIssueInfo.getIssueImageOneName());
+                            //Log.d("data", "copy image1= " + copyIssueInfo.getIssueImageOneName());
                             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
                             String timeStamp = dateFormat.format(new Date());
                             String imageFileNameOne = "picture_" + timeStamp + ".jpg";
                             issueObj.setIssueImageOneName(imageFileNameOne);
 
                             String imageStorePathOne = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileNameOne);
-                            Log.d("data", "imageStorePath" + imageStorePathOne);
+                            //Log.d("data", "imageStorePath" + imageStorePathOne);
                             issueObj.setIssueImagePathOne(imageStorePathOne);
                             File sourceFilePathOne = new File(copyIssueInfo.getIssueImagePathOne(), copyIssueInfo.getIssueImageOneName());
                             File destFilePathOne = new File(imageStorePathOne, imageFileNameOne);
@@ -1785,17 +1823,17 @@ public class ProjectList extends BaseFragment {
                     if (copyIssueInfo.getIssueImageTwoName() != null) {
                         if (copyIssueInfo.getIssueImageTwoName().equalsIgnoreCase("issueImageTwo")) {
                             issueObj.setIssueImageTwoName("issueImageTwo");
-                            Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageTwoName());
+                            //Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageTwoName());
 
                         } else {
-                            Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageTwoName());
+                            //Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageTwoName());
                             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
                             String timeStamp = dateFormat.format(new Date());
                             String imageFileNameTwo = "picture_" + timeStamp + ".jpg";
                             issueObj.setIssueImageTwoName(imageFileNameTwo);
 
                             String imageStorePathTwo = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileNameTwo);
-                            Log.d("data", "imageStorePath" + imageStorePathTwo);
+                            //Log.d("data", "imageStorePath" + imageStorePathTwo);
                             issueObj.setIssueImagePathTwo(imageStorePathTwo);
                             File sourceFilePathTwo = new File(copyIssueInfo.getIssueImagePathTwo(), copyIssueInfo.getIssueImageTwoName());
                             File destFilePathTwo = new File(imageStorePathTwo, imageFileNameTwo);
@@ -1816,17 +1854,17 @@ public class ProjectList extends BaseFragment {
                     if (copyIssueInfo.getIssueImageThreeName() != null) {
                         if (copyIssueInfo.getIssueImageThreeName().equalsIgnoreCase("issueImageThree")) {
                             issueObj.setIssueImageThreeName("issueImageThree");
-                            Log.d("data", "copy image3= " + copyIssueInfo.getIssueImageThreeName());
+                            //Log.d("data", "copy image3= " + copyIssueInfo.getIssueImageThreeName());
 
                         } else {
-                            Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageThreeName());
+                            //Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageThreeName());
                             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
                             String timeStamp = dateFormat.format(new Date());
                             String imageFileNameThree = "picture_" + timeStamp + ".jpg";
                             issueObj.setIssueImageThreeName(imageFileNameThree);
 
                             String imageStorePathThree = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileNameThree);
-                            Log.d("data", "imageStorePath" + imageStorePathThree);
+                            //Log.d("data", "imageStorePath" + imageStorePathThree);
                             issueObj.setIssueImagePathThree(imageStorePathThree);
                             File sourceFilePathThree = new File(copyIssueInfo.getIssueImagePathThree(), copyIssueInfo.getIssueImageThreeName());
                             File destFilePathThree = new File(imageStorePathThree, imageFileNameThree);
@@ -1848,17 +1886,17 @@ public class ProjectList extends BaseFragment {
                     if (copyIssueInfo.getIssueImageFourName() != null) {
                         if (copyIssueInfo.getIssueImageFourName().equalsIgnoreCase("issueImageFour")) {
                             issueObj.setIssueImageFourName("issueImageFour");
-                            Log.d("data", "copy image4= " + copyIssueInfo.getIssueImageFourName());
+                            //Log.d("data", "copy image4= " + copyIssueInfo.getIssueImageFourName());
 
                         } else {
-                            Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageFourName());
+                            //Log.d("data", "copy image2= " + copyIssueInfo.getIssueImageFourName());
                             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
                             String timeStamp = dateFormat.format(new Date());
                             String imageFileNameFour = "picture_" + timeStamp + ".jpg";
                             issueObj.setIssueImageFourName(imageFileNameFour);
 
                             String imageStorePathFour = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileNameFour);
-                            Log.d("data", "imageStorePath" + imageStorePathFour);
+                            //Log.d("data", "imageStorePath" + imageStorePathFour);
                             issueObj.setIssueImagePathFour(imageStorePathFour);
                             File sourceFilePathFour = new File(copyIssueInfo.getIssueImagePathFour(), copyIssueInfo.getIssueImageFourName());
                             File destFilePathFour = new File(imageStorePathFour, imageFileNameFour);
@@ -1880,17 +1918,17 @@ public class ProjectList extends BaseFragment {
                     if (copyIssueInfo.getIssueImageFiveName() != null) {
                         if (copyIssueInfo.getIssueImageFiveName().equalsIgnoreCase("issueImageFive")) {
                             issueObj.setIssueImageFiveName("issueImageFive");
-                            Log.d("data", "copy image5= " + copyIssueInfo.getIssueImageFiveName());
+                            //Log.d("data", "copy image5= " + copyIssueInfo.getIssueImageFiveName());
 
                         } else {
-                            Log.d("data", "copy image5= " + copyIssueInfo.getIssueImageFiveName());
+                            //Log.d("data", "copy image5= " + copyIssueInfo.getIssueImageFiveName());
                             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
                             String timeStamp = dateFormat.format(new Date());
                             String imageFileNameFive = "picture_" + timeStamp + ".jpg";
                             issueObj.setIssueImageFiveName(imageFileNameFive);
 
                             String imageStorePathFive = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileNameFive);
-                            Log.d("data", "imageStorePath" + imageStorePathFive);
+                            //Log.d("data", "imageStorePath" + imageStorePathFive);
                             issueObj.setIssueImagePathFive(imageStorePathFive);
                             File sourceFilePathFive = new File(copyIssueInfo.getIssueImagePathFive(), copyIssueInfo.getIssueImageFiveName());
                             File destFilePathFive = new File(imageStorePathFive, imageFileNameFive);
@@ -1914,7 +1952,7 @@ public class ProjectList extends BaseFragment {
 
         protected void onPostExecute(String result) {
             super.onPostExecute(result);
-            Log.d("data", "onPostExecute successfully copy whole issue ");
+            //Log.d("data", "onPostExecute successfully copy whole issue ");
            /* issueListAdapter.setIssueInfoList(issueInfoList, obj);
             issueListAdapter.notifyDataSetChanged();
             getIssueInfoListFromDatabase();
@@ -2000,7 +2038,7 @@ public class ProjectList extends BaseFragment {
                         projectListAdapter.notifyItemRemoved(position);
                         projectListAdapter.notifyItemRangeChanged(position, projectInfoList.size());
                         String path = projectInfo.getProjectImagePath() + "/" + projectInfo.getProjectImageName();
-                        Log.d("data", "image path " + path);
+                        //Log.d("data", "image path " + path);
                         deleteOldImageFile(path);
                         String projectId = String.valueOf(projectInfo.getProjectId());
                         new DeleteAllIssuesThatIsRelatedToThisProjectInfoTask().execute("delete_issue", projectId);
@@ -2097,14 +2135,14 @@ public class ProjectList extends BaseFragment {
                         // delete issue image one
                         String pathOne = issueInfo.getIssueImagePathOne() + "/" + issueInfo.getIssueImageOneName();
                         if (!pathOne.isEmpty()) {
-                            Log.d("data", "image path " + pathOne);
+                            //Log.d("data", "image path " + pathOne);
                             deleteOldImageFile(pathOne);
                         }
 
                         // delete issue image Two
                         String pathTwo = issueInfo.getIssueImagePathTwo() + "/" + issueInfo.getIssueImageTwoName();
                         if (!pathTwo.isEmpty()) {
-                            Log.d("data", "image path " + pathTwo);
+                            //Log.d("data", "image path " + pathTwo);
                             deleteOldImageFile(pathTwo);
                         }
 
@@ -2196,19 +2234,19 @@ public class ProjectList extends BaseFragment {
         protected void onPreExecute() {
             super.onPreExecute();
             showProgressDialog();
-            Log.d("data", "show progress");
+            //Log.d("data", "show progress");
         }
 
         @Override
         protected List<Project> doInBackground(Void... voids) {
             projectInfoList = LocalDatabase.getInstance().getProject();
-            Log.d("data", "doInBackground" + projectInfoList.size());
+            //Log.d("data", "doInBackground" + projectInfoList.size());
             return projectInfoList;
         }
 
 
         protected void onPostExecute(List<Project> projectInfoList) {
-            Log.d("data", "" + projectInfoList.size());
+            //Log.d("data", "" + projectInfoList.size());
             super.onPostExecute(projectInfoList);
 
             if (projectInfoList != null && !projectInfoList.isEmpty()) {
@@ -2283,7 +2321,7 @@ public class ProjectList extends BaseFragment {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         // negative button logic
-                        dialog.dismiss();
+                        dia//Log.dismiss();
                         // Util.hideKeyBoard(getActivity());
                     }
                 });*/
@@ -2325,24 +2363,24 @@ public class ProjectList extends BaseFragment {
                 File project = new File(root.getAbsolutePath() + "/project"); // it is my sub folder directory .. it can vary..
                 projectInfo = new ArrayList<>();
                 issueInfo = new ArrayList<>();
-                Log.d("data", "project id " + projectId + " " + statusType);
+                //Log.d("data", "project id " + projectId + " " + statusType);
                 projectInfo = LocalDatabase.getInstance().getProjectById(projectId);
                 issueInfo = LocalDatabase.getInstance().getIssueListForGenZipFile(projectId, assignToStr, startDate, endDate, statusType);
 
-                Log.d("data", "project info size " + projectInfo.size());
-                Log.d("data", "issue info size " + issueInfo.size());
+                //Log.d("data", "project info size " + projectInfo.size());
+                //Log.d("data", "issue info size " + issueInfo.size());
 
                 Issue obj;
                 for (int i = 0; i < issueInfo.size(); i++) {
                     obj = issueInfo.get(i);
-                    Log.d("data", "filter --- " + obj.getIssueDateRaised());
+                    //Log.d("data", "filter --- " + obj.getIssueDateRaised());
                 }
 
                 if (!projectInfo.isEmpty()) {
                     Gson gson = new GsonBuilder().create();
                     JsonArray projectJsonArray = gson.toJsonTree(projectInfo).getAsJsonArray();
                     String s = projectJsonArray.toString();
-                    Log.d("data", "json " + s);
+                    //Log.d("data", "json " + s);
                     String fileName = "project.json";
                     try {
                         FileWriter file = new FileWriter(project + "/" + fileName);
@@ -2378,7 +2416,7 @@ public class ProjectList extends BaseFragment {
                     Gson gson = new GsonBuilder().create();
                     JsonArray projectJsonArray = gson.toJsonTree(issueInfo).getAsJsonArray();
                     String s = projectJsonArray.toString();
-                    Log.d("data", "json " + s);
+                    //Log.d("data", "json " + s);
                     String fileName = "issue.json";
 
                     try {
@@ -2398,10 +2436,10 @@ public class ProjectList extends BaseFragment {
                     if (!issueObj.getIssueImageOneName().isEmpty()) {
                         if (issueObj.getIssueImageOneName().equalsIgnoreCase("issueImageOne")) {
                             issueObj.setIssueImageOneName("issueImageOne");
-                            // Log.d("data", "copy image1= "+copyIssueInfo.getIssueImageOneName());
+                            // //Log.d("data", "copy image1= "+copyIssueInfo.getIssueImageOneName());
 
                         } else {
-                            Log.d("data", "copy image1= " + issueObj.getIssueImageOneName());
+                            //Log.d("data", "copy image1= " + issueObj.getIssueImageOneName());
 
                             File sourceFilePathOne = new File(issueObj.getIssueImagePathOne(), issueObj.getIssueImageOneName());
                             File destFilePathOne = new File(root.getAbsolutePath() + "/project/", issueObj.getIssueImageOneName());
@@ -2422,10 +2460,10 @@ public class ProjectList extends BaseFragment {
                     if (!issueObj.getIssueImageTwoName().isEmpty()) {
                         if (issueObj.getIssueImageTwoName().equalsIgnoreCase("issueImageTwo")) {
                             issueObj.setIssueImageTwoName("issueImageTwo");
-                            Log.d("data", "copy image2= " + issueObj.getIssueImageTwoName());
+                            //Log.d("data", "copy image2= " + issueObj.getIssueImageTwoName());
 
                         } else {
-                            Log.d("data", "copy image2= " + issueObj.getIssueImageTwoName());
+                            //Log.d("data", "copy image2= " + issueObj.getIssueImageTwoName());
 
                             File sourceFilePathTwo = new File(issueObj.getIssueImagePathTwo(), issueObj.getIssueImageTwoName());
                             File destFilePathTwo = new File(root.getAbsolutePath() + "/project/", issueObj.getIssueImageTwoName());
@@ -2446,10 +2484,10 @@ public class ProjectList extends BaseFragment {
                     if (!issueObj.getIssueImageThreeName().isEmpty()) {
                         if (issueObj.getIssueImageThreeName().equalsIgnoreCase("issueImageThree")) {
                             issueObj.setIssueImageThreeName("issueImageThree");
-                            Log.d("data", "copy image2= " + issueObj.getIssueImageThreeName());
+                            //Log.d("data", "copy image2= " + issueObj.getIssueImageThreeName());
 
                         } else {
-                            Log.d("data", "copy image3= " + issueObj.getIssueImageThreeName());
+                            //Log.d("data", "copy image3= " + issueObj.getIssueImageThreeName());
 
                             File sourceFilePathThree = new File(issueObj.getIssueImagePathThree(), issueObj.getIssueImageThreeName());
                             File destFilePathThree = new File(root.getAbsolutePath() + "/project/", issueObj.getIssueImageThreeName());
@@ -2471,10 +2509,10 @@ public class ProjectList extends BaseFragment {
                     if (!issueObj.getIssueImageFourName().isEmpty()) {
                         if (issueObj.getIssueImageFourName().equalsIgnoreCase("issueImageFour")) {
                             issueObj.setIssueImageFourName("issueImageFour");
-                            Log.d("data", "copy image2= " + issueObj.getIssueImageFourName());
+                            //Log.d("data", "copy image2= " + issueObj.getIssueImageFourName());
 
                         } else {
-                            Log.d("data", "copy image3= " + issueObj.getIssueImageFourName());
+                            //Log.d("data", "copy image3= " + issueObj.getIssueImageFourName());
 
                             File sourceFilePathFour = new File(issueObj.getIssueImagePathFour(), issueObj.getIssueImageFourName());
                             File destFilePathFour = new File(root.getAbsolutePath() + "/project/", issueObj.getIssueImageFourName());
@@ -2496,10 +2534,10 @@ public class ProjectList extends BaseFragment {
                     if (!issueObj.getIssueImageFiveName().isEmpty()) {
                         if (issueObj.getIssueImageFiveName().equalsIgnoreCase("issueImageFive")) {
                             issueObj.setIssueImageFiveName("issueImageFive");
-                            Log.d("data", "copy image2= " + issueObj.getIssueImageFiveName());
+                            //Log.d("data", "copy image2= " + issueObj.getIssueImageFiveName());
 
                         } else {
-                            Log.d("data", "copy image3= " + issueObj.getIssueImageFiveName());
+                            //Log.d("data", "copy image3= " + issueObj.getIssueImageFiveName());
 
                             File sourceFilePathFive = new File(issueObj.getIssueImagePathThree(), issueObj.getIssueImageFiveName());
                             File destFilePathFive = new File(root.getAbsolutePath() + "/project/", issueObj.getIssueImageFiveName());
@@ -2525,7 +2563,7 @@ public class ProjectList extends BaseFragment {
         protected void onPostExecute(String result) {
             super.onPostExecute(result);
 
-            Log.d("data", "check");
+            //Log.d("data", "check");
             SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);
             String timeStamp = dateFormat.format(new Date());
             String zipFileName = projectName + ".zip";
@@ -2557,7 +2595,7 @@ public class ProjectList extends BaseFragment {
 
 
     private void shareFile(File file) {
-        Log.d("data", "gmail " + file);
+        //Log.d("data", "gmail " + file);
         Intent sharingIntent = new Intent(Intent.ACTION_SEND);
         // File filePath = new File(String.valueOf(file));
         //Uri uri = Uri.fromFile(file).normalizeScheme();
@@ -2592,7 +2630,7 @@ public class ProjectList extends BaseFragment {
 
 
         File projectDir = new File(root.getAbsolutePath() + "/project"); // it is my sub folder directory .. it can vary..
-        deleteUnZipFile(projectDir);
+       // deleteUnZipFile(projectDir);
     }
 
 

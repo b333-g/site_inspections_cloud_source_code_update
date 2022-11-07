@@ -1,13 +1,13 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 31
     defaultConfig {
         applicationId "com.construction_site_inspection"
-        minSdkVersion 17
-        versionCode 53
-        versionName "1.5"
-        targetSdkVersion 30
+        minSdkVersion 21
+        versionCode 60
+        versionName "1.6"
+        targetSdkVersion 31
         multiDexEnabled true
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }

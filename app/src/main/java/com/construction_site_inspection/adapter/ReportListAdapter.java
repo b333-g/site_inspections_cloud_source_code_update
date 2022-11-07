@@ -42,9 +42,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/**
- * Created by neha on 4/4/18.
- */
 
 public class ReportListAdapter extends ArrayAdapter<PdfReportInfo> {
 

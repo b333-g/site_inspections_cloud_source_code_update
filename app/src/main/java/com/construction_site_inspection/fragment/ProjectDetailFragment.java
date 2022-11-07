@@ -1149,8 +1149,10 @@ public class ProjectDetailFragment extends BaseFragment implements View.OnClickL
                         try {
                             File expFile = exportFile(fileIn, dscFile, i);
                             //File fileIn = new File(file);
-                            Uri u = Uri.fromFile(expFile);
+                            //Uri u = Uri.fromFile(expFile);
                             //Uri u = FileProvider.getUriForFile(getActivity(), getActivity().getApplicationContext().getPackageName() + ".provider", fileIn);
+                            Uri u = FileProvider.getUriForFile(getActivity(), getActivity().getApplicationContext().getPackageName() + ".provider", expFile);
+
                             uris.add(u);
                         } catch (IOException e) {
                             e.printStackTrace();

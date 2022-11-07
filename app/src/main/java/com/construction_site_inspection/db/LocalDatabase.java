@@ -1,5 +1,6 @@
 package com.construction_site_inspection.db;
 
+import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -134,18 +135,6 @@ public class LocalDatabase implements DatabaseField {
     }
 
     public void addProjectIssue(Issue obj) {
-        Log.d("data", "-------------------------------");
-
-        Log.d("data1234444", "" + obj.getProjectName() + " " + obj.getProjectId());
-        Log.d("data", "" + obj.getIssueTitle() + " " + obj.getIssueAssignTo());
-        Log.d("data", "" + obj.getIssueStatus() + " " + obj.getIssueCategory());
-        Log.d("data", "" + obj.getIssueDateRaised() + " " + obj.getIssueDateFix());
-        Log.d("data", "" + obj.getIssueImageOneName() + " " + obj.getIssueImageTwoName());
-        Log.d("data", "" + obj.getIssueImagePathOne() + " " + obj.getIssueImagePathTwo());
-        Log.d("data", "" + obj.getIssueDes());
-        Log.d("data", "-------------------------------");
-
-
         ContentValues values = new ContentValues();
         values.put(PROJECT_ID, obj.getProjectId());
         values.put(PROJECT_NAME, obj.getProjectName());
@@ -184,6 +173,7 @@ public class LocalDatabase implements DatabaseField {
 
 
     // Get Project info from database
+    @SuppressLint("Range")
     public List<Project> getProject() {
 
 
@@ -225,6 +215,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public int checkProjectCodeAndReturnId(String siteId) {
         int projectId = 0;
         String query = "SELECT _ID FROM PROJECT_INFO_TABLE WHERE PROJECT_SITE_ID  = '" + siteId + "'";
@@ -242,7 +233,8 @@ public class LocalDatabase implements DatabaseField {
         return projectId;
     }
 
-    public int checkIssueAlreadyExist(String checkIsssueID,String projectID) {
+    @SuppressLint("Range")
+    public int checkIssueAlreadyExist(String checkIsssueID, String projectID) {
         int issueID = 0;
         String query = "SELECT ISSUE_ID FROM ISSUE_INFO_TABLE WHERE ISSUE_ID  " +
                 "= '" + checkIsssueID + "' AND  PROJECT_ID = '" + projectID + "'";
@@ -261,6 +253,7 @@ public class LocalDatabase implements DatabaseField {
 
 
     // Get Project info from database
+    @SuppressLint("Range")
     public List<Project> getProjectById(int projectId) {
 
 
@@ -293,6 +286,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public List<Issue> getIssue(int projectId) {
         List<Issue> issueList = new ArrayList<>();
         // Cursor cursor = database.rawQuery("Select * from " + ISSUE_INFO_TABLE, null);
@@ -343,6 +337,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public Issue getIssueByIssueId(int issueId) {
         Issue obj = null;
         try {
@@ -402,6 +397,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public List<Issue> getAllIssue() {
 
         List<Issue> issueList = new ArrayList<>();
@@ -451,6 +447,7 @@ public class LocalDatabase implements DatabaseField {
         return issueList;
     }
 
+    @SuppressLint("Range")
     public List<Issue> getIssueTitle() {
         List<Issue> issueList = new ArrayList<>();
         // Cursor cursor = database.rawQuery("Select * from " + ISSUE_INFO_TABLE, null);
@@ -471,6 +468,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public List<Issue> getAllFilteredIssue(FragmentActivity activity, String statusType, String assignTo, int projectId, String categoryType) {
         Log.d("data", "database" + "type = " + statusType + " project name = " + assignTo + " category = " + categoryType);
         List<Issue> issueList = new ArrayList<>();
@@ -526,6 +524,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public List<Issue> getIssueListForGenZipFile(int projectId, String assignToStr, String startDate, String endDate, String statusType) {
 
         Log.d("data", "filter issue zip " + "projectId = " + projectId + " assignTo = " + assignToStr + " start = " + startDate + " end = " + endDate + " status " + statusType);
@@ -599,6 +598,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public List<Issue> getIssueListForReport(FragmentActivity activity, GenerateReportParameters grp) {
 
         Log.d("data", "reprot " + grp.getProjectName() + " " + grp.getIssueStatus() + " " + grp.getAssignTo());
@@ -734,6 +734,7 @@ public class LocalDatabase implements DatabaseField {
 */
 
 
+    @SuppressLint("Range")
     public List<Issue> getAssignToFromIssueTable() {
 
         List<Issue> assignToList = new ArrayList<>();
@@ -965,6 +966,7 @@ public class LocalDatabase implements DatabaseField {
 
 
     // Get Tag info from database
+    @SuppressLint("Range")
     public List<ManageTag> getTag() {
 
         List<ManageTag> manageTagsList = new ArrayList<>();
@@ -1041,6 +1043,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
     // Get Tag info from database
+    @SuppressLint("Range")
     public List<ManageStatus> getStatus() {
 
         List<ManageStatus> manageStatusList = new ArrayList<>();
@@ -1115,6 +1118,7 @@ public class LocalDatabase implements DatabaseField {
 
 
     // Get Pdf Report Info info from database
+    @SuppressLint("Range")
     public List<PdfReportInfo> getPdfReportInfo() {
         List<PdfReportInfo> pdfReportInfoList = new ArrayList<>();
         String sql = "SELECT * FROM PDF_REPORT_TABLE ORDER BY REPORT_ID DESC";
@@ -1136,6 +1140,7 @@ public class LocalDatabase implements DatabaseField {
         return pdfReportInfoList;
     }
 
+    @SuppressLint("Range")
     public List<ZipFile> getZipFileList() {
 
         List<ZipFile> zipFileList = new ArrayList<>();
@@ -1199,6 +1204,7 @@ public class LocalDatabase implements DatabaseField {
     }
 
 
+    @SuppressLint("Range")
     public int getMaxIssueOrderId(int projectId) {
         int issueOrderId = 0;
         try {

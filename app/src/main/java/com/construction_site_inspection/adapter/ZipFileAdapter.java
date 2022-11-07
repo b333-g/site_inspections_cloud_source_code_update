@@ -7,6 +7,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -90,6 +92,14 @@ public class ZipFileAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             String issueCreateDate= Util.changeDateWithFormat(obj.getLabelDateFormat(),zipInfoList.get(position).getZipFileDate());
             viewHolder.textViewZipFileName.setText(zipInfoList.get(position).getZipFileName());
             viewHolder.textViewZipDate.setText(issueCreateDate);
+            if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
+                // Do something for lollipop and above versions
+                viewHolder.llContextMenu.setVisibility(View.INVISIBLE);
+            } else{
+                // do something for phones running an SDK before lollipop
+                viewHolder.llContextMenu.setVisibility(View.VISIBLE);
+
+            }
             viewHolder.llContextMenu.setOnClickListener(new View.OnClickListener() { // Set onClick listener on view
                 @Override
                 public void onClick(View view) {

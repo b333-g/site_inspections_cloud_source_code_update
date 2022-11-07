@@ -189,7 +189,7 @@
                     android:layout_weight="1"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:paddingTop="@dimen/margin_left_right_10dp"
+                    android:paddingTop="@dimen/pending_small"
                     tools:ignore="NestedWeights">
 
 

@@ -653,22 +653,26 @@ public class FragmentIssue extends BaseFragment {
                     //convert from paths to Android friendly Parcelable Uri's
                     for (int i = 0; i < filePaths.size(); i++) {
                         String file = filePaths.get(i);
+                        Log.d("file path ",file);
                         // copy internal file to the external storage of the device
 //                        String dstPath = Environment.getExternalStorageDirectory() + "/Audit_Assistant/";
                         String dstPath =getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES).toString() + "/Audit_Assistant/";
+                        Log.d("dstPath path ",dstPath);
                         File fileIn = new File(file);
                         File dscFile = new File(dstPath);
                         try {
                             File expFile = exportFile(fileIn, dscFile, i);
                             //File fileIn = new File(file);
-                            Uri u = Uri.fromFile(expFile);
+                           // Uri u = Uri.fromFile(expFile);
                             //Uri u = FileProvider.getUriForFile(getActivity(), getActivity().getApplicationContext().getPackageName() + ".provider", fileIn);
+                            Uri u = FileProvider.getUriForFile(getActivity(), getActivity().getApplicationContext().getPackageName() + ".provider", expFile);
                             uris.add(u);
                         } catch (IOException e) {
                             e.printStackTrace();
                         }
                     }
                     emailIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+
 
                     try {
                         startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
@@ -679,7 +683,6 @@ public class FragmentIssue extends BaseFragment {
                         }
                     }
 
-//                    startActivityForResult(Intent.createChooser(emailIntent, getString(R.string.send_mail)), 007);
 
 
                 }
