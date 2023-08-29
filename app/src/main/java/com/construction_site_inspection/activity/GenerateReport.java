@@ -1,6 +1,7 @@
 package com.construction_site_inspection.activity;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -30,6 +31,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
 
 import com.construction_site_inspection.adapter.GeneralAdapter;
 import com.construction_site_inspection.custom.multiselectiondialog.MultiSelectDialog;
@@ -228,6 +230,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     String setProjectNameOnSpinner = "";
 
     private static final int PERMISSION_REQUEST_CODE = 1;
+    private static final int PERMISSION_REQUEST_CODE_33 = 2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -3597,23 +3600,48 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                 startActivityForResult(intent, 2296);
                 e.printStackTrace();
             }
-        } else*/ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                    || checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+        } else*/
 
-                requestPermissions(new String[]
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+            ) {
+
+                ActivityCompat.requestPermissions((Activity) this, new String[]
                                 {
                                         Manifest.permission.CAMERA,
+                                        Manifest.permission.READ_MEDIA_IMAGES,
                                         Manifest.permission.WRITE_EXTERNAL_STORAGE,
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
-                        PERMISSION_REQUEST_CODE);
+                        PERMISSION_REQUEST_CODE_33);
+                generateReportBtnClicked();
 
-
-                // loadProjectImage();
             } else {
                 generateReportBtnClicked();
+            }
+
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                    requestPermissions(new String[]
+                                    {
+                                            Manifest.permission.CAMERA,
+                                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                                    },
+                            PERMISSION_REQUEST_CODE);
+
+
+                    // loadProjectImage();
+                } else {
+                    generateReportBtnClicked();
+                }
             }
         }
     }
@@ -3621,11 +3649,22 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
 
         switch (requestCode) {
+            case PERMISSION_REQUEST_CODE_33:
+                if (grantResults.length > 0 &&
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[3] == PackageManager.PERMISSION_GRANTED) {
+                    generateReportBtnClicked();
+
+                } else {
+                }
+                break;
             case PERMISSION_REQUEST_CODE:
                 if (grantResults.length > 0 &&
-                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2]== PackageManager.PERMISSION_GRANTED) {
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED) {
                     generateReportBtnClicked();
 
                 } else {

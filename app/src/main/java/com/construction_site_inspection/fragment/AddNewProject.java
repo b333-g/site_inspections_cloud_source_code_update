@@ -1,9 +1,10 @@
 package com.construction_site_inspection.fragment;
 
 
+import static android.app.Activity.RESULT_OK;
+
 import android.Manifest;
 import android.app.Activity;
-
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
@@ -15,16 +16,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import com.google.android.material.textfield.TextInputLayout;
-
-import androidx.core.content.ContextCompat;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.core.content.FileProvider;
-
-import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.TextWatcher;
@@ -46,6 +37,20 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.FileProvider;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+
+import com.construction_site_inspection.R;
+import com.construction_site_inspection.app.Constant;
+import com.construction_site_inspection.db.LocalDatabase;
+import com.construction_site_inspection.model.GeneralCustomization;
+import com.construction_site_inspection.model.Project;
+import com.construction_site_inspection.util.PlaceArrayAdapter;
+import com.construction_site_inspection.util.Util;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.PendingResult;
@@ -55,13 +60,7 @@ import com.google.android.gms.location.places.PlaceBuffer;
 import com.google.android.gms.location.places.Places;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
-import com.construction_site_inspection.R;
-import com.construction_site_inspection.app.Constant;
-import com.construction_site_inspection.db.LocalDatabase;
-import com.construction_site_inspection.model.GeneralCustomization;
-import com.construction_site_inspection.model.Project;
-import com.construction_site_inspection.util.PlaceArrayAdapter;
-import com.construction_site_inspection.util.Util;
+import com.google.android.material.textfield.TextInputLayout;
 import com.theartofdev.edmodo.cropper.CropImage;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 
@@ -79,8 +78,6 @@ import java.util.Locale;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
-import static android.app.Activity.RESULT_OK;
-
 public class AddNewProject extends BaseFragment implements View.OnClickListener,
         GoogleApiClient.OnConnectionFailedListener,
         GoogleApiClient.ConnectionCallbacks {
@@ -88,9 +85,9 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     @BindView(R.id.imageView_ProjectImage)
     ImageView imageViewProjectImage;
 
-   /* @BindView(R.id.imageView_Calender)
-    ImageView imageViewCalender;
-*/
+    /* @BindView(R.id.imageView_Calender)
+     ImageView imageViewCalender;
+ */
     @BindView(R.id.editText_ProjectName)
     EditText editTextProjectName;
 
@@ -122,11 +119,11 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     LinearLayout llBackAddNewProject;
 
 
-    TextView errorProjectName,errorProjectLocation,errorProjectCode,errorProjectDes;
-    TextInputLayout inputTypeProjectLocation,inputTypeProjectCode,inputTypeProjectDes;
+    TextView errorProjectName, errorProjectLocation, errorProjectCode, errorProjectDes;
+    TextInputLayout inputTypeProjectLocation, inputTypeProjectCode, inputTypeProjectDes;
     public static TextView textViewDateLabel;
 
-    String captureType="";
+    String captureType = "";
 
     String userImageUrl = "";
     int REQUEST_CAMERA = 0, SELECT_FILE = 1;
@@ -140,19 +137,20 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     protected int LOAD_IMAGE_CAMERA = 0, CROP_IMAGE = 1, LOAD_IMAGE_GALLARY = 2;
 
     Uri path;
-    Intent CamIntent, GalIntent, CropIntent ;
+    Intent CamIntent, GalIntent, CropIntent;
     private static final int PERMISSION_REQUEST_CODE = 1;
+    private static final int PERMISSION_REQUEST_CODE_33 = 2;
     Bitmap bitMap;
     View view;
-    Calendar calendar ;
-    DatePickerDialog datePickerDialog ;
-    int Year, Month, Day ;
-    String selectedtime="";
-    String selectedtimetosend="";
-    String selecteddate="";
-    TextView textViewCount,textViewCountProjectName,textViewCountProjectCode;
+    Calendar calendar;
+    DatePickerDialog datePickerDialog;
+    int Year, Month, Day;
+    String selectedtime = "";
+    String selectedtimetosend = "";
+    String selecteddate = "";
+    TextView textViewCount, textViewCountProjectName, textViewCountProjectCode;
     GeneralCustomization generalCustomization;
-    String imageFileName="projectImage";
+    String imageFileName = "projectImage";
 
     private int GOOGLE_API_CLIENT_ID = 0;
     private AutoCompleteTextView mAutocompleteTextView;
@@ -160,13 +158,13 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     private PlaceArrayAdapter mPlaceArrayAdapter;
     private LatLngBounds BOUNDS_MOUNTAIN_VIEW = new LatLngBounds(
             new LatLng(37.398160, -122.180831), new LatLng(37.430610, -121.972090));
-    public static String projectInsert="no";
-    String imagePath="";
+    public static String projectInsert = "no";
+    String imagePath = "";
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-       Util.hideSoftKeyBoard(getActivity());
+        Util.hideSoftKeyBoard(getActivity());
     }
 
     @Nullable
@@ -175,9 +173,9 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         setHasOptionsMenu(true);
         view = LayoutInflater.from(container.getContext())
                 .inflate(R.layout.add_new_project, container, false);
-        Util.hideSoftKeyBoard(getActivity(),view);
+        Util.hideSoftKeyBoard(getActivity(), view);
         ButterKnife.bind(getActivity(), view);
-      //  Util.hideKeyBoard(getActivity());
+        //  Util.hideKeyBoard(getActivity());
 
         return view;
     }
@@ -186,32 +184,32 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         imageViewProjectImage = (ImageView) view.findViewById(R.id.imageView_ProjectImage);
-       // buttonAddProjectDB = (Button) view.findViewById(R.id.buttonAddProjectDB);
-        imageViewGallery=(LinearLayout) view.findViewById(R.id.fabGalleryImage);
-        imageViewCamera=(LinearLayout)view.findViewById(R.id.fabCaptureImage);
-        editTextProjectName=(EditText)view.findViewById(R.id.editText_ProjectName);
-      //  imageViewCalender=(ImageView)view.findViewById(R.id.imageView_Calender);
-        textViewProjectCreatDate=(TextView) view.findViewById(R.id.editText_ProjectCreationDate);
-        editTextProjectDis=(EditText) view.findViewById(R.id.editText_ProjectDescription);
-        editText_ProjectLocation=(EditText) view.findViewById(R.id.editText_ProjectLocation);
-        editTextProjectSiteId=(EditText) view.findViewById(R.id.editText_ProjectSiteId);
-        textViewDateLabel=(TextView)view.findViewById(R.id.textViewDateLabel);
-        llAddProjectDb=(LinearLayout) view.findViewById(R.id.ll_AddProjectDb);
-        llBackAddNewProject=(LinearLayout) view.findViewById(R.id.ll_BackAddNewProject);
+        // buttonAddProjectDB = (Button) view.findViewById(R.id.buttonAddProjectDB);
+        imageViewGallery = (LinearLayout) view.findViewById(R.id.fabGalleryImage);
+        imageViewCamera = (LinearLayout) view.findViewById(R.id.fabCaptureImage);
+        editTextProjectName = (EditText) view.findViewById(R.id.editText_ProjectName);
+        //  imageViewCalender=(ImageView)view.findViewById(R.id.imageView_Calender);
+        textViewProjectCreatDate = (TextView) view.findViewById(R.id.editText_ProjectCreationDate);
+        editTextProjectDis = (EditText) view.findViewById(R.id.editText_ProjectDescription);
+        editText_ProjectLocation = (EditText) view.findViewById(R.id.editText_ProjectLocation);
+        editTextProjectSiteId = (EditText) view.findViewById(R.id.editText_ProjectSiteId);
+        textViewDateLabel = (TextView) view.findViewById(R.id.textViewDateLabel);
+        llAddProjectDb = (LinearLayout) view.findViewById(R.id.ll_AddProjectDb);
+        llBackAddNewProject = (LinearLayout) view.findViewById(R.id.ll_BackAddNewProject);
 
 
-        errorProjectName=(TextView)view.findViewById(R.id.errorProjectName);
-        errorProjectLocation=(TextView)view.findViewById(R.id.errorProjectLocation);
-        errorProjectCode=(TextView)view.findViewById(R.id.errorProjectCode);
-        errorProjectDes=(TextView)view.findViewById(R.id.errorProjectDes);
+        errorProjectName = (TextView) view.findViewById(R.id.errorProjectName);
+        errorProjectLocation = (TextView) view.findViewById(R.id.errorProjectLocation);
+        errorProjectCode = (TextView) view.findViewById(R.id.errorProjectCode);
+        errorProjectDes = (TextView) view.findViewById(R.id.errorProjectDes);
 
-        inputTypeProjectName=(TextInputLayout)view.findViewById(R.id.inputTypeProjectName);
-        inputTypeProjectLocation=(TextInputLayout)view.findViewById(R.id.location);
-        inputTypeProjectCode=(TextInputLayout)view.findViewById(R.id.inputTypeSiteId);
-        inputTypeProjectDes=(TextInputLayout)view.findViewById(R.id.inputTypeProjectDes);
-        textViewCount=(TextView)view.findViewById(R.id.textView_Count);
-        textViewCountProjectName=(TextView)view.findViewById(R.id.textView_CountProjectName);
-        textViewCountProjectCode=(TextView)view.findViewById(R.id.textView_CountProjectCode);
+        inputTypeProjectName = (TextInputLayout) view.findViewById(R.id.inputTypeProjectName);
+        inputTypeProjectLocation = (TextInputLayout) view.findViewById(R.id.location);
+        inputTypeProjectCode = (TextInputLayout) view.findViewById(R.id.inputTypeSiteId);
+        inputTypeProjectDes = (TextInputLayout) view.findViewById(R.id.inputTypeProjectDes);
+        textViewCount = (TextView) view.findViewById(R.id.textView_Count);
+        textViewCountProjectName = (TextView) view.findViewById(R.id.textView_CountProjectName);
+        textViewCountProjectCode = (TextView) view.findViewById(R.id.textView_CountProjectCode);
 
         llAddProjectDb.setOnClickListener(this);
         imageViewGallery.setOnClickListener(this);
@@ -219,15 +217,15 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         textViewProjectCreatDate.setOnClickListener(this);
         llBackAddNewProject.setOnClickListener(this);
 
-        generalCustomization=new GeneralCustomization();
-        generalCustomization=Util.getIssueLable(getActivity());
-      //  textViewDateLabel.setText(obj.getLabelRasidDate());
-        String projectCreationDate= Util.getCurrentDate(generalCustomization.getLabelDateFormat());
-       // String date=Util.getDate(projectCreationDate,obj.getLabelDateFormat());
+        generalCustomization = new GeneralCustomization();
+        generalCustomization = Util.getIssueLable(getActivity());
+        //  textViewDateLabel.setText(obj.getLabelRasidDate());
+        String projectCreationDate = Util.getCurrentDate(generalCustomization.getLabelDateFormat());
+        // String date=Util.getDate(projectCreationDate,obj.getLabelDateFormat());
         textViewProjectCreatDate.setText(projectCreationDate);
 
         editTextProjectName.addTextChangedListener(new MyTextWatcher(editTextProjectName));
-     //   mAutocompleteTextView.addTextChangedListener(new MyTextWatcher(mAutocompleteTextView));
+        //   mAutocompleteTextView.addTextChangedListener(new MyTextWatcher(mAutocompleteTextView));
         editTextProjectSiteId.addTextChangedListener(new MyTextWatcher(editTextProjectSiteId));
         editTextProjectDis.addTextChangedListener(new MyTextWatcher(editTextProjectDis));
         commentChCount(editTextProjectDis);
@@ -239,29 +237,29 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
     private void projectNameChCount(final EditText editTextProjectName) {
-        editTextProjectName.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Constant.charCountProjectName)});
+        editTextProjectName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCountProjectName)});
         editTextProjectName.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 int length = editTextProjectName.length();
                 String charCount = String.valueOf(length);
-                Log.e("count",""+charCount);
+                Log.e("count", "" + charCount);
                 textViewCountProjectName.setText(charCount);
-                if (s.length() > 0){
+                if (s.length() > 0) {
                     // position the text type in the left top corner
                     editTextProjectName.setGravity(Gravity.LEFT | Gravity.TOP);
-                }else{
+                } else {
                     // no text entered. Center the hint text.
                     editTextProjectName.setGravity(Gravity.CENTER);
                 }
-                int c=Integer.parseInt(charCount);
-                if(c == Constant.charCount){
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCount) {
                     textViewCountProjectName.setTextColor(Color.parseColor("#FF0000"));
-                }
-                else{
+                } else {
                 }
             }
 
@@ -276,30 +274,30 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
 
     private void commentChCount(final EditText comment) {
 
-        comment.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Constant.charCount)});
+        comment.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCount)});
         comment.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 int length = comment.length();
                 String charCount = String.valueOf(length);
-                Log.e("count",""+charCount);
+                Log.e("count", "" + charCount);
                 textViewCount.setText(charCount);
-                if (s.length() > 0){
+                if (s.length() > 0) {
                     // position the text type in the left top corner
                     comment.setGravity(Gravity.LEFT | Gravity.TOP);
-                }else{
+                } else {
                     // no text entered. Center the hint text.
                     comment.setGravity(Gravity.CENTER);
                 }
-                int c=Integer.parseInt(charCount);
-                if(c == Constant.charCount){
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCount) {
                     textViewCount.setTextColor(Color.parseColor("#FF0000"));
 
-                }
-                else{
+                } else {
                 }
             }
 
@@ -313,30 +311,30 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
 
     private void projectCodeChCount(final EditText projectCode) {
 
-        projectCode.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Constant.charCountProjectCode)});
+        projectCode.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Constant.charCountProjectCode)});
         projectCode.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 int length = projectCode.length();
                 String charCount = String.valueOf(length);
-                Log.e("count",""+charCount);
+                Log.e("count", "" + charCount);
                 textViewCountProjectCode.setText(charCount);
-                if (s.length() > 0){
+                if (s.length() > 0) {
                     // position the text type in the left top corner
                     projectCode.setGravity(Gravity.LEFT | Gravity.TOP);
-                }else{
+                } else {
                     // no text entered. Center the hint text.
                     projectCode.setGravity(Gravity.CENTER);
                 }
-                int c=Integer.parseInt(charCount);
-                if(c == Constant.charCount){
+                int c = Integer.parseInt(charCount);
+                if (c == Constant.charCount) {
                     textViewCountProjectCode.setTextColor(Color.parseColor("#FF0000"));
 
-                }
-                else{
+                } else {
                 }
             }
 
@@ -387,11 +385,8 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
-      //  getActivity().getMenuInflater().inflate(R.menu.menu_add_new_project, menu);
+        //  getActivity().getMenuInflater().inflate(R.menu.menu_add_new_project, menu);
     }
-
-
-
 
 
     @Override
@@ -404,6 +399,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                 return super.onOptionsItemSelected(item);
         }
     }
+
     /**
      * Validating form
      */
@@ -419,34 +415,34 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             return;
         }
 
-        boolean val=uniqueProjectCode();
-        if(val==true){
+        boolean val = uniqueProjectCode();
+        if (val == true) {
 
-        }else{
-            Toast.makeText(getActivity(), ""+getString(R.string.successfully_inserted), Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(getActivity(), "" + getString(R.string.successfully_inserted), Toast.LENGTH_SHORT).show();
             storeProjectInfoInDB();
         }
     }
 
     private boolean uniqueProjectCode() {
         boolean codeExist = LocalDatabase.getInstance().checkProjectCode(editTextProjectSiteId.getText().toString());
-             if(codeExist==true){
-                 errorProjectCode.setText(getString(R.string.err_msg_project_code_exist));
-                 // requestFocus(editTextProjectSiteId);
-                 editTextProjectSiteId.setGravity(Gravity.LEFT);
-                 return true;
-             }else{
-                 errorProjectCode.setText("");
-                 inputTypeProjectCode.setErrorEnabled(false);
-                 editTextProjectSiteId.setGravity(Gravity.LEFT);
-                 return false;
-             }
+        if (codeExist == true) {
+            errorProjectCode.setText(getString(R.string.err_msg_project_code_exist));
+            // requestFocus(editTextProjectSiteId);
+            editTextProjectSiteId.setGravity(Gravity.LEFT);
+            return true;
+        } else {
+            errorProjectCode.setText("");
+            inputTypeProjectCode.setErrorEnabled(false);
+            editTextProjectSiteId.setGravity(Gravity.LEFT);
+            return false;
+        }
     }
 
     private boolean validateProjectName() {
         if (editTextProjectName.getText().toString().trim().isEmpty()) {
             errorProjectName.setText(getString(R.string.err_msg_project_name));
-          //  requestFocus(editTextProjectName);
+            //  requestFocus(editTextProjectName);
             editTextProjectName.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -478,7 +474,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     private boolean validateProjectCode() {
         if (editTextProjectSiteId.getText().toString().isEmpty()) {
             errorProjectCode.setText(getString(R.string.err_msg_project_code));
-           // requestFocus(editTextProjectSiteId);
+            // requestFocus(editTextProjectSiteId);
             editTextProjectSiteId.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -517,7 +513,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     public String getImageStorePath() {
         ContextWrapper cw = new ContextWrapper(getActivity());
         File directory = cw.getDir("imageDir", Context.MODE_PRIVATE);
-        File file = new File(directory,System.currentTimeMillis() + ".png");
+        File file = new File(directory, System.currentTimeMillis() + ".png");
         Uri imgUri = Uri.fromFile(file);
         imagePath = file.getAbsolutePath();
         return imagePath;
@@ -545,13 +541,12 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                     break;
 
                 case R.id.autoCompleteTextViewProjectLocation:
-                   // validateProjectLocation();
+                    // validateProjectLocation();
                     break;
 
                 case R.id.editText_ProjectSiteId:
                     validateProjectCode();
                     break;
-
 
 
                 case R.id.editText_ProjectDescription:
@@ -595,62 +590,72 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                 startActivityForResult(intent, 2296);
                 e.printStackTrace();
             }
-        } else */if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (getActivity().checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+        } else */
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+            ) {
 
-                requestPermissions(new String[]
+                ActivityCompat.requestPermissions((Activity) getContext(), new String[]
                                 {
                                         Manifest.permission.CAMERA,
+                                        Manifest.permission.READ_MEDIA_IMAGES,
                                         Manifest.permission.WRITE_EXTERNAL_STORAGE,
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
-                        PERMISSION_REQUEST_CODE);
+                        PERMISSION_REQUEST_CODE_33);
+                loadProjectImage();
 
-
-               // loadProjectImage();
             } else {
                 loadProjectImage();
             }
-        }
-    }
-/*
-    //Run time permission
-    // is a public method that is used to request permissions. We can ask for multiple permissions by passing a string array of permissions.
-    private void requestPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (getActivity().checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
-                requestPermissions(new String[]
-                                {
-                                        Manifest.permission.CAMERA,
-                                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                                        Manifest.permission.READ_EXTERNAL_STORAGE,
-                                },
-                        PERMISSION_REQUEST_CODE);
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (getActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                        || getActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                        || getActivity().checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                    requestPermissions(new String[]
+                                    {
+                                            Manifest.permission.CAMERA,
+                                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                                    },
+                            PERMISSION_REQUEST_CODE);
 
 
-               // loadProjectImage();
-            } else {
-                loadProjectImage();
+                    // loadProjectImage();
+                } else {
+                    loadProjectImage();
+                }
             }
         }
     }
-*/
 
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
 
         switch (requestCode) {
+            case PERMISSION_REQUEST_CODE_33:
+                if (grantResults.length > 0 &&
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[3] == PackageManager.PERMISSION_GRANTED) {
+                    loadProjectImage();
+
+                } else {
+                }
+                break;
             case PERMISSION_REQUEST_CODE:
                 if (grantResults.length > 0 &&
-                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2]== PackageManager.PERMISSION_GRANTED) {
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED) {
                     loadProjectImage();
 
                 } else {
@@ -663,19 +668,15 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
     private void loadProjectImage() {
-                if (captureType.equals("camera")) {
-                    userChoosenTask = "Take Photo";
-                    cameraIntent();
-
-                }
-                if (captureType.equals("gallery")) {
-                    userChoosenTask = "Choose from Library";
-                    galleryIntent();
-
-                }
+        if (captureType.equals("camera")) {
+            userChoosenTask = "Take Photo";
+            cameraIntent();
+        }
+        if (captureType.equals("gallery")) {
+            userChoosenTask = "Choose from Library";
+            galleryIntent();
+        }
     }
-
-
 
 
     private void galleryIntent() {
@@ -688,9 +689,9 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
 
     private void cameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-         picUri = getOutputPhotoFile();//Uri.fromFile(getOutputPhotoFile());
-         //tempUri=picUri;
-         intent.putExtra(MediaStore.EXTRA_OUTPUT, picUri);
+        picUri = getOutputPhotoFile();//Uri.fromFile(getOutputPhotoFile());
+        //tempUri=picUri;
+        intent.putExtra(MediaStore.EXTRA_OUTPUT, picUri);
         //intent.putExtra("URI", picUri);
         startActivityForResult(intent, REQUEST_CAMERA);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
@@ -701,7 +702,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         String timeStamp = new SimpleDateFormat("yyyMMdd_HHmmss", Locale.US).format(new Date());
         File directory = new File(Environment.getExternalStoragePublicDirectory(
                 Environment.DIRECTORY_PICTURES), "Site Inspection");
-       tempUri=directory.getPath();
+        tempUri = directory.getPath();
         if (!directory.exists()) {
             if (!directory.mkdirs()) {
                 Log.e("getOutputPhotoFile", "Failed to create storage directory.");
@@ -731,7 +732,14 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
-            if(requestCode==SELECT_FILE){
+            if (requestCode == SELECT_FILE) {
+                if (data != null) {
+                    Uri uri = data.getData();
+                    CropImage.activity(uri).start(getContext(), this);
+                    onSelectFromGalleryResult(data);
+                }
+            }
+            if (requestCode == 2) {
                 if (data != null) {
                     Uri uri = data.getData();
                     CropImage.activity(uri).start(getContext(), this);
@@ -742,14 +750,14 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                 CropImage.activity(picUri).start(getContext(), this);
             }
 
-            if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE){
+            if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
                 CropImage.ActivityResult result = CropImage.getActivityResult(data);
                 if (resultCode == RESULT_OK) {
                     Uri resultUri = result.getUri();
                     File file = new File(resultUri.getPath());
                     String fileName = file.getName();
                     try {
-                       bitMap = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), resultUri);
+                        bitMap = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), resultUri);
                         showImagePreview(bitMap);
                     } catch (IOException e) {
                         e.printStackTrace();
@@ -763,8 +771,8 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
     private void onCaptureImageResult(Intent data) {
-        path =picUri;
-       // CropImage.activity(path).start(getContext(), this);
+        path = picUri;
+        // CropImage.activity(path).start(getContext(), this);
         //Log.d("data","capture path= "+destination);
         //showImagePreview(thumbnail);
     }
@@ -790,11 +798,11 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd'T'HHmmss");
         String timeStamp = dateFormat.format(new Date());
         imageFileName = "picture_" + timeStamp + ".jpg";
-       // final Bitmap b = getScaledBitmap(bm, 240, 210);
+        // final Bitmap b = getScaledBitmap(bm, 240, 210);
         Log.e("data", "front image");
-       // String bitmap = bitmapToBase64(b);
+        // String bitmap = bitmapToBase64(b);
         imageViewProjectImage.setImageBitmap(bm);
-      //  byteArrayImage = bitmapToByte(bm);
+        //  byteArrayImage = bitmapToByte(bm);
     }
 
     private String bitmapToBase64(Bitmap bitmap) {
@@ -844,28 +852,26 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         // TODO Auto-generated method stub
         // Toast.makeText(getActivity(), "FRAGMENT: onResume", Toast.LENGTH_SHORT).show();
         super.onResume();
-        Log.d("data","on resume call add new project");
-        generalCustomization=new GeneralCustomization();
-        generalCustomization=Util.getIssueLable(getActivity());
+        Log.d("data", "on resume call add new project");
+        generalCustomization = new GeneralCustomization();
+        generalCustomization = Util.getIssueLable(getActivity());
         //textViewDateLabel.setText(obj.getLabelRasidDate());
-        String projectCreationDate= Util.getCurrentDate(generalCustomization.getLabelDateFormat());
+        String projectCreationDate = Util.getCurrentDate(generalCustomization.getLabelDateFormat());
         textViewProjectCreatDate.setText(projectCreationDate);
     }
-
-
 
 
     @Override
     public void onStart() {
         super.onStart();
 
-        try{
+        try {
             mGoogleApiClient = new GoogleApiClient.Builder(getActivity())
                     .addApi(Places.GEO_DATA_API)
                     .enableAutoManage(getActivity(), GOOGLE_API_CLIENT_ID, this)
                     .addConnectionCallbacks(this)
                     .build();
-            mAutocompleteTextView = (AutoCompleteTextView)view.findViewById(R.id
+            mAutocompleteTextView = (AutoCompleteTextView) view.findViewById(R.id
                     .autoCompleteTextViewProjectLocation);
             mAutocompleteTextView.setThreshold(3);
 
@@ -874,7 +880,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                     BOUNDS_MOUNTAIN_VIEW, null);
             mAutocompleteTextView.setAdapter(mPlaceArrayAdapter);
 
-        }catch(Exception e){
+        } catch (Exception e) {
 
         }
 
@@ -882,13 +888,10 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
 
-
-
-
     @Override
     public void onClick(View view) {
-        if(view==imageViewGallery){
-            captureType="gallery";
+        if (view == imageViewGallery) {
+            captureType = "gallery";
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 requestPermission();
             } else {
@@ -901,8 +904,8 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             //GetImageFromGallery();
         }
 
-        if(view==imageViewCamera){
-            captureType="camera";
+        if (view == imageViewCamera) {
+            captureType = "camera";
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 requestPermission();
             } else {
@@ -912,7 +915,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         }
 
 
-        if(view==textViewProjectCreatDate){
+        if (view == textViewProjectCreatDate) {
             calendar = Calendar.getInstance();
             Year = calendar.get(Calendar.YEAR);
             Month = calendar.get(Calendar.MONTH);
@@ -920,11 +923,11 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             dateSet();
         }
 
-        if(view==llAddProjectDb){
+        if (view == llAddProjectDb) {
             submitForm();
         }
 
-        if(view==llBackAddNewProject){
+        if (view == llBackAddNewProject) {
             Util.hideKeyBoard(getActivity());
             if (getActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
                 getActivity().getSupportFragmentManager().popBackStackImmediate();
@@ -945,8 +948,8 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                 Calendar calendar = Calendar.getInstance();
                 calendar.set(year, monthOfYear, dayOfMonth);
 
-               // selecteddate = dayOfMonth + "-" + (monthOfYear + 1) + "-" + year;
-                String date=Util.changeDatePickerDateFormat(calendar.getTime(),generalCustomization.getLabelDateFormat());
+                // selecteddate = dayOfMonth + "-" + (monthOfYear + 1) + "-" + year;
+                String date = Util.changeDatePickerDateFormat(calendar.getTime(), generalCustomization.getLabelDateFormat());
 
                 textViewProjectCreatDate.setText(date);
 
@@ -959,14 +962,14 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             dpd.show(activity.getFragmentManager(), "Datepickerdialog");
 
         } catch (Exception e) {
-           // Toast.makeText(getContext(), "" + e.toString(), Toast.LENGTH_LONG).show();
+            // Toast.makeText(getContext(), "" + e.toString(), Toast.LENGTH_LONG).show();
         }
     }
 
     public Uri setImageUri() {
         ContextWrapper cw = new ContextWrapper(getActivity());
         File directory = cw.getDir("imageDir", Context.MODE_PRIVATE);
-        File file = new File(directory,System.currentTimeMillis() + ".png");
+        File file = new File(directory, System.currentTimeMillis() + ".png");
         Uri imgUri = Uri.fromFile(file);
         imagePath = file.getAbsolutePath();
         return imgUri;
@@ -974,20 +977,20 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
 
     private void storeProjectInfoInDB() {
 
-        boolean val=uniqueProjectCode();
-        if(val==true){
+        boolean val = uniqueProjectCode();
+        if (val == true) {
 
-        }else{
+        } else {
             // Get image storage path
-            String imageStorePath=Util.getImageStorePath(getActivity(),generalCustomization.getInternalPath(),imageFileName);
-            Log.d("data",""+imageStorePath);
+            String imageStorePath = Util.getImageStorePath(getActivity(), generalCustomization.getInternalPath(), imageFileName);
+            Log.d("data", "" + imageStorePath);
             File dir = new File(imageStorePath);
             System.out.println(dir.toString());
-            if(!dir.exists()){
+            if (!dir.exists()) {
                 dir.mkdirs();
-                storeImage(dir,imageStorePath);
-            }else{
-                storeImage(dir,imageStorePath);
+                storeImage(dir, imageStorePath);
+            } else {
+                storeImage(dir, imageStorePath);
             }
         }
 
@@ -1002,13 +1005,13 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             output = new FileOutputStream(file);
             float MAX_IMAGE_SIZE = 800;
 
-            Log.d("data","bitmap width and height ="+bitMap.getWidth()+" "+bitMap.getHeight());
+            Log.d("data", "bitmap width and height =" + bitMap.getWidth() + " " + bitMap.getHeight());
 
-            if(bitMap.getWidth()>800){
-                 Bitmap scaledBitmap = scaleDown(bitMap, MAX_IMAGE_SIZE, true);
-                 scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
+            if (bitMap.getWidth() > 800) {
+                Bitmap scaledBitmap = scaleDown(bitMap, MAX_IMAGE_SIZE, true);
+                scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
 
-            }else{
+            } else {
                 bitMap.compress(Bitmap.CompressFormat.JPEG, 50, output);
             }
 
@@ -1021,19 +1024,20 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         }
 
         String pName = editTextProjectName.getText().toString();
-        String projectName =  pName.replaceAll("/","");;
+        String projectName = pName.replaceAll("/", "");
+        ;
         String projectDate = textViewProjectCreatDate.getText().toString();
         String projectDis = editTextProjectDis.getText().toString();
-      //  String projectLocation = mAutocompleteTextView.getText().toString();
+        //  String projectLocation = mAutocompleteTextView.getText().toString();
         String projectLocation = editText_ProjectLocation.getText().toString();
         String siteId = editTextProjectSiteId.getText().toString().toUpperCase();
-        String projectSiteId =  siteId.replaceAll("/","");
+        String projectSiteId = siteId.replaceAll("/", "");
 
         Project obj = new Project();
         obj.setProjectName(projectName);
         obj.setProjectImageName(imageFileName);
 
-        String dateDMYFormat=Util.convertDateDDMMYY(generalCustomization.getLabelDateFormat(),projectDate);
+        String dateDMYFormat = Util.convertDateDDMMYY(generalCustomization.getLabelDateFormat(), projectDate);
         obj.setDate(dateDMYFormat);
 
         obj.setProjectLocation(projectLocation);
@@ -1044,25 +1048,25 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         LocalDatabase.getInstance().addProjectInfo(obj);
         projectInsert = "yes";
 
-            FragmentManager fm = getActivity().getSupportFragmentManager();
-            if (fm != null) {
-                List<Fragment> fragments = fm.getFragments();
-                for(int i=0;i<fragments.size() - 1;i++){
-                    Fragment fragment = fragments.get(i);
-                    if(fragment != null) {
-                        // found the current fragment
-                        // if you want to check for specific fragment class
-                        if(fragment instanceof ProjectList) {
-                            // do something
-                            ((ProjectList) fragment).getProjectListFromDatabase();
-                            break;
-                        }
-
+        FragmentManager fm = getActivity().getSupportFragmentManager();
+        if (fm != null) {
+            List<Fragment> fragments = fm.getFragments();
+            for (int i = 0; i < fragments.size() - 1; i++) {
+                Fragment fragment = fragments.get(i);
+                if (fragment != null) {
+                    // found the current fragment
+                    // if you want to check for specific fragment class
+                    if (fragment instanceof ProjectList) {
+                        // do something
+                        ((ProjectList) fragment).getProjectListFromDatabase();
+                        break;
                     }
+
                 }
             }
+        }
 
-            Util.hideKeyBoard(getActivity());
+        Util.hideKeyBoard(getActivity());
 
         deleteTempFile();
         if (getActivity().getSupportFragmentManager().getBackStackEntryCount() > 0) {
@@ -1070,11 +1074,10 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
 
         }
 
-        }
+    }
 
 
-
-    public static Bitmap scaleDown(Bitmap realImage, float maxImageSize,boolean filter) {
+    public static Bitmap scaleDown(Bitmap realImage, float maxImageSize, boolean filter) {
         float ratio = Math.min(
                 (float) maxImageSize / realImage.getWidth(),
                 (float) maxImageSize / realImage.getHeight());
@@ -1087,7 +1090,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
     private void deleteTempFile() {
-        Log.d("data","temp uri "+tempUri);
+        Log.d("data", "temp uri " + tempUri);
         try {
           /*  File f = new File(tempUri.getPath());
             if (f.exists()) {
@@ -1095,11 +1098,9 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             }*/
 
             File dir = new File(tempUri);
-            if (dir.isDirectory())
-            {
+            if (dir.isDirectory()) {
                 String[] children = dir.list();
-                for (int i = 0; i < children.length; i++)
-                {
+                for (int i = 0; i < children.length; i++) {
                     new File(dir, children[i]).delete();
                 }
             }
@@ -1109,12 +1110,12 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
 
-    public void GetImageFromGallery(){
+    public void GetImageFromGallery() {
 
         GalIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
 
-      getActivity().startActivityForResult(Intent.createChooser(GalIntent, getString(R.string.select_image_from_gallery)), 2);
+        getActivity().startActivityForResult(Intent.createChooser(GalIntent, getString(R.string.select_image_from_gallery)), 2);
 
     }
 
@@ -1145,12 +1146,12 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     public void onPause() {
         super.onPause();
 
-        try{
-            Log.d("data","on pause call add new project");
+        try {
+            Log.d("data", "on pause call add new project");
             mGoogleApiClient.stopAutoManage(getActivity());
             mGoogleApiClient.disconnect();
 
-        }catch(Exception e){
+        } catch (Exception e) {
 
         }
 
@@ -1160,10 +1161,10 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     public void onDestroy() {
         super.onDestroy();
         Util.hideKeyBoard(getActivity());
-        try{
+        try {
             mGoogleApiClient.stopAutoManage(getActivity());
             mGoogleApiClient.disconnect();
-        }catch (Exception e){
+        } catch (Exception e) {
 
         }
 
