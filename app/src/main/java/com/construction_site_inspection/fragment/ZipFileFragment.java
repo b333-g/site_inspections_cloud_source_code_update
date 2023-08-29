@@ -127,6 +127,7 @@ public class ZipFileFragment extends BaseFragment implements View.OnClickListene
 
                 if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
                     // Do something for lollipop and above versions
+                    //showdialog(zipFile, llContextMenu, position);
                 } else{
                     // do something for phones running an SDK before lollipop
                     showdialog(zipFile, llContextMenu, position);

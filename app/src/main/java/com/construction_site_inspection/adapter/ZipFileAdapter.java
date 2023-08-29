@@ -94,7 +94,7 @@ public class ZipFileAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             viewHolder.textViewZipDate.setText(issueCreateDate);
             if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
                 // Do something for lollipop and above versions
-                viewHolder.llContextMenu.setVisibility(View.INVISIBLE);
+                viewHolder.llContextMenu.setVisibility(View.VISIBLE);
             } else{
                 // do something for phones running an SDK before lollipop
                 viewHolder.llContextMenu.setVisibility(View.VISIBLE);

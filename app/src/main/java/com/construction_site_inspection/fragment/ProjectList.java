@@ -1007,7 +1007,7 @@ public class ProjectList extends BaseFragment {
             llPopUp5 = layout.findViewById(R.id.llFivePopup);
 
             if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
-                llPopUp5.setVisibility(View.INVISIBLE);
+               // llPopUp5.setVisibility(View.VISIBLE);
             } else{
                 llPopUp5.setVisibility(View.VISIBLE);
             }
