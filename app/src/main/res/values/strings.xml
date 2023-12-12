@@ -278,7 +278,7 @@
 
     <string name="company_name">Company Name</string>
     <string name="auditor_name">Auditor Name</string>
-    <string name="contact_number_with_country_code">Contact Number With Country Code</string>
+
     <string name="logo">Logo</string>
     <string name="signature">Signature</string>
     <string name="person_signature">Person Signature</string>

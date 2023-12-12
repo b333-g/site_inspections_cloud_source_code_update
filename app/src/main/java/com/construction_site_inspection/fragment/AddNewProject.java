@@ -594,19 +594,17 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
                     || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
-                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+
             ) {
 
                 ActivityCompat.requestPermissions((Activity) getContext(), new String[]
                                 {
                                         Manifest.permission.CAMERA,
                                         Manifest.permission.READ_MEDIA_IMAGES,
-                                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                                        Manifest.permission.READ_EXTERNAL_STORAGE,
+
                                 },
                         PERMISSION_REQUEST_CODE_33);
-                loadProjectImage();
+              //  loadProjectImage();
 
             } else {
                 loadProjectImage();
@@ -627,7 +625,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
                             PERMISSION_REQUEST_CODE);
 
 
-                    // loadProjectImage();
+                  //  loadProjectImage();
                 } else {
                     loadProjectImage();
                 }
@@ -643,9 +641,8 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             case PERMISSION_REQUEST_CODE_33:
                 if (grantResults.length > 0 &&
                         grantResults[0] == PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2] == PackageManager.PERMISSION_GRANTED &&
-                        grantResults[3] == PackageManager.PERMISSION_GRANTED) {
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED
+                       ) {
                     loadProjectImage();
 
                 } else {
@@ -668,14 +665,19 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
     }
 
     private void loadProjectImage() {
-        if (captureType.equals("camera")) {
-            userChoosenTask = "Take Photo";
-            cameraIntent();
-        }
-        if (captureType.equals("gallery")) {
-            userChoosenTask = "Choose from Library";
-            galleryIntent();
-        }
+
+       try{
+           if (captureType.equals("camera")) {
+               userChoosenTask = "Take Photo";
+               cameraIntent();
+           }
+           if (captureType.equals("gallery")) {
+               userChoosenTask = "Choose from Library";
+               galleryIntent();
+           }
+       }catch (Exception e){
+
+       }
     }
 
 
@@ -753,15 +755,18 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
                 CropImage.ActivityResult result = CropImage.getActivityResult(data);
                 if (resultCode == RESULT_OK) {
-                    Uri resultUri = result.getUri();
-                    File file = new File(resultUri.getPath());
-                    String fileName = file.getName();
-                    try {
-                        bitMap = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), resultUri);
-                        showImagePreview(bitMap);
-                    } catch (IOException e) {
-                        e.printStackTrace();
+                    if(result.getUri()!=null){
+                        Uri resultUri = result.getUri();
+                        File file = new File(resultUri.getPath());
+                        String fileName = file.getName();
+                        try {
+                            bitMap = MediaStore.Images.Media.getBitmap(getActivity().getContentResolver(), resultUri);
+                            showImagePreview(bitMap);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
                     }
+
 
                 } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
                     Exception error = result.getError();

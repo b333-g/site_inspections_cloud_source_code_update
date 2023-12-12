@@ -258,7 +258,7 @@
     <string name="Modulename4"> الإعدادات </string>
     <string name="company_name"> اسم الشركة </string>
     <string name="auditor_name"> اسم المدقق </string>
-    <string name="contact_number_with_country_code"> رقم جهة الاتصال برمز البلد </string>
+
     <string name="logo"> شعار </string>
     <string name="signature"> التوقيع </string>
     <string name="person_signature"> توقيع الشخص </string>

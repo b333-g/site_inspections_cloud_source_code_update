@@ -254,46 +254,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
 
-                <ImageView
-                    android:id="@+id/imageContactNumber"
-                    android:layout_width="@dimen/_24dp"
-                    android:layout_height="@dimen/_24dp"
-                    android:layout_below="@+id/textCompanyLocation"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginTop="40dp"
-                    android:layoutDirection="ltr"
-                    android:src="@drawable/contact_number"
-                    android:textDirection="ltr"
-                    android:contentDescription="@string/todo" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/textContactNumber"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_below="@+id/textCompanyLocation"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginTop="10dp"
-                    android:hint="@string/contact_number_with_country_code"
-                    style="@style/MyCustomTextInputStyle"
-                    android:layout_toEndOf="@+id/imageContactNumber"
-                    android:layoutDirection="ltr"
-                    android:textDirection="ltr">
-
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtContactNumber"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        style="@style/MyCustomEditTextStyle"
-                        android:fontFamily="@font/roboto_regular"
-                        android:inputType="number"
-                        android:layoutDirection="ltr"
-                        android:maxLength="18"
-                        android:textDirection="ltr"
-                        android:textSize="@dimen/text_small" />
-                </com.google.android.material.textfield.TextInputLayout>
             </RelativeLayout>
 
 

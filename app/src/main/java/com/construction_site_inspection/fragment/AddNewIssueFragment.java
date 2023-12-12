@@ -1162,19 +1162,17 @@ public class AddNewIssueFragment extends BaseFragment {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
                     || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
-                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+
             ) {
 
                 ActivityCompat.requestPermissions((Activity) getContext(), new String[]
                                 {
                                         Manifest.permission.CAMERA,
                                         Manifest.permission.READ_MEDIA_IMAGES,
-                                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                                        Manifest.permission.READ_EXTERNAL_STORAGE,
+
                                 },
                         PERMISSION_REQUEST_CODE_33);
-                loadProjectImage();
+                //loadProjectImage();
 
             } else {
                 loadProjectImage();
@@ -1210,9 +1208,8 @@ public class AddNewIssueFragment extends BaseFragment {
             case PERMISSION_REQUEST_CODE_33:
                 if (grantResults.length > 0 &&
                         grantResults[0] == PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2] == PackageManager.PERMISSION_GRANTED &&
-                        grantResults[3] == PackageManager.PERMISSION_GRANTED) {
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED 
+                       ) {
                     loadProjectImage();
 
                 } else {

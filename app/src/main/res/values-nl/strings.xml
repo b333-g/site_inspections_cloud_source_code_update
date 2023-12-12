@@ -250,7 +250,7 @@ voltooi de basisconfiguratie.</string>
     <string name="Modulename4">Instellingen</string>
     <string name="company_name">Bedrijfsnaam</string>
     <string name="auditor_name">Naam accountant</string>
-    <string name="contact_number_with_country_code">Contactnummer met landcode</string>
+
     <string name="logo">Logo</string>
     <string name="signature">Handtekening</string>
     <string name="person_signature">Handtekening persoon</string>

@@ -258,7 +258,7 @@ dokończyć podstawową konfigurację.</string>
     <string name="Modulename4">Ustawienia</string>
     <string name="company_name">Nazwa firmy</string>
     <string name="auditor_name">Nazwa audytora</string>
-    <string name="contact_number_with_country_code">Numer kontaktowy z kodem kraju</string>
+
     <string name="logo">Logo</string>
     <string name="signature">Podpis</string>
     <string name="person_signature">Podpis osoby</string>

@@ -248,7 +248,7 @@
     <string name="Modulename4">Impostazioni</string>
     <string name="company_name">Nome azienda</string>
     <string name="auditor_name">Nome revisore</string>
-    <string name="contact_number_with_country_code">Numero di contatto con prefisso internazionale</string>
+
     <string name="logo">Logo</string>
     <string name="signature">Firma</string>
     <string name="person_signature">Firma della persona</string>

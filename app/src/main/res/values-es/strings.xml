@@ -249,7 +249,7 @@ permitirá capturar múltiples imágenes.</string>
     <string name="Modulename4">Configuración</string>
     <string name="company_name"> Nombre de la empresa </string>
     <string name="auditor_name"> Nombre del auditor </string>
-    <string name="contact_number_with_country_code"> Número de contacto con código de país </string>
+
     <string name="logo"> Logotipo </string>
     <string name="signature"> Firma </string>
     <string name="person_signature"> Firma de la persona </string>

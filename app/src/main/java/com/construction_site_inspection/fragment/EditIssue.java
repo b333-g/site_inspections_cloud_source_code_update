@@ -18,6 +18,8 @@ import android.provider.MediaStore;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.material.textfield.TextInputLayout;
+
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.appcompat.widget.Toolbar;
@@ -217,6 +219,7 @@ public class EditIssue extends BaseFragment {
     private int REQUEST_CAMERA = 0, SELECT_FILE = 1;
     public static String captureType = "";
     private static final int PERMISSION_REQUEST_CODE = 1;
+    private static final int PERMISSION_REQUEST_CODE_33 = 2;
     String selectedtime = "";
     String selectedtimetosend = "";
     String selecteddate = "";
@@ -1459,23 +1462,48 @@ public class EditIssue extends BaseFragment {
                 startActivityForResult(intent, 2296);
                 e.printStackTrace();
             }
-        } else*/ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (getActivity().checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+        } else*/
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+            ) {
 
-                requestPermissions(new String[]
+                ActivityCompat.requestPermissions((Activity) getContext(), new String[]
                                 {
                                         Manifest.permission.CAMERA,
+                                        Manifest.permission.READ_MEDIA_IMAGES,
                                         Manifest.permission.WRITE_EXTERNAL_STORAGE,
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
-                        PERMISSION_REQUEST_CODE);
+                        PERMISSION_REQUEST_CODE_33);
+                loadProjectImage();
 
-
-                // loadProjectImage();
             } else {
                 loadProjectImage();
+            }
+
+        } else {
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (getActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                        || getActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                        || getActivity().checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                    requestPermissions(new String[]
+                                    {
+                                            Manifest.permission.CAMERA,
+                                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                                    },
+                            PERMISSION_REQUEST_CODE);
+
+
+                    // loadProjectImage();
+                } else {
+                    loadProjectImage();
+                }
             }
         }
     }
@@ -1484,11 +1512,22 @@ public class EditIssue extends BaseFragment {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
 
         switch (requestCode) {
+            case PERMISSION_REQUEST_CODE_33:
+                if (grantResults.length > 0 &&
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[3] == PackageManager.PERMISSION_GRANTED) {
+                    loadProjectImage();
+
+                } else {
+                }
+                break;
             case PERMISSION_REQUEST_CODE:
                 if (grantResults.length > 0 &&
-                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2]== PackageManager.PERMISSION_GRANTED) {
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED) {
                     loadProjectImage();
 
                 } else {

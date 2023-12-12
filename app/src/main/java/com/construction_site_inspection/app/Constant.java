@@ -50,7 +50,7 @@ public interface Constant {
     String COMPANY_LOCATION ="company_location";
     String AUTHORIZE_PERSON="authorize_person";
     String COMPANY_BRIEF="company_brief";
-    String COMPANY_CONTACTNUMBER="company_contactnumber";
+
     String COMPANY_LOGO="company_logo";
     String COMPANY_PERSON_SIGNATURE="company_person_signature";
     String COMPANY_LOGO_IMAGE_PATH="company_logo_image_path";

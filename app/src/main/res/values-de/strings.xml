@@ -253,7 +253,7 @@ Sie die Grundkonfiguration ab.</string>
     <string name="Modulename4">Einstellungen</string>
     <string name="company_name">Firmenname</string>
     <string name="auditor_name">Auditorname</string>
-    <string name="contact_number_with_country_code">Kontaktnummer mit Ländervorwahl</string>
+
     <string name="logo">Logo</string>
     <string name="signature">Unterschrift</string>
     <string name="person_signature">Personensignatur</string>

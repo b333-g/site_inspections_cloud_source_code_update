@@ -1,6 +1,7 @@
 package com.construction_site_inspection.fragment;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -16,6 +17,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
 import androidx.core.content.FileProvider;
 
 import android.provider.Settings;
@@ -98,8 +100,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
    /* @BindView(R.id.edtCompanyBrief)
     EditText edtCompanyBrief;*/
 
-    @BindView(R.id.edtContactNumber)
-    EditText edtContactNumber;
+
 
     @BindView(R.id.edtCompanyLocation)
     EditText edtCompanyLocation;
@@ -125,6 +126,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
     private int REQUEST_CAMERA = 0, SELECT_FILE = 1;
     private String userChoosenTask;
     private static final int PERMISSION_REQUEST_CODE = 1;
+    private static final int PERMISSION_REQUEST_CODE_33 = 2;
     private String captureType="";
 
     private Bitmap bitMapLogo;
@@ -191,7 +193,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
         mAutocompleteTextView=(AutoCompleteTextView) view.findViewById(R.id.autoCompleteTextViewSettingCompanyInfoLocation);
         edtCompanyLocation=(EditText) view.findViewById(R.id.edtCompanyLocation);
 
-        edtContactNumber = (EditText) view.findViewById(R.id.edtContactNumber);
+
         errorProjectLocation=(TextView)view.findViewById(R.id.errorProjectLocation);
 
         txtPersonSignature=(TextView) view.findViewById(R.id.txtPersonSignature);
@@ -237,8 +239,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
         String strCompanyBrief = Root.getDefaultAppSharedPreferences(getActivity())
                 .getString(Constant.COMPANY_BRIEF, "");
 
-        String strContactNumber = Root.getDefaultAppSharedPreferences(getActivity())
-                .getString(Constant.COMPANY_CONTACTNUMBER, "");
+
 
         strLogoName = Root.getDefaultAppSharedPreferences(getActivity())
                 .getString(Constant.COMPANY_LOGO, "");
@@ -280,7 +281,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
         edtPersonName.setText(strPersonName);
       //  mAutocompleteTextView.setText(strCompanyBrief);
         edtCompanyLocation.setText(strCompanyBrief);
-        edtContactNumber.setText(strContactNumber);
+
 
         Log.d("data",""+fullLogoImagePath+" "+fullSignatureImagePath);
 
@@ -329,7 +330,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                     strCompanyLocation=edtCompanyLocation.getText().toString();
                     strPersonName=edtPersonName.getText().toString();
                     strCompanyBrief=edtCompanyLocation.getText().toString();
-                    strContactNumber=edtContactNumber.getText().toString();
+
                     String imageStorePath=Util.getImageStorePath(getActivity(),obj.getInternalPath(),imageFileName);
                     Log.d("data",""+imageStorePath);
                     File dir = new File(imageStorePath);
@@ -456,7 +457,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                 edit.putString(Constant.COMPANY_LOCATION, strCompanyLocation);
                 edit.putString(Constant.AUTHORIZE_PERSON, strPersonName);
                 edit.putString(Constant.COMPANY_BRIEF, strCompanyBrief);
-                edit.putString(Constant.COMPANY_CONTACTNUMBER, strContactNumber);
+
                 if(!imageFileName.isEmpty()){
                     //   File photo = new File(Environment.getExternalStorageDirectory()+"/Site Inspection");
                     // Get image storage path
@@ -752,23 +753,47 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                 startActivityForResult(intent, 2296);
                 e.printStackTrace();
             }
-        } else*/ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (getActivity().checkSelfPermission( Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || getActivity().checkSelfPermission( Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+        } else*/
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+            ) {
 
-                requestPermissions(new String[]
+                ActivityCompat.requestPermissions((Activity) getContext(), new String[]
                                 {
                                         Manifest.permission.CAMERA,
+                                        Manifest.permission.READ_MEDIA_IMAGES,
                                         Manifest.permission.WRITE_EXTERNAL_STORAGE,
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
-                        PERMISSION_REQUEST_CODE);
+                        PERMISSION_REQUEST_CODE_33);
+                loadProjectImage();
 
-
-                // loadProjectImage();
             } else {
                 loadProjectImage();
+            }
+
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (getActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                        || getActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                        || getActivity().checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                    requestPermissions(new String[]
+                                    {
+                                            Manifest.permission.CAMERA,
+                                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                                    },
+                            PERMISSION_REQUEST_CODE);
+
+
+                    // loadProjectImage();
+                } else {
+                    loadProjectImage();
+                }
             }
         }
     }
@@ -777,11 +802,22 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
 
         switch (requestCode) {
+            case PERMISSION_REQUEST_CODE_33:
+                if (grantResults.length > 0 &&
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[3] == PackageManager.PERMISSION_GRANTED) {
+                    loadProjectImage();
+
+                } else {
+                }
+                break;
             case PERMISSION_REQUEST_CODE:
                 if (grantResults.length > 0 &&
-                        grantResults[0]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[1]== PackageManager.PERMISSION_GRANTED &&
-                        grantResults[2]== PackageManager.PERMISSION_GRANTED) {
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[1] == PackageManager.PERMISSION_GRANTED &&
+                        grantResults[2] == PackageManager.PERMISSION_GRANTED) {
                     loadProjectImage();
 
                 } else {

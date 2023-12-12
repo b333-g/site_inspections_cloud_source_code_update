@@ -255,7 +255,7 @@
     <string name="Modulename4">Inställningar</string>
     <string name="company_name">Företagets namn</string>
     <string name="auditor_name">Revisorns namn</string>
-    <string name="contact_number_with_country_code">Kontaktnummer med landskod</string>
+
     <string name="logo">Logotyp</string>
     <string name="signature">Signatur</string>
     <string name="person_signature">Personsignatur</string>

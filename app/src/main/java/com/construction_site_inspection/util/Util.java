@@ -60,8 +60,8 @@ import java.util.Locale;
 public class Util extends AppCompatActivity {
 
     public static final int MY_PERMISSIONS_REQUEST_CAMERA = 123;
-    final private static int PERMISSIONS_REQUEST_READ_PHONE_STATE = 0;
-    static String IMEINumber;
+
+
     static FragmentActivity act;
 
     public static boolean checkInternetConnection(Context context) {
