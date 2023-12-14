@@ -3617,7 +3617,7 @@ public class GenerateReport extends BaseActivity implements View.OnClickListener
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
                         PERMISSION_REQUEST_CODE_33);
-                generateReportBtnClicked();
+               // generateReportBtnClicked();
 
             } else {
                 generateReportBtnClicked();

@@ -769,7 +769,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
                         PERMISSION_REQUEST_CODE_33);
-                loadProjectImage();
+               // loadProjectImage();
 
             } else {
                 loadProjectImage();

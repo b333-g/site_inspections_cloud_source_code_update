@@ -1478,7 +1478,7 @@ public class EditIssue extends BaseFragment {
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
                         PERMISSION_REQUEST_CODE_33);
-                loadProjectImage();
+            //    loadProjectImage();
 
             } else {
                 loadProjectImage();

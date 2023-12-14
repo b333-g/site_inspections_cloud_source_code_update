@@ -774,7 +774,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
                         PERMISSION_REQUEST_CODE_33);
-                loadProjectImage();
+              //  loadProjectImage();
 
             } else {
                 loadProjectImage();
