@@ -156,7 +156,9 @@ public class SettingsFragment extends BaseFragment {
                         case 1:
 
                             Intent intent = new Intent(Intent.ACTION_VIEW);
-                            Uri data = Uri.parse("mailto: auditassistant6@gmail.com");
+                           // Uri data = Uri.parse("mailto: auditassistant6@gmail.com");
+                            Uri data = Uri.parse("mailto: info@5exceptions.com");
+
                             intent.setData(data);
                             startActivity(intent);
                             break;

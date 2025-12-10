@@ -129,6 +129,7 @@
     <style name="MyCustomTextInputStyle" parent="Widget.Design.TextInputLayout">
         <item name="android:textColorHint">@color/gray_text</item>
         <item name="android:textColor">@color/black_de</item>
+
     </style>
 
     <style name="MyCustomEditTextStyle" parent="Widget.AppCompat.EditText">

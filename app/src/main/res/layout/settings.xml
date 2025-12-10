@@ -77,7 +77,6 @@
         </com.google.android.material.appbar.AppBarLayout>
 
 
-
         <ExpandableListView
             android:id="@+id/expandableListView"
             android:layout_height="match_parent"

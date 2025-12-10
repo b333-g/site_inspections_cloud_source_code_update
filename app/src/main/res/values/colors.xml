@@ -25,6 +25,8 @@
     <color name="yellow">#ffff00</color>
     <color name="dialog_box_button_text_color">#FF1B5AAC</color>
 
+    //TODO Define this Color
+    <color name="black_de">#000000</color>
 
 
 

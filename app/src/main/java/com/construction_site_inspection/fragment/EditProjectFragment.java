@@ -14,8 +14,16 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
+import com.canhub.cropper.CropImageView;
 import com.google.android.material.textfield.TextInputLayout;
 
 import androidx.core.app.ActivityCompat;
@@ -61,7 +69,7 @@ import com.construction_site_inspection.model.GeneralCustomization;
 import com.construction_site_inspection.model.Project;
 import com.construction_site_inspection.util.PlaceArrayAdapter;
 import com.construction_site_inspection.util.Util;
-import com.theartofdev.edmodo.cropper.CropImage;
+import com.canhub.cropper.CropImage;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 
 import java.io.ByteArrayOutputStream;
@@ -173,7 +181,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-       // Util.hideSoftKeyBoard(getActivity());
+        // Util.hideSoftKeyBoard(getActivity());
     }
 
     @Nullable
@@ -223,8 +231,8 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
         textViewCountProjectName=(TextView)view.findViewById(R.id.textView_CountProjectName);
         textViewCountProjectCode=(TextView)view.findViewById(R.id.textView_CountProjectCode);
 
-         ll_BackEditProject.setOnClickListener(this);
-         ll_EditProjectDb.setOnClickListener(this);
+        ll_BackEditProject.setOnClickListener(this);
+        ll_EditProjectDb.setOnClickListener(this);
         imageViewGallery.setOnClickListener(this);
         imageViewCamera.setOnClickListener(this);
         textViewProjectCreatDate.setOnClickListener(this);
@@ -240,13 +248,13 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
         mPlaceArrayAdapter = new PlaceArrayAdapter(getActivity(), android.R.layout.simple_list_item_1,
                 BOUNDS_MOUNTAIN_VIEW, null);
         mAutocompleteTextView.setAdapter(mPlaceArrayAdapter);*/
-       // String projectCreationDate= Util.getCurrentDate();
+        // String projectCreationDate= Util.getCurrentDate();
         //textViewProjectCreatDate.setText(projectCreationDate);
         commentChCount(editTextProjectDis);
         projectNameChCount(editTextProjectName);
         projectCodeChCount(editTextProjectSiteId);
         editTextProjectName.addTextChangedListener(new MyTextWatcher(editTextProjectName));
-      //  mAutocompleteTextView.addTextChangedListener(new MyTextWatcher(mAutocompleteTextView));
+        //  mAutocompleteTextView.addTextChangedListener(new MyTextWatcher(mAutocompleteTextView));
         editTextProjectSiteId.addTextChangedListener(new MyTextWatcher(editTextProjectSiteId));
         editTextProjectDis.addTextChangedListener(new MyTextWatcher(editTextProjectDis));
 
@@ -265,17 +273,17 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
     private void showProjectDetail(Project projectInfo) {
 
         Log.d("data","loc"+projectInfo.getProjectLocation());
-         //String projectCreationDate= Util.getDate(obj.getLabelDateFormat(),projectInfo.getDate());
+        //String projectCreationDate= Util.getDate(obj.getLabelDateFormat(),projectInfo.getDate());
         String projectCreationDate= Util.getDateWithFormat(generalCustomization.getLabelDateFormat(),projectInfo.getDate());
         editTextProjectName.setText(projectInfo.getProjectName());
         editTextProjectDis.setText(projectInfo.getProjectDis());
         textViewProjectCreatDate.setText(projectCreationDate);
-      //  mAutocompleteTextView.setText(projectInfo.getProjectLocation());
+        //  mAutocompleteTextView.setText(projectInfo.getProjectLocation());
         editText_ProjectLocation.setText(projectInfo.getProjectLocation());
         editTextProjectSiteId.setText(projectInfo.getProjectSiteId());
 
         dbImageFileName=projectInfo.getProjectImageName();
-       // imageViewProjectImage.setImageBitmap(bitmap);
+        // imageViewProjectImage.setImageBitmap(bitmap);
 
         String path=projectInfo.getProjectImagePath()+"/"+projectInfo.getProjectImageName();
 
@@ -550,8 +558,8 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
 
     private boolean validateProjectLocation() {
         if (mAutocompleteTextView.getText().toString().isEmpty()) {
-           // errorProjectLocation.setText(getString(R.string.err_msg_project_location));
-           // requestFocus(mAutocompleteTextView);
+            // errorProjectLocation.setText(getString(R.string.err_msg_project_location));
+            // requestFocus(mAutocompleteTextView);
             mAutocompleteTextView.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -566,7 +574,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
     private boolean validateProjectCode() {
         if (editTextProjectSiteId.getText().toString().isEmpty()) {
             errorProjectCode.setText(getString(R.string.err_msg_project_code));
-          //  requestFocus(editTextProjectSiteId);
+            //  requestFocus(editTextProjectSiteId);
             editTextProjectSiteId.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -581,8 +589,8 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
 
     private boolean validateProjectDes() {
         if (editTextProjectDis.getText().toString().trim().isEmpty()) {
-           // errorProjectDes.setText(getString(R.string.err_msg_project_des));
-           // requestFocus(editTextProjectDis);
+            // errorProjectDes.setText(getString(R.string.err_msg_project_des));
+            // requestFocus(editTextProjectDis);
             editTextProjectDis.setGravity(Gravity.LEFT);
             return false;
         } else {
@@ -622,7 +630,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
                     break;
 
                 case R.id.autoCompleteTextViewProjectLocation:
-                   // validateProjectLocation();
+                    // validateProjectLocation();
                     break;
 
                 case R.id.editText_ProjectSiteId:
@@ -774,7 +782,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
                                         Manifest.permission.READ_EXTERNAL_STORAGE,
                                 },
                         PERMISSION_REQUEST_CODE_33);
-              //  loadProjectImage();
+                //  loadProjectImage();
 
             } else {
                 loadProjectImage();
@@ -848,20 +856,33 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
     }
 
     private void galleryIntent() {
-        Intent intent = new Intent();
+
+        selectImageLauncher.launch("image/*");
+        if (getActivity() != null) {
+            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        }
+       /* Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
         startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-    }
+   */ }
 
     private void cameraIntent() {
-        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        // This creates a file for the camera to save to, then launches the camera
+        picUri = Util.getOutputPhotoFile(getActivity());
+        if (picUri != null) {
+            takePictureLauncher.launch(picUri);
+            if (getActivity() != null) {
+                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            }
+        }
+       /* Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         picUri = getOutputPhotoFile();
         intent.putExtra(MediaStore.EXTRA_OUTPUT, picUri);
         startActivityForResult(intent, REQUEST_CAMERA);
-    }
+   */}
 
 
     private Uri getOutputPhotoFile() {
@@ -893,8 +914,68 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
         return path;
     }
 
+    // Launcher for selecting an image from the gallery
+    private final ActivityResultLauncher<String> selectImageLauncher = registerForActivityResult(
+            new ActivityResultContracts.GetContent(),
+            uri -> {
+                if (uri != null) {
+                    // Image was selected, now launch the cropper
+                    launchCropper(uri);
+                }
+            });
 
-    @Override
+    // Launcher for taking a picture with the camera
+    private final ActivityResultLauncher<Uri> takePictureLauncher = registerForActivityResult(
+            new ActivityResultContracts.TakePicture(),
+            isSuccess -> {
+                if (isSuccess) {
+                    // Photo was taken successfully, picUri has the image. Now, launch the cropper.
+                    if (picUri != null) {
+                        launchCropper(picUri);
+                    }
+                }
+            });
+
+    // Launcher for the image cropper
+    private final ActivityResultLauncher<CropImageContractOptions> cropImageLauncher = registerForActivityResult(
+            new CropImageContract(),
+            result -> {
+                if (result.isSuccessful()) {
+                    Uri resultUri = result.getUriContent();
+                    try {
+                        bitMap = MediaStore.Images.Media.getBitmap(requireActivity().getContentResolver(), resultUri);
+                        showImagePreview(bitMap);
+                    } catch (IOException e) {
+                        // This is a real error (e.g., file not found or unreadable)
+                        e.printStackTrace();
+                        Toast.makeText(getContext(), "Failed to load cropped image.", Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    // An error occurred during cropping
+                    Exception error = result.getError();
+                    if (error != null) {
+                        Log.e("CropError", "Error during image crop", error);
+                    }
+                }
+            });
+
+    private void launchCropper(Uri sourceUri) {
+        CropImageOptions cropOptions = new CropImageOptions();
+        cropOptions.guidelines = CropImageView.Guidelines.ON;
+        cropOptions.outputCompressFormat = Bitmap.CompressFormat.PNG;
+
+        cropOptions.fixAspectRatio = false;
+
+        CropImageContractOptions options = new CropImageContractOptions(sourceUri, cropOptions);
+
+        cropImageLauncher.launch(options);
+    }
+
+
+
+/*
+
+ @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
@@ -934,12 +1015,13 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
         }
     }
 
+*/
 
     private void onCaptureImageResult(Intent data) {
         Uri path = picUri;
 
         //Log.d("data","capture path= "+destination);
-       // showImagePreview(thumbnail);
+        // showImagePreview(thumbnail);
     }
 
 
@@ -957,7 +1039,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
 
         //  picUri = data.getData();
         //  CropImage();
-       // showImagePreview(bitMap);
+        // showImagePreview(bitMap);
     }
 
 
@@ -1018,7 +1100,7 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
     public void onResume() {
         // TODO Auto-generated method stub
         super.onResume();
-         //Toast.makeText(getActivity(), "FRAGMENT: onResume", Toast.LENGTH_SHORT).show();
+        //Toast.makeText(getActivity(), "FRAGMENT: onResume", Toast.LENGTH_SHORT).show();
 
     }
 
@@ -1104,13 +1186,13 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
 
             }
         }, now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH));
-       // dpd.setMaxDate(now);
+        // dpd.setMaxDate(now);
         try {
             final Activity activity = (Activity) getContext();
             dpd.show(activity.getFragmentManager(), "Datepickerdialog");
 
         } catch (Exception e) {
-           // Toast.makeText(getContext(), "" + e.toString(), Toast.LENGTH_LONG).show();
+            // Toast.makeText(getContext(), "" + e.toString(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -1132,52 +1214,52 @@ public class EditProjectFragment extends BaseFragment implements View.OnClickLis
         Project obj = new Project();
 
         Log.d("data","db image file = "+dbImageFileName+" image file name = "+imageFileName);
-      if(!imageFileName.isEmpty()){
-          OutputStream output;
+        if(!imageFileName.isEmpty()){
+            OutputStream output;
 
-          // Create a name for the saved image
-          File file = new File(dir, imageFileName);
-          try {
-              output = new FileOutputStream(file);
-              // Compress into png format image from 0% - 100%
+            // Create a name for the saved image
+            File file = new File(dir, imageFileName);
+            try {
+                output = new FileOutputStream(file);
+                // Compress into png format image from 0% - 100%
              /* bitMap.compress(Bitmap.CompressFormat.JPEG, 20, output);
               output.flush();
               output.close();*/
-              float MAX_IMAGE_SIZE = 800;
+                float MAX_IMAGE_SIZE = 800;
 
-              if(bitMap.getWidth()>800){
-                  Bitmap scaledBitmap = scaleDown(bitMap, MAX_IMAGE_SIZE, true);
-                  // Compress into png format image from 0% - 100%
-                  scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
-                  output.flush();
-                  output.close();
-              }else{
-                  // Compress into png format image from 0% - 100%
-                  bitMap.compress(Bitmap.CompressFormat.JPEG, 50, output);
-                  output.flush();
-                  output.close();
-              }
+                if(bitMap.getWidth()>800){
+                    Bitmap scaledBitmap = scaleDown(bitMap, MAX_IMAGE_SIZE, true);
+                    // Compress into png format image from 0% - 100%
+                    scaledBitmap.compress(Bitmap.CompressFormat.JPEG, 60, output);
+                    output.flush();
+                    output.close();
+                }else{
+                    // Compress into png format image from 0% - 100%
+                    bitMap.compress(Bitmap.CompressFormat.JPEG, 50, output);
+                    output.flush();
+                    output.close();
+                }
 
-          } catch (Exception e) {
-              // TODO Auto-generated catch block
-              e.printStackTrace();
-          }
+            } catch (Exception e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
 
-          obj.setProjectImageName(imageFileName);
-          String path=projectInfo.getProjectImagePath()+"/"+dbImageFileName;
-          Log.d("data","image path "+path);
-          deleteOldImageFile(path);
+            obj.setProjectImageName(imageFileName);
+            String path=projectInfo.getProjectImagePath()+"/"+dbImageFileName;
+            Log.d("data","image path "+path);
+            deleteOldImageFile(path);
 
 
-      }else{
-          obj.setProjectImageName(dbImageFileName);
-      }
+        }else{
+            obj.setProjectImageName(dbImageFileName);
+        }
         String pName = editTextProjectName.getText().toString();
         String projectName =  pName.replaceAll("/","");
         String projectDate = textViewProjectCreatDate.getText().toString();
 
         String projectDis = editTextProjectDis.getText().toString();
-       // String projectLocation = mAutocompleteTextView.getText().toString();
+        // String projectLocation = mAutocompleteTextView.getText().toString();
         String projectLocation = editText_ProjectLocation.getText().toString();
         String siteId = editTextProjectSiteId.getText().toString().toUpperCase();
         String projectSiteId =  siteId.replaceAll("/","");;

@@ -37,6 +37,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
@@ -44,6 +46,10 @@ import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
+import com.canhub.cropper.CropImageView;
 import com.construction_site_inspection.R;
 import com.construction_site_inspection.app.Constant;
 import com.construction_site_inspection.db.LocalDatabase;
@@ -61,7 +67,7 @@ import com.google.android.gms.location.places.Places;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.android.material.textfield.TextInputLayout;
-import com.theartofdev.edmodo.cropper.CropImage;
+import com.canhub.cropper.CropImage;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 
 import java.io.ByteArrayOutputStream;
@@ -682,22 +688,34 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
 
 
     private void galleryIntent() {
-        Intent intent = new Intent();
+        selectImageLauncher.launch("image/*");
+        if (getActivity() != null) {
+            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        }
+       /* Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
         startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        */
     }
 
     private void cameraIntent() {
-        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        picUri = getOutputPhotoFile();
+        if (picUri != null) {
+            takePictureLauncher.launch(picUri);
+            if (getActivity() != null) {
+                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            }
+        }
+      /*  Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         picUri = getOutputPhotoFile();//Uri.fromFile(getOutputPhotoFile());
         //tempUri=picUri;
         intent.putExtra(MediaStore.EXTRA_OUTPUT, picUri);
         //intent.putExtra("URI", picUri);
         startActivityForResult(intent, REQUEST_CAMERA);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-
+*/
     }
 
     private Uri getOutputPhotoFile() {
@@ -730,6 +748,68 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
         return path;
     }
 
+
+    // Launcher for selecting an image from the gallery
+    private final ActivityResultLauncher<String> selectImageLauncher = registerForActivityResult(
+            new ActivityResultContracts.GetContent(),
+            uri -> {
+                if (uri != null) {
+                    // Image was selected, now launch the cropper
+                    launchCropper(uri);
+                }
+            });
+
+    // Launcher for taking a picture with the camera
+    private final ActivityResultLauncher<Uri> takePictureLauncher = registerForActivityResult(
+            new ActivityResultContracts.TakePicture(),
+            isSuccess -> {
+                if (isSuccess) {
+                    // Photo was taken successfully, picUri has the image. Now, launch the cropper.
+                    if (picUri != null) {
+                        launchCropper(picUri);
+                    }
+                }
+            });
+
+    // Launcher for the image cropper
+    private final ActivityResultLauncher<CropImageContractOptions> cropImageLauncher = registerForActivityResult(
+            new CropImageContract(),
+            result -> {
+                if (result.isSuccessful()) {
+                    // The cropped image is returned here
+                    Uri resultUri = result.getUriContent();
+                    try {
+                        // Get the bitmap from the Uri and show it in your preview
+                        bitMap = MediaStore.Images.Media.getBitmap(requireActivity().getContentResolver(), resultUri);
+                        showImagePreview(bitMap);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    // An error occurred during cropping
+                    Exception error = result.getError();
+                    if (error != null) {
+                        Log.e("CropError", "Error during image crop", error);
+                    }
+                }
+            });
+
+
+    // Add this new helper method to your class
+    private void launchCropper(Uri sourceUri) {
+        CropImageOptions cropOptions = new CropImageOptions();
+        cropOptions.guidelines = CropImageView.Guidelines.ON;
+        cropOptions.outputCompressFormat = Bitmap.CompressFormat.PNG;
+
+        cropOptions.fixAspectRatio = false;
+
+        CropImageContractOptions options = new CropImageContractOptions(sourceUri, cropOptions);
+
+        cropImageLauncher.launch(options);
+    }
+
+
+/*
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -774,6 +854,7 @@ public class AddNewProject extends BaseFragment implements View.OnClickListener,
             }
         }
     }
+*/
 
     private void onCaptureImageResult(Intent data) {
         path = picUri;

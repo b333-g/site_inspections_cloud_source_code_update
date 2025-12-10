@@ -15,10 +15,14 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.FileProvider;
+import androidx.fragment.app.Fragment;
 
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -36,6 +40,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
+import com.canhub.cropper.CropImageView;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.PendingResult;
@@ -52,8 +60,7 @@ import com.construction_site_inspection.app.Root;
 import com.construction_site_inspection.model.GeneralCustomization;
 import com.construction_site_inspection.util.PlaceArrayAdapter;
 import com.construction_site_inspection.util.Util;
-import com.theartofdev.edmodo.cropper.CropImage;
-
+import com.canhub.cropper.CropImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -353,6 +360,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                     captureType="gallery";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                         requestPermission();
+
                     } else {
                         loadProjectImage();
                     }
@@ -364,6 +372,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                     captureType="camera";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                         requestPermission();
+
                     } else {
                         loadProjectImage();
                     }
@@ -757,8 +766,8 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
                     || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
-                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                   /* || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED*/
             ) {
 
                 ActivityCompat.requestPermissions((Activity) getContext(), new String[]
@@ -790,7 +799,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
                             PERMISSION_REQUEST_CODE);
 
 
-                    // loadProjectImage();
+                   //  loadProjectImage();
                 } else {
                     loadProjectImage();
                 }
@@ -843,22 +852,33 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
     }
 
     private void galleryIntent() {
-        Intent intent = new Intent();
+        selectImageLauncher.launch("image/*");
+        if (getActivity() != null) {
+            getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        }
+        /*Intent intent = new Intent();
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);//
         startActivityForResult(Intent.createChooser(intent, getString(R.string.select_file)), SELECT_FILE);
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-    }
+  */  }
 
     private void cameraIntent() {
-        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        picUri = getOutputPhotoFile(); // Using your existing Util method
+        if (picUri != null) {
+            takePictureLauncher.launch(picUri);
+            if (getActivity() != null) {
+                getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+            }
+        }
+        /*Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         picUri =Util.getOutputPhotoFile(getActivity());//Uri.fromFile(getOutputPhotoFile());
         intent.putExtra(MediaStore.EXTRA_OUTPUT, picUri);
         //intent.putExtra("URI", picUri);
 
         getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         startActivityForResult(intent, REQUEST_CAMERA);
-    }
+  */  }
 
 
     private Uri getOutputPhotoFile() {
@@ -891,7 +911,66 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
     }
 
 
-    @Override
+    // Launcher for selecting an image from the gallery
+    private final ActivityResultLauncher<String> selectImageLauncher = registerForActivityResult(
+            new ActivityResultContracts.GetContent(),
+            uri -> {
+                if (uri != null) {
+                    // Image was selected, now launch the cropper
+                    launchCropper(uri);
+                }
+            });
+
+    // Launcher for taking a picture with the camera
+    private final ActivityResultLauncher<Uri> takePictureLauncher = registerForActivityResult(
+            new ActivityResultContracts.TakePicture(),
+            isSuccess -> {
+                if (isSuccess) {
+                    // Photo was taken successfully, picUri has the image. Now, launch the cropper.
+                    if (picUri != null) {
+                        launchCropper(picUri);
+                    }
+                }
+            });
+
+    // Launcher for the image cropper itself
+    private final ActivityResultLauncher<CropImageContractOptions> cropImageLauncher = registerForActivityResult(
+            new CropImageContract(),
+            result -> {
+                if (result.isSuccessful()) {
+                    // The cropped image is returned here
+                    Uri resultUri = result.getUriContent();
+                    try {
+                        // Get the bitmap from the Uri and show it in your preview
+                        bitMapLogo = MediaStore.Images.Media.getBitmap(requireActivity().getContentResolver(), resultUri);
+                        showImagePreview(bitMapLogo);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    // An error occurred during cropping
+                    Exception error = result.getError();
+                    if (error != null) {
+                        Log.e("CropError", "Error during image crop", error);
+                    }
+                }
+            });
+
+    // Add this new helper method to your class
+    private void launchCropper(Uri sourceUri) {
+        CropImageOptions cropOptions = new CropImageOptions();
+        cropOptions.guidelines = CropImageView.Guidelines.ON;
+        cropOptions.outputCompressFormat = Bitmap.CompressFormat.PNG;
+
+        cropOptions.fixAspectRatio = false;
+
+        CropImageContractOptions options = new CropImageContractOptions(sourceUri, cropOptions);
+
+        cropImageLauncher.launch(options);
+    }
+
+
+    /* @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
@@ -926,12 +1005,11 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
             }
         }
     }
-
+*/
     private void onCaptureImageResult(Intent data) {
 
 
-        CropImage.activity(picUri)
-                .start(getContext(), this);
+       // CropImage.activity(picUri).start(getContext(), this);
         //  showImagePreview();
     }
 
@@ -947,7 +1025,7 @@ public class SettingConfiguartionFragment extends BaseFragment implements View.O
             }
         }
         uri = data.getData();
-        CropImage.activity(uri).start(getContext(), this);
+       // CropImage.activity(uri).start(getContext(), this);
 
     }
 

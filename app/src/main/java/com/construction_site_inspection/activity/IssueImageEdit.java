@@ -16,6 +16,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
+
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -42,13 +44,16 @@ import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
 import com.construction_site_inspection.R;
 import com.construction_site_inspection.adapter.LineStrokeSizeAdapter;
 import com.construction_site_inspection.custom_view.CustomView;
 import com.construction_site_inspection.fragment.AddNewIssueFragment;
 import com.construction_site_inspection.fragment.EditIssue;
 import com.construction_site_inspection.util.Util;
-import com.theartofdev.edmodo.cropper.CropImage;
+import com.canhub.cropper.CropImage;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -953,7 +958,9 @@ public class IssueImageEdit extends AppCompatActivity {
 
     public void btnCropTool(View view) {
         Log.d("data","crop "+imageUri);
-        CropImage.activity(imageUri).start(this);
+        CropImageContractOptions options = new CropImageContractOptions(imageUri, new CropImageOptions());
+        cropImage.launch(options);
+        //CropImage.activity(imageUri).start(this);
 
     }
 
@@ -1216,8 +1223,24 @@ public class IssueImageEdit extends AppCompatActivity {
 
     }
 
+    private final ActivityResultLauncher<CropImageContractOptions> cropImage = registerForActivityResult(
+            new CropImageContract(),
+            result -> {
+                if (result.isSuccessful()) {
+                    // Get the cropped image Uri
+                    Uri resultUri = result.getUriContent();
+                    Log.d("data", "crop " + resultUri);
+                    setImageOnCanvas(resultUri);
+                } else {
+                    // Handle the error
+                    Exception error = result.getError();
+                    Log.e("CropError", "Error during image crop", error);
+                }
+            }
+    );
 
-    @Override
+
+   /* @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
@@ -1231,7 +1254,7 @@ public class IssueImageEdit extends AppCompatActivity {
             }
         }
     }
-
+*/
     private Bitmap getScaledBitmap(Bitmap b, int reqWidth, int reqHeight) {
         int bWidth = b.getWidth();
         int bHeight = b.getHeight();
