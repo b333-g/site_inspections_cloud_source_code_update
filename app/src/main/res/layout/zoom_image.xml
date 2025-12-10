@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/ll_EditImage"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:gravity="center_vertical|right"
+            android:orientation="vertical">
+
+            <requestFocus/>
+
+            <LinearLayout
+                android:id="@+id/ll_RemoveDialog"
+                android:layout_width="@dimen/tab_bar_height"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical|right"
+                android:orientation="vertical"
+                android:padding="@dimen/pending_medium">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@drawable/delete"
+                     />
+            </LinearLayout>
+        </LinearLayout>
+
+
+    <ImageView
+        android:id="@+id/imageView_Zoom"
+        android:layout_width="350dp"
+        android:layout_height="390dp"
+        android:layout_gravity="top|center"
+        android:padding="0dp"
+        android:layout_marginBottom="@dimen/_10dp"
+        android:visibility="visible" />
+
+
+
+</LinearLayout>

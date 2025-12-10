@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dialog_box_height"
+    android:background="@color/white"
+    android:padding="@dimen/pending_medium">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/margin_medium"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/default_box_height"
+            android:layout_height="@dimen/default_box_height"
+            android:visibility="gone"
+            android:src="@drawable/delete" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/confirm"
+            android:textColor="@color/colorAccent"
+            android:textSize="@dimen/text_large_medium"
+            android:visibility="gone"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_large"
+            android:textColorHint="@color/colorAccent">
+
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/textManageTag"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_regular"
+                android:hint="Write Tag Name Here"
+                android:singleLine="true"
+                android:inputType="textCapSentences"
+                android:textColorHint="@color/colorAccent"
+                android:textSize="@dimen/text_small" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/errorTagName"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:singleLine="true"
+            android:gravity="bottom"
+            android:layout_toLeftOf="@+id/llcountIssueTitle"
+            style="@style/errorTextColor"
+            android:textSize="@dimen/text_small"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/height_30"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/margin_medium"
+        android:weightSum="2"
+        >
+
+
+        <Button
+            android:id="@+id/cancel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textStyle="normal"
+            android:background="@drawable/button_bg"
+            android:text="@string/cancel"
+            android:textAllCaps="false"
+            android:layout_weight="1"
+            android:layout_marginTop="0dp"
+
+            android:layout_marginRight="@dimen/margin_large"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/text_medium" />
+
+        <Button
+            android:id="@+id/save"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="0dp"
+            android:textStyle="normal"
+            android:background="@drawable/button_bg"
+            android:text="@string/save"
+            android:textAllCaps="false"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/margin_large"
+
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/text_medium" />
+
+
+
+    </LinearLayout>
+
+
+</RelativeLayout>

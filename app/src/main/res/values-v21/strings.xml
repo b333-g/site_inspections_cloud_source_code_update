@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="please_wait">Please Wait...</string>
+    <string name="project_name">Project Name</string>
+    <string name="project_location">Location</string>
+    <string name="save">Save</string>
+    <string name="errorMsgProjectName">Enter your project name</string>
+    <string name="errorMsgProjectLocation">Enter your project location</string>
+    <string name="no">No</string>
+    <string name="issue_title">Issue Title</string>
+    <string name="issue_assign_to">Assign To</string>
+    <string name="date_raised">Date Raised</string>
+    <string name="date_fix">Date Fix</string>
+    <string name="issue_status">Issue Status</string>
+    <string name="project_inserted">Project Successfully Inserted</string>
+    <string name="edit">Edit</string>
+    <string name="err_msg_project_name">Enter project name</string>
+    <string name="popup_edit">Edit</string>
+    <string name="popup_delete">Delete</string>
+    <string name="popup_report">Report</string>
+    <string name="issue_image_one">Photo 1</string>
+    <string name="issue_image_two">Photo 2</string>
+    <string name="issue_image_three">Photo 3</string>
+    <string name="issue_image_four">Photo 4</string>
+    <string name="issue_image_five">Photo 5</string>
+    <string name="advance_search_for_issue">Advance Search</string>
+    <string name="category">Category</string>
+    <string name="search">Search</string>
+    <string name="select_status">Please select</string>
+    <string name="select_project">Please select</string>
+    <string name="issue_category">Category</string>
+    <string name="Tag">Tag</string>
+    <string name="enter_text">Enter your text</string>
+    <string name="select_text_size">Select text size</string>
+    <string name="cancel">Cancel</string>
+    <string name="anotation">Annotate photos to highlight</string>
+
+</resources>

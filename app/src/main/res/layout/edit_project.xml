@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:id="@+id/root_layoutAddNewIssue"
+    android:orientation="vertical"
+    android:clickable="true"
+    android:fitsSystemWindows="true">
+
+    <RelativeLayout
+        android:id="@+id/rl_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/colorAccent"
+        app:layout_scrollFlags="scroll|enterAlways"
+        >
+
+
+        <LinearLayout
+            android:id="@+id/ll_BackEditProject"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:gravity="left"
+            android:layout_alignParentLeft="true"
+            android:visibility="visible"
+            android:padding="@dimen/pending_tiny_large">
+
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:padding="@dimen/pending_medium"
+                android:src="@drawable/back_arrow" />
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/textViewIssueDetailTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit project"
+            android:layout_toRightOf="@+id/ll_BackEditProject"
+            android:textColor="@color/white"
+            android:textStyle="normal"
+            android:textSize="@dimen/text_large"
+            android:layout_centerVertical="true"/>
+
+        <LinearLayout
+            android:id="@+id/ll_EditProjectDb"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:visibility="visible"
+            android:padding="@dimen/pending_medium">
+
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:padding="@dimen/pending_medium"
+                android:src="@drawable/right" />
+        </LinearLayout>
+
+
+
+    </RelativeLayout>
+
+
+
+    <androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+
+        android:orientation="vertical">
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+
+
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            >
+
+
+            <RelativeLayout
+                xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                xmlns:tools="http://schemas.android.com/tools"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                tools:context="com.cloud_site_inspection.ui.AddNewProject">
+
+
+                <LinearLayout
+                    android:id="@+id/app_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/appbar_height"
+                    android:layout_margin="@dimen/margin_left_right_small"
+                    android:background="@color/white"
+                    android:theme="@style/AppTheme.AppBarOverlay">
+
+
+                    <RelativeLayout
+                        android:id="@+id/toolbar_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fitsSystemWindows="true"
+                        android:gravity="center_horizontal"
+
+                        app:layout_scrollFlags="scroll|exitUntilCollapsed">
+
+                        <ImageView
+                            android:id="@+id/imageView_ProjectImage"
+                            android:layout_width="240dp"
+                            android:layout_height="210dp"
+                            android:layout_gravity="center"
+                            android:adjustViewBounds="true"
+                            android:scaleType="centerCrop"
+
+                            android:src="@drawable/no_image"
+                            app:layout_collapseMode="parallax"
+                            app:layout_collapseParallaxMultiplier="0.7" />
+
+
+                        <RelativeLayout
+                            android:layout_width="240dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center"
+                            android:background="#9000"
+                            android:gravity="bottom"
+                            android:layout_alignParentBottom="true"
+                            android:orientation="horizontal"
+                            android:weightSum="0">
+
+                            <LinearLayout
+                                android:id="@+id/fabCaptureImage"
+                                android:layout_width="70dp"
+                                android:layout_height="@dimen/default_height"
+                                android:layout_gravity="bottom|right"
+                                android:layout_weight="0"
+                                android:gravity="left|center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+
+                                    android:layout_width="@dimen/camera_gallery"
+                                    android:layout_height="@dimen/camera_gallery"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="@dimen/margin_tiny"
+
+                                    android:src="@drawable/camera" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/fabGalleryImage"
+                                android:layout_width="70dp"
+                                android:layout_height="@dimen/default_height"
+                                android:layout_alignParentRight="true"
+                                android:layout_weight="0"
+                                android:gravity="right|center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+
+                                    android:layout_width="@dimen/camera_gallery"
+                                    android:layout_height="@dimen/camera_gallery"
+                                    android:layout_gravity="center"
+                                    android:layout_marginRight="@dimen/margin_tiny"
+                                    android:src="@drawable/gallery" />
+
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/app_bar"
+                    android:layout_marginTop="@dimen/margin_medium">
+
+
+                    <include layout="@layout/project_info_edit" />
+
+                </LinearLayout>
+
+
+
+            </RelativeLayout>
+
+
+
+
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

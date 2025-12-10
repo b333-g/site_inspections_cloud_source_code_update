@@ -1,0 +1,16 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splashimage"
+    tools:context="com.cloud_site_inspection.activity.Splash">
+
+    <ImageView
+        android:layout_width="@dimen/_250dp"
+        android:layout_height="@dimen/_250dp"
+        android:layout_marginTop="0dp"
+        android:src="@drawable/logo"
+        android:layout_centerInParent="true"
+        android:visibility="visible" />
+
+</RelativeLayout>

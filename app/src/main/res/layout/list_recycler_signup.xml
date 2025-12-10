@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/relativeLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:weightSum="3">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_24dp"
+        android:orientation="horizontal"
+        android:weightSum="3">
+
+
+        <TextView
+            android:id="@+id/textViewR1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1.4"
+            android:paddingLeft="@dimen/_8dp"
+            android:singleLine="true"
+            android:text="@string/default_report_theme"
+            android:textColor="@color/black_de"
+            android:textSize="10dp" />
+
+        <View
+            android:layout_width="@dimen/_1dp"
+            android:layout_height="match_parent"
+            android:background="#D8D8D8" />
+
+
+        <ImageView
+            android:id="@+id/imgClearMon"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_20dp"
+            android:layout_gravity="center"
+            android:layout_weight="0.8"
+            android:src="@drawable/available" />
+
+        <View
+            android:layout_width="@dimen/_1dp"
+            android:layout_height="match_parent"
+            android:background="#D8D8D8" />
+
+        <ImageView
+            android:id="@+id/imgClearYr"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_20dp"
+            android:layout_gravity="center"
+            android:layout_weight="0.8"
+            android:src="@drawable/noavailable" />
+
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1dp"
+        android:background="#D8D8D8"
+        android:layout_marginTop="@dimen/_2dp"/>
+</LinearLayout>

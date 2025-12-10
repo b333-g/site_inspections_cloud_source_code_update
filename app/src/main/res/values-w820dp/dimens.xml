@@ -1,0 +1,127 @@
+<resources>
+    <!-- Example customization of dimensions originally defined in res/values/dimens.xml
+         (such as screen margins) for screens with more than 820dp of available width. This
+         would include 7" and 10" devices in landscape (~960dp and ~1280dp respectively). -->
+    <dimen name="activity_horizontal_margin">64dp</dimen>
+
+    <dimen name="default_width">300dp</dimen>
+    <dimen name="default_height">40dp</dimen>
+    <dimen name="height_35">35dp</dimen>
+    <dimen name="default_box_height">35dp</dimen>
+    <dimen name="share_app_box_height">45dp</dimen>
+    <dimen name="default_header_height">60dp</dimen>
+    <dimen name="default_sub_header_height">40dp</dimen>
+    <dimen name="height_200">200dp</dimen>
+    <dimen name="splash_top_image_height">130dp</dimen>
+    <dimen name="top_image_height">110dp</dimen>
+    <dimen name="splash_top_text_height">40dp</dimen>
+    <dimen name="height_30">30dp</dimen>
+    <dimen name="height_48">48dp</dimen>
+    <dimen name="height_70">30dp</dimen>
+    <dimen name="height_black_blog">43dp</dimen>
+    <dimen name="search_height">38dp</dimen>
+    <dimen name="tab_bar_height">55dp</dimen>
+    <dimen name="enter_height">40dp</dimen>
+    <dimen name="enter_text_width">100dp</dimen>
+    <dimen name="toolbar_height">60dp</dimen>
+    <dimen name="image_width_height_animal">90dp</dimen>
+    <dimen name="add_image_width_height_animal">80dp</dimen>
+    <dimen name="banner_height">210dp</dimen>
+    <dimen name="custom_dialog_height">160dp</dimen>
+
+    <!--padding from left right top bottom -->
+    <dimen name="pending_tiny">4dp</dimen>
+    <dimen name="pending_top_bottom">3dp</dimen>
+    <dimen name="pending_small">2dp</dimen>
+    <dimen name="pending_4dp">4dp</dimen>
+    <dimen name="pending_5dp">5dp</dimen>
+    <dimen name="pending_medium">7dp</dimen>
+    <dimen name="pending_tiny_large">10dp</dimen>
+    <dimen name="pending_left">10dp</dimen>
+    <dimen name="pending_medium_large">10dp</dimen>
+    <dimen name="pending_extra_large">20dp</dimen>
+    <dimen name="padding_top">13dp</dimen>
+    <dimen name="padding_left">13dp</dimen>
+    <dimen name="padding_row">5dp</dimen>
+
+    <!--Text size-->
+    <dimen name="text_very_tiny">8sp</dimen>
+    <dimen name="text_size_9">9sp</dimen>
+    <dimen name="text_tiny">12sp</dimen>
+    <dimen name="text_very_small">13sp</dimen>
+    <dimen name="text_size_12">12sp</dimen>
+    <dimen name="text_small">15sp</dimen>
+    <dimen name="text_small_medium">14sp</dimen>
+    <dimen name="text_medium">16sp</dimen>
+    <dimen name="text_large_medium">18sp</dimen>
+    <dimen name="text_large">20sp</dimen>
+    <dimen name="text_size21">21sp</dimen>
+    <dimen name="text_very_large">15sp</dimen>
+    <dimen name="text_extra_large">26sp</dimen>
+    <dimen name="text_header">25sp</dimen>
+    <dimen name="text_lable">13sp</dimen>
+
+    <dimen name="text_extra_large_header">35sp</dimen>
+    <dimen name="text_size_15">16sp</dimen>
+
+    <!--Width and height-->
+    <dimen name="custom_establish_image">30dp</dimen>
+    <dimen name="custom_establish_icon_height">45dp</dimen>
+    <dimen name="custom_establish_padding">5dp</dimen>
+    <dimen name="map_icon_padding">20dp</dimen>
+    <dimen name="tc_height">27dp</dimen>
+    <dimen name="blue_contaner_height">40dp</dimen> <!--Red container height-->
+    <dimen name="blue_contaner_width">160dp</dimen> <!--Red container width-->
+    <dimen name="blue_contaner_width_special">250dp</dimen> <!--Red container width-->
+    <dimen name="main_title_height">60dp</dimen>
+    <dimen name="line_height">2dp</dimen>
+    <dimen name="button_width">100dp</dimen>
+
+
+    <!--margin left top right bottom-->
+    <dimen name="splash_image_margin_top">10dp</dimen>
+    <dimen name="marginTop10dp">5dp</dimen>
+    <dimen name="marginTop15dp">15dp</dimen>
+    <dimen name="margin_left_right">5dp</dimen>
+    <dimen name="margin_left_right_3dp">3dp</dimen>
+    <dimen name="margin_left_right_10dp">10dp</dimen>
+    <dimen name="margin_left_right_15dp">10dp</dimen>
+    <dimen name="edit_text_margin_top">10dp</dimen>
+    <dimen name="margin_1.5dp">1.5dp</dimen>
+    <dimen name="margin_7dp">7dp</dimen>
+    <dimen name="margin_3dp">3dp</dimen>
+    <dimen name="margin_6dp">6dp</dimen>
+    <dimen name="margin_left">30dp</dimen>
+    <dimen name="image_margin_right">32dp</dimen>
+    <dimen name="image_margin_left">38dp</dimen>
+    <dimen name="border_stroke">1dp</dimen>
+    <dimen name="margin_top_bottom">20dp</dimen>
+    <dimen name="enter_text_margin_bottom">50dp</dimen>
+    <dimen name="main_header_margin_bottom">20dp</dimen>
+    <dimen name="margin_tiny">3dp</dimen>
+    <dimen name="margin_very_tiny">1dp</dimen>
+    <dimen name="margin_small">5dp</dimen>
+    <dimen name="margin_small_mediam">8dp</dimen>
+    <dimen name="margin_medium">10dp</dimen>
+    <dimen name="margin_medium_large">15dp</dimen>
+    <dimen name="margin_large">20dp</dimen>
+
+    <!--book list row-->
+    <dimen name="text_view_height">45dp</dimen>
+    <dimen name="text_view_price_height">3dp</dimen>
+    <dimen name="book_detail_book_image_height">170dp</dimen>
+    <dimen name="ll_about_book_height">140dp</dimen>
+    <dimen name="tv_lable_height">37dp</dimen>
+    <dimen name="ll_book_info_height">25dp</dimen>
+    <dimen name="tv_lable_width">220dp</dimen>
+    <dimen name="ll_book_info_val_height">130dp</dimen>
+    <dimen name="ll_book_purchase_height">160dp</dimen>
+    <dimen name="animal_list_row_height">195dp</dimen>
+    <dimen name="margin_left_right_top_bottom_animal_row">5dp</dimen>
+    <dimen name="lable_category_width">125dp</dimen>
+    <dimen name="user_image_size">150dp</dimen>
+    <dimen name="appbar_height">185dp</dimen>
+    <dimen name="rl_one_height">100dp</dimen>
+    <dimen name="my_animal_list_row_height">120dp</dimen>
+
+</resources>

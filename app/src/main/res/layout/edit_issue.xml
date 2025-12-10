@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layoutAddNewIssue"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:clickable="true"
+    android:fitsSystemWindows="true">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:fitsSystemWindows="true">
+
+
+        <RelativeLayout
+            android:id="@+id/rl_toolbarAddnewIssue"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorAccent"
+            app:layout_scrollFlags="scroll|enterAlways">
+
+
+            <LinearLayout
+                android:id="@+id/ll_BackAddNewIssue"
+                android:layout_width="50dp"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"
+                android:gravity="left"
+                android:padding="@dimen/pending_tiny_large"
+                android:visibility="visible">
+
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left"
+                    android:padding="@dimen/pending_medium"
+                    android:src="@drawable/back_arrow" />
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/textViewAddnewIssueTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@+id/ll_BackAddNewIssue"
+                android:text="Edit"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_large"
+                android:textStyle="normal" />
+
+            <LinearLayout
+                android:id="@+id/ll_AddNewIssueDb"
+                android:layout_width="50dp"
+                android:layout_height="match_parent"
+                android:layout_alignParentRight="true"
+                android:padding="@dimen/pending_medium"
+                android:visibility="visible">
+
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left"
+                    android:padding="@dimen/pending_medium"
+                    android:src="@drawable/right" />
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/llBottom"
+            android:layout_below="@+id/rl_toolbarAddnewIssue"
+            android:layout_marginBottom="@dimen/marginTop10dp"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/white"
+                android:fitsSystemWindows="true"
+                android:orientation="vertical">
+
+
+                <HorizontalScrollView
+                    android:id="@+id/horizontalMultipleImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:id="@+id/onemorelayout">
+
+                        <LinearLayout
+                            android:id="@+id/linearimageupload1"
+                            android:layout_width="170dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="@dimen/pending_4dp"
+                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/textViewLabelPhoto1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/issue_image_one"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal" />
+
+                            <LinearLayout
+                                android:id="@+id/llIssue_image1"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_weight="1"
+                                android:layout_marginTop="@dimen/pending_4dp">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center_horizontal">
+
+                                        <ImageView
+                                            android:id="@+id/imageView_IssueImageOne"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/issue_image_height"
+                                            android:layout_gravity="center"
+                                            android:adjustViewBounds="true"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/no_image"
+                                            app:layout_collapseMode="parallax"
+                                            app:layout_collapseParallaxMultiplier="0.7" />
+
+
+                                    </LinearLayout>
+
+                                    <RelativeLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/default_height"
+                                        android:layout_alignParentBottom="true"
+                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:background="#9000"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/default_height"
+                                            android:layout_alignParentBottom="true"
+                                            android:orientation="horizontal"
+                                            android:weightSum="4">
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueOneImgeByCamera"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/camera" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_EditIssueOneImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_gravity="bottom"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal"
+                                                android:visibility="visible">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/edit_white_new" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_DeleteIssueOneImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/delete_img" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueOneImgeByGallery"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_weight="1"
+                                                android:gravity="bottom|right"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:gravity="bottom|right"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/gallery" />
+                                            </LinearLayout>
+
+
+                                        </LinearLayout>
+
+                                    </RelativeLayout>
+                                </RelativeLayout>
+
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearimageupload2"
+                            android:layout_width="170dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/textViewLabelPhoto2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/issue_image_two"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal" />
+
+                            <LinearLayout
+                                android:id="@+id/llIssue_image2"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginLeft="@dimen/margin_very_tiny"
+                                android:layout_weight="1"
+                                android:visibility="visible"
+                                android:layout_marginTop="@dimen/pending_4dp">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="bottom"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent">
+
+                                        <ImageView
+                                            android:id="@+id/imageView_IssueImageTwo"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/issue_image_height"
+                                            android:layout_gravity="center"
+                                            android:adjustViewBounds="true"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/no_image"
+                                            app:layout_collapseMode="parallax"
+                                            app:layout_collapseParallaxMultiplier="0.7" />
+
+
+                                    </LinearLayout>
+
+                                    <RelativeLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/default_height"
+                                        android:layout_alignParentBottom="true"
+                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:background="#9000"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/default_height"
+                                            android:layout_alignParentBottom="true"
+                                            android:orientation="horizontal"
+                                            android:weightSum="4">
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueTwoImageByCamera"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/camera" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_EditIssueTwoImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_gravity="bottom"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal"
+                                                android:visibility="visible">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/edit_white_new" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_DeleteIssueTwoImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/delete_img" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueTwoImageByGallery"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_weight="1"
+                                                android:gravity="bottom|right"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:gravity="bottom|right"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/gallery" />
+                                            </LinearLayout>
+
+
+                                        </LinearLayout>
+
+
+                                    </RelativeLayout>
+                                </RelativeLayout>
+
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearimageupload3"
+                            android:layout_width="170dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/textViewLabelPhoto3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/issue_image_three"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal" />
+
+                            <LinearLayout
+                                android:id="@+id/llIssue_image3"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_weight="1"
+                                android:layout_marginTop="@dimen/pending_4dp">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center_horizontal"
+                                        android:layout_marginRight="@dimen/margin_very_tiny">
+
+                                        <ImageView
+                                            android:id="@+id/imageView_IssueImageThree"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/issue_image_height"
+                                            android:layout_gravity="center"
+                                            android:adjustViewBounds="true"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/no_image"
+                                            app:layout_collapseMode="parallax"
+                                            app:layout_collapseParallaxMultiplier="0.7" />
+
+
+                                    </LinearLayout>
+
+                                    <RelativeLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/default_height"
+                                        android:layout_alignParentBottom="true"
+                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:background="#9000"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/default_height"
+                                            android:layout_alignParentBottom="true"
+                                            android:orientation="horizontal"
+                                            android:weightSum="4">
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueThreeImgeByCamera"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/camera" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_EditIssueThreeImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_gravity="bottom"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal"
+                                                android:visibility="visible">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/edit_white_new" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_DeleteIssueThreeImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/delete_img" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueThreeImgeByGallery"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_weight="1"
+                                                android:gravity="bottom|right"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:gravity="bottom|right"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/gallery" />
+                                            </LinearLayout>
+
+
+                                        </LinearLayout>
+
+
+                                    </RelativeLayout>
+                                </RelativeLayout>
+
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearimageupload4"
+                            android:layout_width="170dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/textViewLabelPhoto4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/issue_image_four"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal" />
+
+                            <LinearLayout
+                                android:id="@+id/llIssue_image4"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_weight="1"
+                                android:layout_marginTop="@dimen/pending_4dp">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center_horizontal"
+                                        android:layout_marginRight="@dimen/margin_very_tiny">
+
+                                        <ImageView
+                                            android:id="@+id/imageView_IssueImageFour"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/issue_image_height"
+                                            android:layout_gravity="center"
+                                            android:adjustViewBounds="true"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/no_image"
+                                            app:layout_collapseMode="parallax"
+                                            app:layout_collapseParallaxMultiplier="0.7" />
+
+
+                                    </LinearLayout>
+
+                                    <RelativeLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/default_height"
+                                        android:layout_alignParentBottom="true"
+                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:background="#9000"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/default_height"
+                                            android:layout_alignParentBottom="true"
+                                            android:orientation="horizontal"
+                                            android:weightSum="4">
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueFourImgeByCamera"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/camera" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_EditIssueFourImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_gravity="bottom"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal"
+                                                android:visibility="visible">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/edit_white_new" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_DeleteIssueFourImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/delete_img" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueFourImgeByGallery"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_weight="1"
+                                                android:gravity="bottom|right"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:gravity="bottom|right"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/gallery" />
+                                            </LinearLayout>
+
+
+                                        </LinearLayout>
+
+
+                                    </RelativeLayout>
+                                </RelativeLayout>
+
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linearimageupload5"
+                            android:layout_width="170dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/pending_4dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/textViewLabelPhoto5"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/issue_image_five"
+                                android:textColor="@color/label_color"
+                                android:textSize="@dimen/text_tiny"
+                                android:textStyle="normal" />
+
+                            <LinearLayout
+                                android:id="@+id/llIssue_image5"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_weight="1"
+                                android:layout_marginTop="@dimen/pending_4dp">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_horizontal"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center_horizontal"
+                                        android:layout_marginRight="@dimen/margin_very_tiny">
+
+                                        <ImageView
+                                            android:id="@+id/imageView_IssueImageFive"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/issue_image_height"
+                                            android:layout_gravity="center"
+                                            android:adjustViewBounds="true"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/no_image"
+                                            app:layout_collapseMode="parallax"
+                                            app:layout_collapseParallaxMultiplier="0.7" />
+
+
+                                    </LinearLayout>
+
+                                    <RelativeLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/default_height"
+                                        android:layout_alignParentBottom="true"
+                                        android:layout_marginRight="@dimen/margin_very_tiny"
+                                        android:background="#9000"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="@dimen/default_height"
+                                            android:layout_alignParentBottom="true"
+                                            android:orientation="horizontal"
+                                            android:weightSum="4">
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueFiveImgeByCamera"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:layout_marginLeft="@dimen/margin_tiny"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/camera" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_EditIssueFiveImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_gravity="bottom"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal"
+                                                android:visibility="visible">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/edit_white_new" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_DeleteIssueFiveImage"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_weight="1"
+                                                android:gravity="center_horizontal"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_gravity="bottom"
+                                                    android:padding="@dimen/pending_top_bottom"
+                                                    android:src="@drawable/delete_img" />
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:id="@+id/imageView_CaptureIssueFiveImgeByGallery"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/default_height"
+                                                android:layout_weight="1"
+                                                android:gravity="bottom|right"
+                                                android:orientation="horizontal">
+
+                                                <ImageView
+                                                    android:layout_width="@dimen/camera_gallery"
+                                                    android:layout_height="@dimen/camera_gallery"
+                                                    android:layout_marginRight="@dimen/margin_tiny"
+                                                    android:gravity="bottom|right"
+                                                    android:padding="@dimen/pending_tiny"
+                                                    android:src="@drawable/gallery" />
+                                            </LinearLayout>
+
+
+                                        </LinearLayout>
+
+
+                                    </RelativeLayout>
+                                </RelativeLayout>
+
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/white"
+                    android:orientation="vertical">
+
+
+                    <include layout="@layout/project_issue_info" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+
+        <LinearLayout
+            android:id="@+id/llBottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/buttonAddProjectDB"
+                android:layout_width="@dimen/button_width"
+                android:layout_height="@dimen/button_height"
+                android:layout_centerInParent="true"
+                android:background="@drawable/button_with_radious"
+
+                android:text="@string/save"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+    </RelativeLayout>
+</LinearLayout>

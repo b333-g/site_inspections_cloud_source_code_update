@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type"/>
+    <meta charset="UTF-8"/>
+    <title>Pdf</title>
+    <style>
+
+body{
+      padding-top: 60px;
+      padding-bottom: 40px;
+    }
+
+    .container{
+        width: 80%;
+        margin: 0 auto; /* Center the DIV horizontally */
+    }
+
+    .fixed-header, .fixed-footer{
+        width: 100%;
+        position: fixed;
+        background: #333;
+        padding: 10px 0;
+        color: #fff;
+    }
+
+    .fixed-header{
+        top: 0;
+    }
+
+    .fixed-footer{
+        bottom: 0;
+    }
+
+
+@page{
+      margin-top: 149px;
+      margin-left: 2px;
+      margin-bottom: 40px;
+      margin-right: 2px;
+      size: landscape;
+      counter-increment: page;
+
+     @bottom-right {
+padding-right:20px;
+        content: "Page " counter(page);
+      }
+}
+
+
+.incrementClass:before {
+   counter-increment: page;
+}
+
+
+table {
+    font-family: arial, sans-serif, ITF_Rupee;
+    border-collapse: collapse;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+    border-spacing: 15px;
+}
+
+
+.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+td, th {
+    text-align: left;
+    padding: 4px;
+    align: center;
+}
+
+header h1 {
+padding-top:15px;
+    margin-top:0;
+    margin-left:15px
+}
+
+header h2 {
+padding-top:15px;
+    margin-top:0;
+    margin-left:15px
+}
+
+
+.pagebreak {
+page-break-after: always;
+position: relative;
+}
+
+tr:nth-child(even) {
+}
+
+</style>
+</head>
+
+
+
+<body>
+<div align="center" class="main" >
+    <table>
+        <tr>
+          <td>
+              <table>
+                  <tr>&lt;!&ndash; customer deatils head &ndash;&gt;
+                      <td class="head">
+<!--
+                          <h3>ISSUE DETAILS </h3>
+-->
+                      </td>
+                  </tr>&lt;!&ndash; END customer deatils head &ndash;&gt;
+              </table>
+              <table>
+
+
+
+            <tr><!-- order table -->
+                <td>
+                    <table style=”margin:1em auto;” class="main_table">
+
+                        #coverpage#
+                        #pdfwithoutimage#
+
+                    </table>
+                </td>
+            </tr><!-- END order table -->
+
+        </table>
+         </td>
+        </tr>
+    </table><!--main table-->
+
+
+</div><!--main-->
+
+
+
+</body>
+</html>

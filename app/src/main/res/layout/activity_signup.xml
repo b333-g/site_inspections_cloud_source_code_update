@@ -1,0 +1,944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="2"
+    tools:context=".activity.SignupActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.6"
+        android:background="@color/colorAccent">
+
+        <ImageView
+            android:id="@+id/profile_image"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="@dimen/_30dp"
+            android:src="@mipmap/logo" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_0dp"
+        android:layout_weight="1.4"
+        android:layout_margin="@dimen/_16dp">
+
+        <LinearLayout
+            android:id="@+id/linear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardAccInfo"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginRight="7dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:clipToPadding="true"
+                app:cardCornerRadius="5dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right|top"
+                    android:layout_marginLeft="70dp"
+                    android:layout_marginRight="@dimen/margin_7dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right|top"
+                        android:src="@drawable/ic_looks_one_black_24dp" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/imgAccInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="47dp"
+                        android:layout_gravity="right"
+                        android:src="@drawable/ic_perm_identity_black_24dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:gravity="center"
+                        android:text="Account Info"
+                        android:textSize="@dimen/_12dp" />
+
+                    <View
+                        android:id="@+id/sepAccInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginLeft="@dimen/_10dp"
+                        android:layout_marginRight="@dimen/_10dp"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:background="@color/colorAccent" />
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardChoosePlane"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginLeft="7dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginRight="7dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:clipToPadding="true"
+                app:cardCornerRadius="5dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right|top"
+                    android:layout_marginLeft="70dp"
+                    android:layout_marginRight="@dimen/margin_7dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="17dp"
+                        android:layout_gravity="right|top"
+                        android:layout_marginTop="3dp"
+                        android:src="@drawable/ic_looks_two_black_24dp" />
+
+                </FrameLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/imgChoosePlane"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_gravity="right"
+                        android:src="@drawable/ic_chooseplan_black_24dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:gravity="center"
+                        android:text="Choose a Plane"
+                        android:textSize="@dimen/_12dp" />
+
+                    <View
+                        android:id="@+id/sepChoosePlan"
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginLeft="@dimen/_10dp"
+                        android:layout_marginRight="@dimen/_10dp"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:background="@color/white" />
+                </LinearLayout>
+
+
+            </androidx.cardview.widget.CardView>
+
+
+<androidx.cardview.widget.CardView
+    android:id="@+id/cardPayment"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginLeft="7dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:clipToPadding="true"
+                app:cardCornerRadius="5dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right|top"
+                    android:layout_marginLeft="70dp"
+                    android:layout_marginRight="@dimen/margin_7dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right|top"
+                        android:src="@drawable/ic_looks_3_black_24dp" />
+
+                </FrameLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/imgPayment"
+                        android:layout_width="match_parent"
+                        android:layout_height="47dp"
+                        android:layout_gravity="right"
+                        android:src="@drawable/ic_payment_black_24dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:gravity="center"
+                        android:text="Payments"
+                        android:textSize="@dimen/_12dp" />
+
+                    <View
+                        android:id="@+id/sepPayment"
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginLeft="@dimen/_10dp"
+                        android:layout_marginRight="@dimen/_10dp"
+                        android:layout_marginBottom="@dimen/_5dp"
+                        android:background="@color/white" />
+                </LinearLayout>
+
+</androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/layAccountInfo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/linear"
+            android:layout_marginTop="@dimen/_16dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editText_Name"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="top"
+                android:layout_marginTop="@dimen/_0dp"
+                android:background="@drawable/edittext_roundshape"
+                android:enabled="true"
+                android:fontFamily="@font/roboto_medium"
+                android:gravity="center|left"
+                android:inputType="textEmailAddress"
+                android:paddingLeft="@dimen/_10dp"
+                android:paddingTop="@dimen/_10dp"
+                android:paddingBottom="@dimen/_10dp"
+                android:singleLine="true"
+                android:text="roshan@xyz.com"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/_14dp"
+                app:errorEnabled="true" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editText_Email"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="top"
+                android:layout_marginTop="@dimen/_0dp"
+                android:background="@drawable/edittext_roundshape"
+                android:enabled="true"
+                android:fontFamily="@font/roboto_medium"
+                android:gravity="center|left"
+                android:inputType="textEmailAddress"
+                android:paddingLeft="@dimen/_10dp"
+                android:paddingTop="@dimen/_10dp"
+                android:paddingBottom="@dimen/_10dp"
+                android:singleLine="true"
+                android:text="roshan@xyz.com"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/_14dp"
+                app:errorEnabled="true" />
+
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editText_Password"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="top"
+                android:layout_marginTop="@dimen/_0dp"
+                android:background="@drawable/edittext_roundshape"
+                android:enabled="true"
+                android:fontFamily="@font/roboto_medium"
+                android:gravity="center|left"
+                android:inputType="textEmailAddress"
+                android:paddingLeft="@dimen/_10dp"
+                android:paddingTop="@dimen/_10dp"
+                android:paddingBottom="@dimen/_10dp"
+                android:singleLine="true"
+                android:text="roshan@123"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/_14dp"
+                app:errorEnabled="true" />
+
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editText_ConfPassword"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="top"
+                android:layout_marginTop="@dimen/_0dp"
+                android:background="@drawable/edittext_roundshape"
+                android:enabled="true"
+                android:fontFamily="@font/roboto_medium"
+                android:gravity="center|left"
+                android:inputType="textEmailAddress"
+                android:paddingLeft="@dimen/_10dp"
+                android:paddingTop="@dimen/_10dp"
+                android:paddingBottom="@dimen/_10dp"
+                android:singleLine="true"
+                android:text="roshan@123"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/_14dp"
+                app:errorEnabled="true" />
+
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginTop="@dimen/_12dp"
+                android:forceHasOverlappingRendering="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:elevation="15dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/button_SignUp"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:background="@drawable/button_bg"
+                        android:text="@string/cont"
+                        android:textAllCaps="false"
+                        android:textColor="#fff" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/laychooseplane"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/linear"
+            android:layout_marginLeft="@dimen/_20dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginRight="@dimen/_20dp"
+            android:layout_marginBottom="@dimen/_20dp"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+
+            <LinearLayout
+                android:id="@+id/simpleTableLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"> <!-- stretch the second column of the layout-->
+
+                <!-- first row of the table layout-->
+                <LinearLayout
+
+                    android:id="@+id/firstRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="4dp"
+                    android:orientation="horizontal">
+
+                    <!-- first element of the row-->
+                    <TextView
+                        android:id="@+id/simpleTe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="@dimen/_5dp"
+                        android:layout_weight="1.5"
+                        android:background="@color/colorAccent"
+                        android:padding="16dip"
+                        android:text="@string/feature"
+                        android:textColor="#000"
+                        android:textSize="10dp" />
+
+                    <TextView
+                        android:id="@+id/simpleTextView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="@dimen/_5dp"
+                        android:layout_weight="2"
+                        android:background="@color/colorAccent"
+                        android:padding="16dip"
+                        android:singleLine="true"
+                        android:text="@string/monthlysub"
+                        android:textColor="#000"
+                        android:textSize="10dp" />
+
+                    <TextView
+                        android:id="@+id/simpleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:background="@color/colorAccent"
+                        android:padding="16dip"
+                        android:text="@string/annualsub"
+                        android:textColor="#000"
+                        android:textSize="10dp" />
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/simpleTableLayout1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"> <!-- stretch the second column of the layout-->
+
+                    <!-- first row of the table layout-->
+                    <LinearLayout
+
+                        android:id="@+id/secRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="4dp"
+                        android:orientation="horizontal"
+                        android:weightSum="5.5">
+
+                        <!-- first element of the row-->
+                        <TextView
+                            android:id="@+id/simpleText1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/_5dp"
+                            android:layout_weight="1.5"
+                            android:background="@color/black_de"
+                            android:padding="12dip"
+                            android:text="Price"
+                            android:textColor="@color/white"
+                            android:textSize="10dp" />
+
+                        <TextView
+                            android:id="@+id/simpleText2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/_5dp"
+                            android:layout_weight="2"
+                            android:background="@color/black_de"
+                            android:padding="12dip"
+                            android:text="$10/month"
+                            android:textColor="@color/white"
+                            android:textSize="10dp" />
+
+                        <TextView
+                            android:id="@+id/simpleText3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:background="@color/black_de"
+                            android:padding="12dip"
+                            android:text="$99.00/year"
+                            android:textColor="@color/white"
+                            android:textSize="10dp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!--  <LinearLayout
+                      android:id="@+id/simpleTableLayout3"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/thirdRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:drawableTop="@android:color/black"
+                              android:drawableBottom="@android:color/black"
+                              android:layout_weight="1.5"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="@string/offline_projects"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$10/month"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$99.00/year"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/simpleTableLayout4"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/fourthRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:background="@drawable/textlines"
+                              android:layout_weight="1.5"
+                              android:padding="14dip"
+                              android:text="@string/basic_pro_info"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$10/month"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$99.00/year"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/simpleTableLayout5"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/fifththRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:background="@drawable/textlines"
+                              android:layout_weight="1.5"
+                              android:padding="14dip"
+                              android:text="@string/basic_issue_det"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$10/month"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$99.00/year"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/simpleTableLayout6"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/sixthRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:background="@drawable/textlines"
+                              android:layout_weight="1.5"
+                              android:padding="14dip"
+                              android:text="@string/Innoted_img"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$10/month"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$99.00/year"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/simpleTableLayout7"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/sevenRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:background="@drawable/textlines"
+                              android:layout_weight="1.5"
+                              android:padding="14dip"
+                              android:text="@string/add_sign"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="gjn \n fhg"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="gf \n fhg"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/simpleTableLayout8"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/eightthRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:background="@drawable/textlines"
+                              android:layout_weight="1.5"
+                              android:padding="14dip"
+                              android:text="@string/default_report_theme"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$10/month"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$99.00/year"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/simpleTableLayout9"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"> &lt;!&ndash; stretch the second column of the layout&ndash;&gt;
+
+                      &lt;!&ndash; first row of the table layout&ndash;&gt;
+                      <LinearLayout
+
+                          android:id="@+id/ninethRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="5.5">
+
+                          &lt;!&ndash; first element of the row&ndash;&gt;
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="1.5"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="@string/online_sync"
+                              android:textColor="@color/black_de"
+                              android:textSize="10dp" />
+
+                          <TextView
+
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_marginRight="@dimen/_5dp"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$10/month"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                          <TextView
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="2"
+                              android:background="@drawable/textlines"
+                              android:padding="14dip"
+                              android:text="$99.00/year"
+                              android:textColor="@color/white"
+                              android:textSize="10dp" />
+
+                      </LinearLayout>
+
+                  </LinearLayout>-->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/listAudit"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:layout_marginTop="@dimen/_0dp" />
+
+
+                    <LinearLayout
+
+                        android:id="@+id/simpleTableLayout0"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"> <!-- stretch the second column of the layout-->
+
+                        <!-- first row of the table layout-->
+                        <LinearLayout
+
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="4dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:weightSum="5.5">
+
+                            <!-- first element of the row-->
+                            <TextView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginRight="@dimen/_5dp"
+                                android:layout_weight="1.5"
+                                android:background="@color/white"
+                                android:padding="12dip"
+                                android:text=""
+                                android:textColor="@color/white"
+                                android:textSize="10dp" />
+
+                            <Button
+                                android:id="@+id/purchaseMonth"
+                                android:layout_width="match_parent"
+                                android:layout_height="35dp"
+                                android:layout_marginLeft="3dp"
+                                android:layout_marginRight="5dp"
+                                android:layout_weight="2"
+                                android:background="@color/colorAccent"
+                                android:gravity="center"
+                                android:padding="12dip"
+                                android:text="@string/purchase"
+                                android:textColor="@color/white"
+                                android:textSize="10dp" />
+
+                            <Button
+                                android:id="@+id/purchaseYear"
+                                android:layout_width="match_parent"
+                                android:layout_height="35dp"
+                                android:layout_weight="2"
+                                android:background="@color/colorAccent"
+                                android:gravity="center"
+                                android:padding="12dip"
+                                android:text="@string/purchase"
+                                android:textColor="@color/white"
+                                android:textSize="10dp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </RelativeLayout>
+
+
+</LinearLayout>
+
+
